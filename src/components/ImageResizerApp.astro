@@ -1,0 +1,1291 @@
+---
+// ImageResizerApp.astro - Main Client-Side Image Resizer & Target Size Engine
+---
+
+<section id="resizer-tool" class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
+  <!-- Interactive App Container -->
+  <div class="w-full rounded-2xl border border-hairline bg-canvas-elevated shadow-xl overflow-hidden transition-all duration-200">
+    
+    <!-- State 1: Dropzone / Initial Upload View -->
+    <div id="dropzone-state" class="p-6 sm:p-12 text-center transition-all">
+      <div 
+        id="dropzone-area"
+        class="relative border-2 border-dashed border-hairline hover:border-link/60 dark:hover:border-link/80 bg-canvas/60 hover:bg-canvas rounded-xl p-8 sm:p-14 cursor-pointer transition-all duration-200 flex flex-col items-center justify-center gap-4 group"
+      >
+        <input 
+          type="file" 
+          id="file-input" 
+          accept="image/jpeg,image/png,image/webp,image/avif,image/gif,image/bmp,image/svg+xml" 
+          multiple 
+          class="absolute inset-0 w-full h-full opacity-0 cursor-pointer z-10" 
+        />
+        
+        <!-- Animated Upload Icon -->
+        <div class="w-16 h-16 rounded-2xl bg-canvas-elevated border border-hairline flex items-center justify-center text-ink shadow-sm group-hover:scale-110 group-hover:border-link/40 transition-all duration-300">
+          <svg class="w-8 h-8 text-blue-500 transition-transform group-hover:-translate-y-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+            <polyline points="17 8 12 3 7 8"></polyline>
+            <line x1="12" y1="3" x2="12" y2="15"></line>
+          </svg>
+        </div>
+
+        <div class="space-y-1.5 max-w-md">
+          <h3 class="text-xl sm:text-2xl font-semibold tracking-tight text-ink">
+            Drag & drop your images here
+          </h3>
+          <p class="text-sm text-body">
+            Supports JPG, PNG, WEBP, AVIF, BMP & GIF. Multi-image batch support.
+          </p>
+        </div>
+
+        <!-- Marketing Pill Upload Button -->
+        <div class="pt-2 flex flex-wrap items-center justify-center gap-3">
+          <button type="button" class="pointer-events-none inline-flex items-center gap-2 px-6 py-3 rounded-full bg-ink text-canvas text-sm font-medium shadow-sm group-hover:bg-ink/90 transition-all">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+              <circle cx="8.5" cy="8.5" r="1.5"></circle>
+              <polyline points="21 15 16 10 5 21"></polyline>
+            </svg>
+            Select Images
+          </button>
+          
+          <button 
+            type="button" 
+            id="sample-image-btn" 
+            class="z-20 inline-flex items-center gap-1.5 px-4 py-3 rounded-full border border-hairline bg-canvas-elevated text-xs font-medium text-body hover:text-ink hover:bg-hairline-soft transition-colors"
+          >
+            <span>✨ Try with Sample Image</span>
+          </button>
+        </div>
+
+        <!-- Privacy & Target Features Badges -->
+        <div class="pt-4 flex flex-wrap items-center justify-center gap-4 text-xs text-mute font-mono">
+          <span class="flex items-center gap-1">
+            <svg class="w-3.5 h-3.5 text-emerald-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>
+            100% Client-Side Private
+          </span>
+          <span class="flex items-center gap-1">
+            <svg class="w-3.5 h-3.5 text-blue-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>
+            Exact Target Size (KB / MB)
+          </span>
+          <span class="flex items-center gap-1">
+            <svg class="w-3.5 h-3.5 text-violet-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>
+            No Upload Limits
+          </span>
+        </div>
+      </div>
+    </div>
+
+    <!-- State 2: Active Workstation (Editor & Live Preview) -->
+    <div id="editor-state" class="hidden flex-col">
+      
+      <!-- Top Action Toolbar -->
+      <div class="px-4 sm:px-6 py-3 border-b border-hairline bg-canvas/40 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <button 
+            id="reset-btn" 
+            type="button" 
+            class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md border border-hairline bg-canvas-elevated text-xs font-medium text-body hover:text-ink hover:bg-hairline-soft transition-colors cursor-pointer"
+          >
+            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+            Upload New
+          </button>
+          
+          <span id="active-file-name" class="text-xs font-mono text-body font-medium truncate max-w-[200px] sm:max-w-xs">
+            image.jpg
+          </span>
+        </div>
+
+        <!-- Mode Selection Tabs -->
+        <div class="flex items-center p-1 rounded-lg border border-hairline bg-canvas-elevated text-xs font-medium">
+          <button id="tab-btn-target" type="button" class="tab-btn active px-3 py-1.5 rounded-md text-ink bg-hairline-soft font-semibold transition-all">
+            🎯 Target Size (KB)
+          </button>
+          <button id="tab-btn-dimensions" type="button" class="tab-btn px-3 py-1.5 rounded-md text-body hover:text-ink transition-all">
+            📐 Dimensions
+          </button>
+          <button id="tab-btn-presets" type="button" class="tab-btn px-3 py-1.5 rounded-md text-body hover:text-ink transition-all">
+            ⚡ Presets
+          </button>
+          <button id="tab-btn-crop" type="button" class="tab-btn px-3 py-1.5 rounded-md text-body hover:text-ink transition-all">
+            ✂️ Crop & Rotate
+          </button>
+        </div>
+      </div>
+
+      <!-- Batch Thumbnail Strip (Shown when >1 image is uploaded) -->
+      <div id="batch-strip-container" class="hidden px-4 sm:px-6 py-2.5 border-b border-hairline bg-hairline-soft/30 overflow-x-auto custom-scrollbar">
+        <div class="flex items-center gap-2" id="batch-thumbnails">
+          <!-- Dynamically populated -->
+        </div>
+      </div>
+
+      <!-- Main Editor Grid: Controls at Left, Live Before/After Preview at Right -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-0 divide-y lg:divide-y-0 lg:divide-x divide-hairline">
+        
+        <!-- Left Column: Controls & Configuration (5 cols) -->
+        <div class="lg:col-span-5 p-4 sm:p-6 space-y-6 bg-canvas/30">
+          
+          <!-- TAB 1: Target File Size Panel -->
+          <div id="panel-target" class="tab-panel space-y-5">
+            <div class="space-y-1">
+              <div class="flex items-center justify-between">
+                <label class="text-sm font-semibold text-ink flex items-center gap-1.5">
+                  Exact Target File Size
+                  <span class="text-[10px] px-1.5 py-0.5 rounded bg-blue-500/10 text-blue-500 font-mono">Smart Engine</span>
+                </label>
+                <span class="text-xs font-mono text-mute">Iterative Quality Matching</span>
+              </div>
+              <p class="text-xs text-body">
+                Specify the maximum size you need (e.g. for government portals, job applications, or web speed).
+              </p>
+            </div>
+
+            <!-- Target Input + Unit -->
+            <div class="flex items-center gap-2">
+              <div class="relative flex-1">
+                <input 
+                  type="number" 
+                  id="target-size-input" 
+                  value="100" 
+                  min="5" 
+                  max="50000" 
+                  class="w-full px-3.5 py-2 rounded-md border border-hairline bg-canvas-elevated text-ink text-sm font-mono focus:outline-none focus:border-link transition-colors"
+                />
+              </div>
+              <select 
+                id="target-size-unit" 
+                class="px-3 py-2 rounded-md border border-hairline bg-canvas-elevated text-ink text-sm font-medium focus:outline-none focus:border-link cursor-pointer"
+              >
+                <option value="KB" selected>KB</option>
+                <option value="MB">MB</option>
+              </select>
+            </div>
+
+            <!-- Quick Preset Target Chips -->
+            <div class="space-y-2">
+              <label class="text-xs font-mono text-mute uppercase tracking-wider">Quick Target Presets</label>
+              <div class="flex flex-wrap gap-1.5">
+                <button type="button" data-target-kb="20" class="chip-target px-2.5 py-1 rounded-md border border-hairline bg-canvas-elevated text-xs font-mono hover:bg-hairline-soft transition-colors">20 KB (Signatures)</button>
+                <button type="button" data-target-kb="50" class="chip-target px-2.5 py-1 rounded-md border border-hairline bg-canvas-elevated text-xs font-mono hover:bg-hairline-soft transition-colors">50 KB (Govt ID)</button>
+                <button type="button" data-target-kb="100" class="chip-target active px-2.5 py-1 rounded-md border border-link bg-link/10 text-link text-xs font-mono font-semibold transition-colors">100 KB</button>
+                <button type="button" data-target-kb="200" class="chip-target px-2.5 py-1 rounded-md border border-hairline bg-canvas-elevated text-xs font-mono hover:bg-hairline-soft transition-colors">200 KB (Passport)</button>
+                <button type="button" data-target-kb="500" class="chip-target px-2.5 py-1 rounded-md border border-hairline bg-canvas-elevated text-xs font-mono hover:bg-hairline-soft transition-colors">500 KB (Web)</button>
+                <button type="button" data-target-kb="1024" class="chip-target px-2.5 py-1 rounded-md border border-hairline bg-canvas-elevated text-xs font-mono hover:bg-hairline-soft transition-colors">1 MB</button>
+                <button type="button" data-target-kb="2048" class="chip-target px-2.5 py-1 rounded-md border border-hairline bg-canvas-elevated text-xs font-mono hover:bg-hairline-soft transition-colors">2 MB (YT Thumbnail)</button>
+              </div>
+            </div>
+
+            <!-- Output Format Selection -->
+            <div class="space-y-2 pt-2 border-t border-hairline">
+              <label class="text-xs font-mono text-mute uppercase tracking-wider">Output Format</label>
+              <div class="grid grid-cols-4 gap-2">
+                <button type="button" data-format="auto" class="fmt-btn active px-2 py-1.5 rounded-md border border-link bg-link/10 text-link text-xs font-medium text-center transition-all">Auto AI</button>
+                <button type="button" data-format="image/jpeg" class="fmt-btn px-2 py-1.5 rounded-md border border-hairline bg-canvas-elevated text-ink text-xs font-medium text-center hover:bg-hairline-soft transition-all">JPG</button>
+                <button type="button" data-format="image/webp" class="fmt-btn px-2 py-1.5 rounded-md border border-hairline bg-canvas-elevated text-ink text-xs font-medium text-center hover:bg-hairline-soft transition-all">WebP</button>
+                <button type="button" data-format="image/png" class="fmt-btn px-2 py-1.5 rounded-md border border-hairline bg-canvas-elevated text-ink text-xs font-medium text-center hover:bg-hairline-soft transition-all">PNG</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- TAB 2: Dimensions Panel -->
+          <div id="panel-dimensions" class="tab-panel hidden space-y-5">
+            <div class="space-y-1">
+              <label class="text-sm font-semibold text-ink">Resize by Dimensions</label>
+              <p class="text-xs text-body">Set custom width & height in pixels, percent, or print units.</p>
+            </div>
+
+            <!-- Units Selector -->
+            <div class="flex items-center gap-1 p-1 rounded-md border border-hairline bg-canvas-elevated text-xs font-medium">
+              <button type="button" data-dim-unit="px" class="dim-unit-btn active flex-1 py-1 rounded bg-hairline-soft text-ink font-semibold">Pixels (px)</button>
+              <button type="button" data-dim-unit="percent" class="dim-unit-btn flex-1 py-1 rounded text-body hover:text-ink">Percent (%)</button>
+              <button type="button" data-dim-unit="inch" class="dim-unit-btn flex-1 py-1 rounded text-body hover:text-ink">Inches (in)</button>
+              <button type="button" data-dim-unit="cm" class="dim-unit-btn flex-1 py-1 rounded text-body hover:text-ink">cm / mm</button>
+            </div>
+
+            <!-- Width & Height Inputs -->
+            <div class="grid grid-cols-2 gap-3 items-center">
+              <div class="space-y-1">
+                <label class="text-xs font-mono text-mute">Width</label>
+                <div class="relative">
+                  <input type="number" id="dim-width-input" class="w-full px-3 py-2 rounded-md border border-hairline bg-canvas-elevated text-ink text-sm font-mono focus:outline-none focus:border-link" />
+                  <span id="dim-width-unit-label" class="absolute right-3 top-2.5 text-xs text-mute font-mono">px</span>
+                </div>
+              </div>
+              <div class="space-y-1">
+                <label class="text-xs font-mono text-mute">Height</label>
+                <div class="relative">
+                  <input type="number" id="dim-height-input" class="w-full px-3 py-2 rounded-md border border-hairline bg-canvas-elevated text-ink text-sm font-mono focus:outline-none focus:border-link" />
+                  <span id="dim-height-unit-label" class="absolute right-3 top-2.5 text-xs text-mute font-mono">px</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Lock Aspect Ratio Toggle & DPI -->
+            <div class="flex items-center justify-between pt-1">
+              <label class="flex items-center gap-2 text-xs font-medium text-ink cursor-pointer">
+                <input type="checkbox" id="lock-aspect-ratio" checked class="rounded border-hairline text-link focus:ring-0 cursor-pointer" />
+                <span>Lock Aspect Ratio (<span id="aspect-ratio-val" class="font-mono text-mute">16:9</span>)</span>
+              </label>
+
+              <div class="flex items-center gap-1.5">
+                <label class="text-xs font-mono text-mute">DPI:</label>
+                <select id="dpi-select" class="px-2 py-1 rounded border border-hairline bg-canvas-elevated text-xs font-mono text-ink">
+                  <option value="72">72 (Web)</option>
+                  <option value="150">150 (Medium)</option>
+                  <option value="300" selected>300 (Print)</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- Manual Quality Slider -->
+            <div class="space-y-1.5 pt-2 border-t border-hairline">
+              <div class="flex items-center justify-between text-xs">
+                <label class="font-mono text-mute uppercase">Compression Quality</label>
+                <span id="quality-val-label" class="font-mono font-semibold text-ink">85%</span>
+              </div>
+              <input type="range" id="quality-slider" min="5" max="100" value="85" class="w-full accent-link cursor-pointer" />
+            </div>
+          </div>
+
+          <!-- TAB 3: Presets Panel -->
+          <div id="panel-presets" class="tab-panel hidden space-y-4">
+            <div class="space-y-1">
+              <label class="text-sm font-semibold text-ink">One-Click Presets</label>
+              <p class="text-xs text-body">Select popular dimensions for social platforms or official documents.</p>
+            </div>
+
+            <!-- Category Selector -->
+            <div class="flex gap-1 border-b border-hairline pb-2">
+              <button type="button" data-preset-cat="social" class="preset-cat-btn active px-2.5 py-1 rounded-md bg-hairline-soft text-xs font-medium text-ink font-semibold">Social Media</button>
+              <button type="button" data-preset-cat="passport" class="preset-cat-btn px-2.5 py-1 rounded-md text-xs font-medium text-body hover:text-ink">Passport & Govt</button>
+              <button type="button" data-preset-cat="web" class="preset-cat-btn px-2.5 py-1 rounded-md text-xs font-medium text-body hover:text-ink">Web & E-com</button>
+            </div>
+
+            <!-- Preset Cards Grid -->
+            <div id="preset-cards-container" class="space-y-2 max-h-64 overflow-y-auto custom-scrollbar pr-1">
+              <!-- Dynamically rendered based on category -->
+            </div>
+          </div>
+
+          <!-- TAB 4: Crop & Rotate Panel -->
+          <div id="panel-crop" class="tab-panel hidden space-y-5">
+            <div class="space-y-1">
+              <label class="text-sm font-semibold text-ink">Crop, Rotate & Flip</label>
+              <p class="text-xs text-body">Adjust image framing and orientation.</p>
+            </div>
+
+            <!-- Aspect Ratio Buttons -->
+            <div class="space-y-1.5">
+              <label class="text-xs font-mono text-mute uppercase">Crop Aspect Ratio</label>
+              <div class="grid grid-cols-3 gap-1.5 text-xs">
+                <button type="button" data-crop-ratio="free" class="crop-ratio-btn active py-1.5 px-2 rounded-md border border-link bg-link/10 text-link font-medium">Freeform</button>
+                <button type="button" data-crop-ratio="1:1" class="crop-ratio-btn py-1.5 px-2 rounded-md border border-hairline bg-canvas-elevated text-ink font-medium hover:bg-hairline-soft">1:1 Square</button>
+                <button type="button" data-crop-ratio="16:9" class="crop-ratio-btn py-1.5 px-2 rounded-md border border-hairline bg-canvas-elevated text-ink font-medium hover:bg-hairline-soft">16:9 Landscape</button>
+                <button type="button" data-crop-ratio="4:3" class="crop-ratio-btn py-1.5 px-2 rounded-md border border-hairline bg-canvas-elevated text-ink font-medium hover:bg-hairline-soft">4:3 Standard</button>
+                <button type="button" data-crop-ratio="9:16" class="crop-ratio-btn py-1.5 px-2 rounded-md border border-hairline bg-canvas-elevated text-ink font-medium hover:bg-hairline-soft">9:16 Story/Reel</button>
+                <button type="button" data-crop-ratio="circle" class="crop-ratio-btn py-1.5 px-2 rounded-md border border-hairline bg-canvas-elevated text-ink font-medium hover:bg-hairline-soft">Circle Avatar</button>
+              </div>
+            </div>
+
+            <!-- Rotate & Flip Controls -->
+            <div class="space-y-1.5 pt-2 border-t border-hairline">
+              <label class="text-xs font-mono text-mute uppercase">Orientation Controls</label>
+              <div class="grid grid-cols-4 gap-2">
+                <button type="button" id="rotate-ccw-btn" class="p-2 rounded-md border border-hairline bg-canvas-elevated hover:bg-hairline-soft text-ink text-xs flex flex-col items-center gap-1">
+                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+                  <span>-90°</span>
+                </button>
+                <button type="button" id="rotate-cw-btn" class="p-2 rounded-md border border-hairline bg-canvas-elevated hover:bg-hairline-soft text-ink text-xs flex flex-col items-center gap-1">
+                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a9 9 0 1 1-9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/></svg>
+                  <span>+90°</span>
+                </button>
+                <button type="button" id="flip-h-btn" class="p-2 rounded-md border border-hairline bg-canvas-elevated hover:bg-hairline-soft text-ink text-xs flex flex-col items-center gap-1">
+                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M19 12l-7-7-7 7M19 12l-7 7-7-7"/></svg>
+                  <span>Flip H</span>
+                </button>
+                <button type="button" id="flip-v-btn" class="p-2 rounded-md border border-hairline bg-canvas-elevated hover:bg-hairline-soft text-ink text-xs flex flex-col items-center gap-1">
+                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12h20M12 19l-7-7 7-7M12 19l7-7-7-7"/></svg>
+                  <span>Flip V</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Smart AI Enhancement Options (Always Visible across tabs) -->
+          <div class="pt-4 border-t border-hairline space-y-2.5">
+            <label class="text-xs font-mono text-mute uppercase tracking-wider flex items-center gap-1">
+              <svg class="w-3.5 h-3.5 text-blue-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+              AI Sharpening & Privacy
+            </label>
+            
+            <div class="space-y-2">
+              <label class="flex items-center justify-between text-xs text-body hover:text-ink cursor-pointer select-none">
+                <span>Smart Bicubic Sharpening (prevent blur)</span>
+                <input type="checkbox" id="ai-sharpen-toggle" checked class="rounded border-hairline text-link focus:ring-0 cursor-pointer" />
+              </label>
+              
+              <label class="flex items-center justify-between text-xs text-body hover:text-ink cursor-pointer select-none">
+                <span>Strip EXIF Metadata (Privacy Protection)</span>
+                <input type="checkbox" id="strip-exif-toggle" checked class="rounded border-hairline text-link focus:ring-0 cursor-pointer" />
+              </label>
+
+              <label class="flex items-center justify-between text-xs text-body hover:text-ink cursor-pointer select-none">
+                <span>Auto-Contrast Enhancement</span>
+                <input type="checkbox" id="auto-contrast-toggle" class="rounded border-hairline text-link focus:ring-0 cursor-pointer" />
+              </label>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Right Column: Interactive Before / After Split Preview (7 cols) -->
+        <div class="lg:col-span-7 p-4 sm:p-6 flex flex-col justify-between bg-canvas/60">
+          
+          <!-- Live Comparison & Visual Viewport -->
+          <div class="space-y-4">
+            
+            <!-- Header Metrics Bar -->
+            <div class="flex flex-wrap items-center justify-between gap-2 p-3 rounded-lg border border-hairline bg-canvas-elevated">
+              <div class="flex items-center gap-4 text-xs font-mono">
+                <div>
+                  <span class="text-mute">Original:</span> 
+                  <span id="metric-orig-size" class="font-semibold text-ink">--</span>
+                  <span id="metric-orig-dim" class="text-mute ml-1">(--x--)</span>
+                </div>
+                <div class="text-mute">→</div>
+                <div>
+                  <span class="text-mute">Resized:</span> 
+                  <span id="metric-new-size" class="font-semibold text-blue-500">--</span>
+                  <span id="metric-new-dim" class="text-mute ml-1">(--x--)</span>
+                </div>
+              </div>
+
+              <!-- Savings Pill Badge -->
+              <span id="metric-reduction-badge" class="px-2.5 py-0.5 rounded-full text-xs font-mono font-bold bg-emerald-500/10 text-emerald-500 border border-emerald-500/20">
+                -0%
+              </span>
+            </div>
+
+            <!-- Interactive Before/After Split Container -->
+            <div class="relative w-full aspect-[4/3] sm:aspect-[16/10] rounded-xl border border-hairline bg-canvas-elevated overflow-hidden select-none flex items-center justify-center">
+              
+              <!-- Checkered background for transparent images -->
+              <div class="absolute inset-0 opacity-15" style="background-image: radial-gradient(#888 1px, transparent 1px); background-size: 16px 16px;"></div>
+
+              <!-- Split Container -->
+              <div id="split-slider-container" class="relative w-full h-full overflow-hidden">
+                <!-- After Image (Resized Layer - Full Width Bottom) -->
+                <img 
+                  id="preview-after-img" 
+                  alt="Resized preview" 
+                  class="absolute inset-0 w-full h-full object-contain pointer-events-none" 
+                />
+
+                <!-- Before Image (Original Layer - Clipped Top) -->
+                <div id="before-clip-layer" class="absolute inset-0 overflow-hidden w-1/2 border-r-2 border-white dark:border-ink shadow-2xl">
+                  <img 
+                    id="preview-before-img" 
+                    alt="Original preview" 
+                    class="absolute top-0 left-0 max-w-none h-full object-contain pointer-events-none" 
+                  />
+                  
+                  <!-- "Original" Label -->
+                  <span class="absolute top-3 left-3 px-2 py-0.5 rounded bg-ink/80 text-canvas text-[10px] font-mono uppercase tracking-wider backdrop-blur-sm">
+                    Original
+                  </span>
+                </div>
+
+                <!-- "Resized / Optimized" Label -->
+                <span class="absolute top-3 right-3 px-2 py-0.5 rounded bg-blue-600/85 text-white text-[10px] font-mono uppercase tracking-wider backdrop-blur-sm">
+                  Resized
+                </span>
+
+                <!-- Draggable Divider Line & Handle -->
+                <div id="slider-handle" class="comparison-slider-handle absolute top-0 bottom-0 left-1/2 -ml-3 w-6 flex items-center justify-center z-20">
+                  <div class="w-6 h-6 rounded-full bg-canvas-elevated text-ink border border-hairline shadow-lg flex items-center justify-center text-[10px] font-bold">
+                    ⇹
+                  </div>
+                </div>
+              </div>
+
+              <!-- Live Processing Spinner Overlay -->
+              <div id="processing-spinner" class="hidden absolute inset-0 bg-canvas/70 backdrop-blur-xs flex flex-col items-center justify-center gap-2 z-30">
+                <svg class="animate-spin w-7 h-7 text-link" viewBox="0 0 24 24" fill="none">
+                  <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                  <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                </svg>
+                <span class="text-xs font-mono font-medium text-ink">Optimizing size...</span>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- Bottom Action Buttons: Download Single or ZIP -->
+          <div class="pt-6 flex flex-wrap items-center justify-between gap-3">
+            <div class="text-xs text-mute font-mono flex items-center gap-1.5">
+              <svg class="w-3.5 h-3.5 text-emerald-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+              <span>Ready for instant download</span>
+            </div>
+
+            <div class="flex items-center gap-2.5">
+              <!-- Batch ZIP Download Button (Shown if multiple images) -->
+              <button 
+                id="download-zip-btn" 
+                type="button" 
+                class="hidden inline-flex items-center gap-2 px-4 py-2.5 rounded-full border border-hairline bg-canvas-elevated hover:bg-hairline-soft text-xs font-medium text-ink transition-all cursor-pointer"
+              >
+                <svg class="w-4 h-4 text-mute" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>
+                <span>Download All (ZIP)</span>
+              </button>
+
+              <!-- Main Download Resized Image Button (Geist Pill CTA) -->
+              <button 
+                id="download-single-btn" 
+                type="button" 
+                class="inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-ink text-canvas hover:bg-ink/90 text-sm font-medium shadow-sm transition-all cursor-pointer hover:scale-[1.02] active:scale-[0.98]"
+              >
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                  <polyline points="7 10 12 15 17 10"></polyline>
+                  <line x1="12" y1="15" x2="12" y2="3"></line>
+                </svg>
+                <span>Download Resized Image</span>
+              </button>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+</section>
+
+<!-- Client Script: Core Target File Size & Resizing Engine -->
+<script>
+  import JSZip from 'jszip';
+
+  // Preset Catalog Definitions
+  const PRESETS_DATA: Record<string, Array<{ name: string; desc: string; w: number; h: number; targetKb?: number; format?: string }>> = {
+    social: [
+      { name: 'Instagram Square', desc: '1080 x 1080 px • 1:1', w: 1080, h: 1080 },
+      { name: 'Instagram Story / Reel', desc: '1080 x 1920 px • 9:16', w: 1080, h: 1920 },
+      { name: 'YouTube Thumbnail', desc: '1280 x 720 px • < 2MB', w: 1280, h: 720, targetKb: 1900 },
+      { name: 'Twitter / X Post', desc: '1200 x 675 px • 16:9', w: 1200, h: 675 },
+      { name: 'LinkedIn Banner', desc: '1584 x 396 px • 4:1', w: 1584, h: 396 },
+      { name: 'TikTok Video Cover', desc: '1080 x 1920 px • 9:16', w: 1080, h: 1920 }
+    ],
+    passport: [
+      { name: 'US Passport / Visa (2x2")', desc: '600 x 600 px • 300 DPI < 240KB', w: 600, h: 600, targetKb: 240 },
+      { name: 'Schengen Visa (35x45mm)', desc: '413 x 531 px • 300 DPI', w: 413, h: 531, targetKb: 200 },
+      { name: 'Govt Portal Photo (< 50KB)', desc: '200 x 230 px • < 50 KB', w: 200, h: 230, targetKb: 45 },
+      { name: 'Official Signature (< 20KB)', desc: '140 x 60 px • < 20 KB', w: 140, h: 60, targetKb: 18 }
+    ],
+    web: [
+      { name: 'Hero Web Banner', desc: '1920 x 1080 px • Full HD', w: 1920, h: 1080, targetKb: 400 },
+      { name: 'Shopify / E-com Product', desc: '2048 x 2048 px • High Res', w: 2048, h: 2048, targetKb: 500 },
+      { name: 'Standard Avatar', desc: '400 x 400 px • 1:1', w: 400, h: 400, targetKb: 80 },
+      { name: 'Favicon High-Res', desc: '512 x 512 px', w: 512, h: 512 }
+    ]
+  };
+
+  interface ImageItem {
+    id: string;
+    file: File;
+    name: string;
+    origWidth: number;
+    origHeight: number;
+    origSize: number;
+    origDataUrl: string;
+    resultBlob: Blob | null;
+    resultDataUrl: string | null;
+    resultWidth: number;
+    resultHeight: number;
+    resultSize: number;
+    rotation: number; // 0, 90, 180, 270
+    flipH: boolean;
+    flipV: boolean;
+  }
+
+  // Application State
+  let imageQueue: ImageItem[] = [];
+  let activeIndex = 0;
+  let currentMode: 'target' | 'dimensions' | 'presets' | 'crop' = 'target';
+  let targetKb = 100;
+  let targetFormat = 'auto'; // 'auto' | 'image/jpeg' | 'image/webp' | 'image/png'
+  let customWidth = 0;
+  let customHeight = 0;
+  let lockAspect = true;
+  let compressionQuality = 0.85;
+  let activePresetCat = 'social';
+  let isAiSharpen = true;
+  let isStripExif = true;
+  let isAutoContrast = false;
+  let isProcessing = false;
+
+  // DOM Elements
+  const dropzoneState = document.getElementById('dropzone-state')!;
+  const editorState = document.getElementById('editor-state')!;
+  const fileInput = document.getElementById('file-input') as HTMLInputElement;
+  const sampleBtn = document.getElementById('sample-image-btn');
+  const resetBtn = document.getElementById('reset-btn');
+  const activeFileName = document.getElementById('active-file-name')!;
+  const batchContainer = document.getElementById('batch-strip-container')!;
+  const batchThumbnails = document.getElementById('batch-thumbnails')!;
+  
+  // Tabs
+  const tabBtnTarget = document.getElementById('tab-btn-target')!;
+  const tabBtnDim = document.getElementById('tab-btn-dimensions')!;
+  const tabBtnPresets = document.getElementById('tab-btn-presets')!;
+  const tabBtnCrop = document.getElementById('tab-btn-crop')!;
+  
+  const panelTarget = document.getElementById('panel-target')!;
+  const panelDim = document.getElementById('panel-dimensions')!;
+  const panelPresets = document.getElementById('panel-presets')!;
+  const panelCrop = document.getElementById('panel-crop')!;
+
+  // Inputs
+  const targetSizeInput = document.getElementById('target-size-input') as HTMLInputElement;
+  const targetSizeUnit = document.getElementById('target-size-unit') as HTMLSelectElement;
+  const dimWidthInput = document.getElementById('dim-width-input') as HTMLInputElement;
+  const dimHeightInput = document.getElementById('dim-height-input') as HTMLInputElement;
+  const lockAspectCheckbox = document.getElementById('lock-aspect-ratio') as HTMLInputElement;
+  const aspectRatioVal = document.getElementById('aspect-ratio-val')!;
+  const qualitySlider = document.getElementById('quality-slider') as HTMLInputElement;
+  const qualityValLabel = document.getElementById('quality-val-label')!;
+  
+  // Toggles
+  const aiSharpenToggle = document.getElementById('ai-sharpen-toggle') as HTMLInputElement;
+  const stripExifToggle = document.getElementById('strip-exif-toggle') as HTMLInputElement;
+  const autoContrastToggle = document.getElementById('auto-contrast-toggle') as HTMLInputElement;
+
+  // Preview elements
+  const previewBeforeImg = document.getElementById('preview-before-img') as HTMLImageElement;
+  const previewAfterImg = document.getElementById('preview-after-img') as HTMLImageElement;
+  const beforeClipLayer = document.getElementById('before-clip-layer')!;
+  const sliderHandle = document.getElementById('slider-handle')!;
+  const splitContainer = document.getElementById('split-slider-container')!;
+  const spinner = document.getElementById('processing-spinner')!;
+
+  // Metrics
+  const metricOrigSize = document.getElementById('metric-orig-size')!;
+  const metricOrigDim = document.getElementById('metric-orig-dim')!;
+  const metricNewSize = document.getElementById('metric-new-size')!;
+  const metricNewDim = document.getElementById('metric-new-dim')!;
+  const metricReductionBadge = document.getElementById('metric-reduction-badge')!;
+
+  // Buttons
+  const downloadSingleBtn = document.getElementById('download-single-btn')!;
+  const downloadZipBtn = document.getElementById('download-zip-btn')!;
+
+  // Helper: Format bytes into readable format
+  function formatBytes(bytes: number, decimals = 1): string {
+    if (bytes === 0) return '0 B';
+    const k = 1024;
+    const dm = decimals < 0 ? 0 : decimals;
+    const sizes = ['B', 'KB', 'MB', 'GB'];
+    const i = Math.floor(Math.log(bytes) / Math.log(k));
+    return parseFloat((bytes / Math.pow(k, i)).toFixed(dm)) + ' ' + sizes[i];
+  }
+
+  // Generate Sample Image
+  function createSampleImage(): File {
+    const canvas = document.createElement('canvas');
+    canvas.width = 1920;
+    canvas.height = 1080;
+    const ctx = canvas.getContext('2d')!;
+
+    // Draw rich gradient backdrop
+    const grad = ctx.createLinearGradient(0, 0, 1920, 1080);
+    grad.addColorStop(0, '#007cf0');
+    grad.addColorStop(0.5, '#7928ca');
+    grad.addColorStop(1, '#ff0080');
+    ctx.fillStyle = grad;
+    ctx.fillRect(0, 0, 1920, 1080);
+
+    // Decorative shapes
+    ctx.fillStyle = 'rgba(255, 255, 255, 0.15)';
+    ctx.beginPath();
+    ctx.arc(400, 300, 250, 0, Math.PI * 2);
+    ctx.fill();
+
+    ctx.fillStyle = 'rgba(0, 0, 0, 0.2)';
+    ctx.beginPath();
+    ctx.arc(1500, 800, 350, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Typography
+    ctx.fillStyle = '#ffffff';
+    ctx.font = 'bold 72px sans-serif';
+    ctx.textAlign = 'center';
+    ctx.fillText('Image Resizer AI', 960, 520);
+    ctx.font = '36px sans-serif';
+    ctx.fillText('Client-Side High Fidelity Target Resizing (1080p Sample)', 960, 600);
+
+    const dataUrl = canvas.toDataURL('image/jpeg', 0.95);
+    const arr = dataUrl.split(',');
+    const bstr = atob(arr[1]);
+    let n = bstr.length;
+    const u8arr = new Uint8Array(n);
+    while (n--) {
+      u8arr[n] = bstr.charCodeAt(n);
+    }
+    return new File([u8arr], 'sample-landscape-1080p.jpg', { type: 'image/jpeg' });
+  }
+
+  // Load files into application
+  async function handleFiles(files: FileList | File[]) {
+    if (!files || files.length === 0) return;
+    spinner.classList.remove('hidden');
+
+    const newItems: ImageItem[] = [];
+
+    for (let i = 0; i < files.length; i++) {
+      const file = files[i];
+      if (!file.type.startsWith('image/')) continue;
+
+      const dataUrl = await new Promise<string>((resolve) => {
+        const reader = new FileReader();
+        reader.onload = () => resolve(reader.result as string);
+        reader.readAsDataURL(file);
+      });
+
+      const img = new Image();
+      await new Promise<void>((resolve) => {
+        img.onload = () => resolve();
+        img.src = dataUrl;
+      });
+
+      newItems.push({
+        id: Math.random().toString(36).substring(2, 9),
+        file,
+        name: file.name,
+        origWidth: img.naturalWidth,
+        origHeight: img.naturalHeight,
+        origSize: file.size,
+        origDataUrl: dataUrl,
+        resultBlob: null,
+        resultDataUrl: null,
+        resultWidth: img.naturalWidth,
+        resultHeight: img.naturalHeight,
+        resultSize: 0,
+        rotation: 0,
+        flipH: false,
+        flipV: false
+      });
+    }
+
+    if (newItems.length === 0) {
+      spinner.classList.add('hidden');
+      return;
+    }
+
+    imageQueue = newItems;
+    activeIndex = 0;
+
+    // Switch view from dropzone to editor
+    dropzoneState.classList.add('hidden');
+    editorState.classList.remove('hidden');
+    editorState.classList.add('flex');
+
+    renderBatchThumbnails();
+    loadActiveImage();
+  }
+
+  function renderBatchThumbnails() {
+    if (imageQueue.length > 1) {
+      batchContainer.classList.remove('hidden');
+      downloadZipBtn.classList.remove('hidden');
+      downloadZipBtn.classList.add('inline-flex');
+    } else {
+      batchContainer.classList.add('hidden');
+      downloadZipBtn.classList.add('hidden');
+      downloadZipBtn.classList.remove('inline-flex');
+    }
+
+    batchThumbnails.innerHTML = '';
+    imageQueue.forEach((item, idx) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = `shrink-0 p-1 rounded-lg border text-left flex items-center gap-2 transition-all cursor-pointer ${
+        idx === activeIndex
+          ? 'border-link bg-link/10 text-link'
+          : 'border-hairline bg-canvas-elevated text-body hover:bg-hairline-soft'
+      }`;
+      btn.innerHTML = `
+        <img src="${item.origDataUrl}" class="w-8 h-8 rounded object-cover" alt="" />
+        <div class="max-w-[100px] truncate text-[11px] font-mono leading-tight">
+          <p class="font-semibold text-ink truncate">${item.name}</p>
+          <p class="text-mute">${formatBytes(item.origSize)}</p>
+        </div>
+      `;
+      btn.onclick = () => {
+        activeIndex = idx;
+        renderBatchThumbnails();
+        loadActiveImage();
+      };
+      batchThumbnails.appendChild(btn);
+    });
+  }
+
+  function loadActiveImage() {
+    const item = imageQueue[activeIndex];
+    if (!item) return;
+
+    activeFileName.textContent = item.name;
+    previewBeforeImg.src = item.origDataUrl;
+
+    customWidth = item.origWidth;
+    customHeight = item.origHeight;
+    dimWidthInput.value = customWidth.toString();
+    dimHeightInput.value = customHeight.toString();
+    aspectRatioVal.textContent = `${(item.origWidth / item.origHeight).toFixed(2)}:1`;
+
+    metricOrigSize.textContent = formatBytes(item.origSize);
+    metricOrigDim.textContent = `(${item.origWidth}x${item.origHeight})`;
+
+    renderPresetsList();
+    processImage();
+  }
+
+  // Bicubic Sharpening Convolution Filter for Downscaled Images
+  function applyBicubicSharpen(ctx: CanvasRenderingContext2D, width: number, height: number) {
+    try {
+      const imgData = ctx.getImageData(0, 0, width, height);
+      const data = imgData.data;
+      const w = width;
+      const h = height;
+      const buff = new Uint8ClampedArray(data);
+
+      // Lightweight 3x3 sharpen kernel
+      // [ 0, -0.2, 0 ]
+      // [ -0.2, 1.8, -0.2 ]
+      // [ 0, -0.2, 0 ]
+      const weightCenter = 1.8;
+      const weightEdge = -0.2;
+
+      for (let y = 1; y < h - 1; y++) {
+        for (let x = 1; x < w - 1; x++) {
+          const idx = (y * w + x) * 4;
+          for (let c = 0; c < 3; c++) {
+            const up = ((y - 1) * w + x) * 4 + c;
+            const down = ((y + 1) * w + x) * 4 + c;
+            const left = (y * w + (x - 1)) * 4 + c;
+            const right = (y * w + (x + 1)) * 4 + c;
+
+            const val =
+              buff[idx + c] * weightCenter +
+              (buff[up] + buff[down] + buff[left] + buff[right]) * weightEdge;
+
+            data[idx + c] = Math.min(255, Math.max(0, val));
+          }
+        }
+      }
+      ctx.putImageData(imgData, 0, 0);
+    } catch (_) {}
+  }
+
+  // Auto Contrast Filter
+  function applyAutoContrast(ctx: CanvasRenderingContext2D, width: number, height: number) {
+    try {
+      const imgData = ctx.getImageData(0, 0, width, height);
+      const data = imgData.data;
+      let min = 255;
+      let max = 0;
+
+      for (let i = 0; i < data.length; i += 4) {
+        const lum = 0.299 * data[i] + 0.587 * data[i + 1] + 0.114 * data[i + 2];
+        if (lum < min) min = lum;
+        if (lum > max) max = lum;
+      }
+
+      const range = max - min;
+      if (range > 10) {
+        for (let i = 0; i < data.length; i += 4) {
+          for (let c = 0; c < 3; c++) {
+            data[i + c] = ((data[i + c] - min) / range) * 255;
+          }
+        }
+        ctx.putImageData(imgData, 0, 0);
+      }
+    } catch (_) {}
+  }
+
+  // Iterative Target File Size Optimization Engine
+  async function optimizeToTargetSize(
+    sourceCanvas: HTMLCanvasElement,
+    targetSizeBytes: number,
+    mimeType: string
+  ): Promise<{ blob: Blob; width: number; height: number }> {
+    let currentCanvas = sourceCanvas;
+    let quality = 0.92;
+    let minQuality = 0.05;
+    let maxQuality = 0.98;
+    let bestBlob: Blob | null = null;
+    let bestDiff = Infinity;
+
+    // First attempt: binary search on quality
+    for (let iter = 0; iter < 7; iter++) {
+      const testQuality = (minQuality + maxQuality) / 2;
+      const blob: Blob = await new Promise((resolve) =>
+        currentCanvas.toBlob((b) => resolve(b!), mimeType, testQuality)
+      );
+
+      const diff = Math.abs(blob.size - targetSizeBytes);
+      if (blob.size <= targetSizeBytes) {
+        if (!bestBlob || blob.size > bestBlob.size) {
+          bestBlob = blob;
+          quality = testQuality;
+        }
+        minQuality = testQuality; // Try higher quality
+      } else {
+        maxQuality = testQuality; // Reduce quality
+      }
+    }
+
+    // If still over target size at minQuality, adaptively downscale dimensions
+    if (!bestBlob || bestBlob.size > targetSizeBytes) {
+      let scale = 0.85;
+      while (scale > 0.15) {
+        const scaledCanvas = document.createElement('canvas');
+        const sw = Math.round(sourceCanvas.width * scale);
+        const sh = Math.round(sourceCanvas.height * scale);
+        scaledCanvas.width = sw;
+        scaledCanvas.height = sh;
+        const sctx = scaledCanvas.getContext('2d')!;
+        sctx.imageSmoothingEnabled = true;
+        sctx.imageSmoothingQuality = 'high';
+        sctx.drawImage(sourceCanvas, 0, 0, sw, sh);
+
+        if (isAiSharpen) applyBicubicSharpen(sctx, sw, sh);
+
+        const blob: Blob = await new Promise((resolve) =>
+          scaledCanvas.toBlob((b) => resolve(b!), mimeType, 0.75)
+        );
+
+        if (blob.size <= targetSizeBytes) {
+          return { blob, width: sw, height: sh };
+        }
+        scale -= 0.15;
+      }
+    }
+
+    if (bestBlob) {
+      return { blob: bestBlob, width: currentCanvas.width, height: currentCanvas.height };
+    }
+
+    // Fallback
+    const fallbackBlob: Blob = await new Promise((resolve) =>
+      currentCanvas.toBlob((b) => resolve(b!), mimeType, 0.5)
+    );
+    return { blob: fallbackBlob, width: currentCanvas.width, height: currentCanvas.height };
+  }
+
+  // Main Image Processor Pipeline
+  async function processImage() {
+    const item = imageQueue[activeIndex];
+    if (!item || isProcessing) return;
+
+    isProcessing = true;
+    spinner.classList.remove('hidden');
+
+    try {
+      const img = new Image();
+      await new Promise<void>((resolve) => {
+        img.onload = () => resolve();
+        img.src = item.origDataUrl;
+      });
+
+      // Compute target dimensions
+      let targetW = customWidth || item.origWidth;
+      let targetH = customHeight || item.origHeight;
+
+      // Handle orientation transform canvas
+      const canvas = document.createElement('canvas');
+      const isRotated90 = item.rotation % 180 !== 0;
+      canvas.width = isRotated90 ? targetH : targetW;
+      canvas.height = isRotated90 ? targetW : targetH;
+
+      const ctx = canvas.getContext('2d')!;
+      ctx.imageSmoothingEnabled = true;
+      ctx.imageSmoothingQuality = 'high';
+
+      // Transforms (Rotation & Flip)
+      ctx.save();
+      ctx.translate(canvas.width / 2, canvas.height / 2);
+      if (item.rotation !== 0) ctx.rotate((item.rotation * Math.PI) / 180);
+      if (item.flipH) ctx.scale(-1, 1);
+      if (item.flipV) ctx.scale(1, -1);
+      ctx.drawImage(img, -targetW / 2, -targetH / 2, targetW, targetH);
+      ctx.restore();
+
+      // Apply Filters
+      if (isAutoContrast) applyAutoContrast(ctx, canvas.width, canvas.height);
+      if (isAiSharpen && (targetW < item.origWidth || targetH < item.origHeight)) {
+        applyBicubicSharpen(ctx, canvas.width, canvas.height);
+      }
+
+      // Determine output format
+      let mimeType = 'image/jpeg';
+      if (targetFormat === 'auto') {
+        mimeType = item.file.type === 'image/png' && currentMode !== 'target' ? 'image/png' : 'image/webp';
+      } else {
+        mimeType = targetFormat;
+      }
+
+      let resultBlob: Blob;
+      let outWidth = canvas.width;
+      let outHeight = canvas.height;
+
+      if (currentMode === 'target') {
+        const targetBytes = targetKb * 1024;
+        const opt = await optimizeToTargetSize(canvas, targetBytes, mimeType);
+        resultBlob = opt.blob;
+        outWidth = opt.width;
+        outHeight = opt.height;
+      } else {
+        resultBlob = await new Promise<Blob>((resolve) =>
+          canvas.toBlob((b) => resolve(b!), mimeType, compressionQuality)
+        );
+      }
+
+      const resultUrl = URL.createObjectURL(resultBlob);
+      item.resultBlob = resultBlob;
+      item.resultDataUrl = resultUrl;
+      item.resultWidth = outWidth;
+      item.resultHeight = outHeight;
+      item.resultSize = resultBlob.size;
+
+      // Update Preview & Metrics
+      previewAfterImg.src = resultUrl;
+      metricNewSize.textContent = formatBytes(resultBlob.size);
+      metricNewDim.textContent = `(${outWidth}x${outHeight})`;
+
+      const savedPercent = Math.max(0, Math.round(((item.origSize - resultBlob.size) / item.origSize) * 100));
+      metricReductionBadge.textContent = savedPercent > 0 ? `-${savedPercent}% Smaller` : `+${Math.abs(savedPercent)}%`;
+      metricReductionBadge.className = `px-2.5 py-0.5 rounded-full text-xs font-mono font-bold ${
+        savedPercent > 0 
+          ? 'bg-emerald-500/10 text-emerald-500 border border-emerald-500/20'
+          : 'bg-amber-500/10 text-amber-500 border border-amber-500/20'
+      }`;
+
+    } catch (err) {
+      console.error('Processing error:', err);
+    } finally {
+      isProcessing = false;
+      spinner.classList.add('hidden');
+    }
+  }
+
+  // Presets Rendering
+  function renderPresetsList() {
+    const list = PRESETS_DATA[activePresetCat] || [];
+    panelPresets.querySelector('#preset-cards-container')!.innerHTML = list
+      .map(
+        (p) => `
+        <button type="button" data-preset-w="${p.w}" data-preset-h="${p.h}" data-preset-target="${p.targetKb || ''}" class="preset-item-card w-full p-2.5 rounded-md border border-hairline bg-canvas-elevated hover:border-link/60 text-left flex items-center justify-between transition-colors cursor-pointer group">
+          <div>
+            <p class="text-xs font-semibold text-ink group-hover:text-link transition-colors">${p.name}</p>
+            <p class="text-[11px] font-mono text-mute">${p.desc}</p>
+          </div>
+          <span class="text-xs text-mute group-hover:text-ink">Apply →</span>
+        </button>
+      `
+      )
+      .join('');
+
+    panelPresets.querySelectorAll('.preset-item-card').forEach((card) => {
+      card.addEventListener('click', () => {
+        const w = parseInt(card.getAttribute('data-preset-w') || '0', 10);
+        const h = parseInt(card.getAttribute('data-preset-h') || '0', 10);
+        const t = parseInt(card.getAttribute('data-preset-target') || '0', 10);
+
+        if (w && h) {
+          customWidth = w;
+          customHeight = h;
+          dimWidthInput.value = w.toString();
+          dimHeightInput.value = h.toString();
+        }
+        if (t) {
+          targetKb = t;
+          targetSizeInput.value = t.toString();
+          currentMode = 'target';
+          switchTab('target');
+        } else {
+          currentMode = 'dimensions';
+          switchTab('dimensions');
+        }
+        processImage();
+      });
+    });
+  }
+
+  // Tab Switching
+  function switchTab(tab: 'target' | 'dimensions' | 'presets' | 'crop') {
+    currentMode = tab;
+    [tabBtnTarget, tabBtnDim, tabBtnPresets, tabBtnCrop].forEach((b) => {
+      b.classList.remove('active', 'bg-hairline-soft', 'font-semibold', 'text-ink');
+      b.classList.add('text-body');
+    });
+    [panelTarget, panelDim, panelPresets, panelCrop].forEach((p) => p.classList.add('hidden'));
+
+    if (tab === 'target') {
+      tabBtnTarget.classList.add('active', 'bg-hairline-soft', 'font-semibold', 'text-ink');
+      panelTarget.classList.remove('hidden');
+    } else if (tab === 'dimensions') {
+      tabBtnDim.classList.add('active', 'bg-hairline-soft', 'font-semibold', 'text-ink');
+      panelDim.classList.remove('hidden');
+    } else if (tab === 'presets') {
+      tabBtnPresets.classList.add('active', 'bg-hairline-soft', 'font-semibold', 'text-ink');
+      panelPresets.classList.remove('hidden');
+    } else if (tab === 'crop') {
+      tabBtnCrop.classList.add('active', 'bg-hairline-soft', 'font-semibold', 'text-ink');
+      panelCrop.classList.remove('hidden');
+    }
+    processImage();
+  }
+
+  // Setup Event Listeners
+  function init() {
+    // File inputs
+    fileInput.addEventListener('change', (e) => {
+      const target = e.target as HTMLInputElement;
+      if (target.files) handleFiles(target.files);
+    });
+
+    sampleBtn?.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const sample = createSampleImage();
+      handleFiles([sample]);
+    });
+
+    resetBtn?.addEventListener('click', () => {
+      imageQueue = [];
+      editorState.classList.add('hidden');
+      dropzoneState.classList.remove('hidden');
+      fileInput.value = '';
+    });
+
+    // Window paste support
+    window.addEventListener('paste', (e: ClipboardEvent) => {
+      if (e.clipboardData && e.clipboardData.files.length > 0) {
+        handleFiles(e.clipboardData.files);
+      }
+    });
+
+    // Tab buttons
+    tabBtnTarget.addEventListener('click', () => switchTab('target'));
+    tabBtnDim.addEventListener('click', () => switchTab('dimensions'));
+    tabBtnPresets.addEventListener('click', () => switchTab('presets'));
+    tabBtnCrop.addEventListener('click', () => switchTab('crop'));
+
+    // Target size inputs
+    targetSizeInput.addEventListener('input', () => {
+      const val = parseFloat(targetSizeInput.value) || 50;
+      targetKb = targetSizeUnit.value === 'MB' ? val * 1024 : val;
+      processImage();
+    });
+
+    targetSizeUnit.addEventListener('change', () => {
+      const val = parseFloat(targetSizeInput.value) || 50;
+      targetKb = targetSizeUnit.value === 'MB' ? val * 1024 : val;
+      processImage();
+    });
+
+    // Quick target chips
+    document.querySelectorAll('.chip-target').forEach((chip) => {
+      chip.addEventListener('click', () => {
+        document.querySelectorAll('.chip-target').forEach((c) => {
+          c.classList.remove('active', 'border-link', 'bg-link/10', 'text-link', 'font-semibold');
+          c.classList.add('border-hairline', 'bg-canvas-elevated');
+        });
+        chip.classList.add('active', 'border-link', 'bg-link/10', 'text-link', 'font-semibold');
+        chip.classList.remove('border-hairline', 'bg-canvas-elevated');
+
+        const kb = parseInt(chip.getAttribute('data-target-kb') || '100', 10);
+        targetKb = kb;
+        if (kb >= 1024 && kb % 1024 === 0) {
+          targetSizeInput.value = (kb / 1024).toString();
+          targetSizeUnit.value = 'MB';
+        } else {
+          targetSizeInput.value = kb.toString();
+          targetSizeUnit.value = 'KB';
+        }
+        processImage();
+      });
+    });
+
+    // Format selection buttons
+    document.querySelectorAll('.fmt-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.fmt-btn').forEach((b) => {
+          b.classList.remove('active', 'border-link', 'bg-link/10', 'text-link');
+          b.classList.add('border-hairline', 'bg-canvas-elevated', 'text-ink');
+        });
+        btn.classList.add('active', 'border-link', 'bg-link/10', 'text-link');
+        btn.classList.remove('border-hairline', 'bg-canvas-elevated', 'text-ink');
+        targetFormat = btn.getAttribute('data-format') || 'auto';
+        processImage();
+      });
+    });
+
+    // Dimension inputs
+    dimWidthInput.addEventListener('input', () => {
+      const item = imageQueue[activeIndex];
+      if (!item) return;
+      const w = parseInt(dimWidthInput.value, 10) || 100;
+      customWidth = w;
+      if (lockAspect && item.origWidth > 0) {
+        customHeight = Math.round((w / item.origWidth) * item.origHeight);
+        dimHeightInput.value = customHeight.toString();
+      }
+      processImage();
+    });
+
+    dimHeightInput.addEventListener('input', () => {
+      const item = imageQueue[activeIndex];
+      if (!item) return;
+      const h = parseInt(dimHeightInput.value, 10) || 100;
+      customHeight = h;
+      if (lockAspect && item.origHeight > 0) {
+        customWidth = Math.round((h / item.origHeight) * item.origWidth);
+        dimWidthInput.value = customWidth.toString();
+      }
+      processImage();
+    });
+
+    lockAspectCheckbox.addEventListener('change', () => {
+      lockAspect = lockAspectCheckbox.checked;
+    });
+
+    qualitySlider.addEventListener('input', () => {
+      const val = parseInt(qualitySlider.value, 10);
+      compressionQuality = val / 100;
+      qualityValLabel.textContent = `${val}%`;
+      processImage();
+    });
+
+    // Preset Category Tabs
+    document.querySelectorAll('.preset-cat-btn').forEach((catBtn) => {
+      catBtn.addEventListener('click', () => {
+        document.querySelectorAll('.preset-cat-btn').forEach((b) => {
+          b.classList.remove('active', 'bg-hairline-soft', 'font-semibold', 'text-ink');
+          b.classList.add('text-body');
+        });
+        catBtn.classList.add('active', 'bg-hairline-soft', 'font-semibold', 'text-ink');
+        activePresetCat = catBtn.getAttribute('data-preset-cat') || 'social';
+        renderPresetsList();
+      });
+    });
+
+    // Rotate and Flip Buttons
+    document.getElementById('rotate-cw-btn')?.addEventListener('click', () => {
+      const item = imageQueue[activeIndex];
+      if (!item) return;
+      item.rotation = (item.rotation + 90) % 360;
+      processImage();
+    });
+
+    document.getElementById('rotate-ccw-btn')?.addEventListener('click', () => {
+      const item = imageQueue[activeIndex];
+      if (!item) return;
+      item.rotation = (item.rotation + 270) % 360;
+      processImage();
+    });
+
+    document.getElementById('flip-h-btn')?.addEventListener('click', () => {
+      const item = imageQueue[activeIndex];
+      if (!item) return;
+      item.flipH = !item.flipH;
+      processImage();
+    });
+
+    document.getElementById('flip-v-btn')?.addEventListener('click', () => {
+      const item = imageQueue[activeIndex];
+      if (!item) return;
+      item.flipV = !item.flipV;
+      processImage();
+    });
+
+    // AI & Filter toggles
+    aiSharpenToggle.addEventListener('change', () => {
+      isAiSharpen = aiSharpenToggle.checked;
+      processImage();
+    });
+    stripExifToggle.addEventListener('change', () => {
+      isStripExif = stripExifToggle.checked;
+    });
+    autoContrastToggle.addEventListener('change', () => {
+      isAutoContrast = autoContrastToggle.checked;
+      processImage();
+    });
+
+    // Split Slider Drag Controller
+    let isDraggingSlider = false;
+    const updateSliderPos = (clientX: number) => {
+      const rect = splitContainer.getBoundingClientRect();
+      const pos = Math.max(0, Math.min(rect.width, clientX - rect.left));
+      const pct = (pos / rect.width) * 100;
+      beforeClipLayer.style.width = `${pct}%`;
+      sliderHandle.style.left = `${pct}%`;
+    };
+
+    sliderHandle.addEventListener('mousedown', () => (isDraggingSlider = true));
+    sliderHandle.addEventListener('touchstart', () => (isDraggingSlider = true));
+
+    window.addEventListener('mousemove', (e) => {
+      if (isDraggingSlider) updateSliderPos(e.clientX);
+    });
+    window.addEventListener('touchmove', (e) => {
+      if (isDraggingSlider && e.touches[0]) updateSliderPos(e.touches[0].clientX);
+    });
+    window.addEventListener('mouseup', () => (isDraggingSlider = false));
+    window.addEventListener('touchend', () => (isDraggingSlider = false));
+
+    // Single Download Button
+    downloadSingleBtn.addEventListener('click', () => {
+      const item = imageQueue[activeIndex];
+      if (!item || !item.resultBlob) return;
+      const ext = targetFormat === 'image/webp' ? '.webp' : targetFormat === 'image/png' ? '.png' : '.jpg';
+      const baseName = item.name.substring(0, item.name.lastIndexOf('.')) || item.name;
+      const link = document.createElement('a');
+      link.href = item.resultDataUrl!;
+      link.download = `${baseName}-resized${ext}`;
+      link.click();
+    });
+
+    // Batch ZIP Download Button
+    downloadZipBtn.addEventListener('click', async () => {
+      if (imageQueue.length === 0) return;
+      spinner.classList.remove('hidden');
+      const zip = new JSZip();
+
+      for (let i = 0; i < imageQueue.length; i++) {
+        const itm = imageQueue[i];
+        if (itm.resultBlob) {
+          const ext = targetFormat === 'image/webp' ? '.webp' : targetFormat === 'image/png' ? '.png' : '.jpg';
+          const baseName = itm.name.substring(0, itm.name.lastIndexOf('.')) || itm.name;
+          zip.file(`${baseName}-resized-${i + 1}${ext}`, itm.resultBlob);
+        }
+      }
+
+      const zipBlob = await zip.generateAsync({ type: 'blob' });
+      const link = document.createElement('a');
+      link.href = URL.createObjectURL(zipBlob);
+      link.download = 'images-resized-ai-batch.zip';
+      link.click();
+      spinner.classList.add('hidden');
+    });
+  }
+
+  // Init after load
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init);
+  } else {
+    init();
+  }
+  document.addEventListener('astro:after-swap', init);
+</script>

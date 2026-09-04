@@ -1,0 +1,104 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --canvas: #fafafa;
+    --canvas-elevated: #ffffff;
+    --ink: #171717;
+    --body: #4d4d4d;
+    --mute: #8f8f8f;
+    --faint: #a1a1a1;
+    --hairline: #ebebeb;
+    --hairline-soft: #f2f2f2;
+    --primary: #171717;
+    --on-primary: #ffffff;
+    --link: #0070f3;
+    --link-deep: #0761d1;
+    --link-soft: #d3e5ff;
+    --card-shadow: 0px 1px 2px rgba(0, 0, 0, 0.04);
+  }
+
+  .dark {
+    --canvas: #09090b;
+    --canvas-elevated: #141417;
+    --ink: #ededed;
+    --body: #a1a1aa;
+    --mute: #71717a;
+    --faint: #52525b;
+    --hairline: #27272a;
+    --hairline-soft: #18181b;
+    --primary: #ededed;
+    --on-primary: #09090b;
+    --link: #3b82f6;
+    --link-deep: #60a5fa;
+    --link-soft: #1e293b;
+    --card-shadow: 0px 1px 3px rgba(0, 0, 0, 0.4);
+  }
+}
+
+@theme {
+  --color-canvas: var(--canvas);
+  --color-canvas-elevated: var(--canvas-elevated);
+  --color-ink: var(--ink);
+  --color-body: var(--body);
+  --color-mute: var(--mute);
+  --color-faint: var(--faint);
+  --color-hairline: var(--hairline);
+  --color-hairline-soft: var(--hairline-soft);
+  --color-primary: var(--primary);
+  --color-on-primary: var(--on-primary);
+  --color-link: var(--link);
+  --color-link-deep: var(--link-deep);
+  --color-link-soft: var(--link-soft);
+  --font-sans: 'Geist', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: 'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+body {
+  background-color: var(--canvas);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Geist Typography Tracking Utilities */
+.tracking-display-xl {
+  letter-spacing: -0.05em;
+}
+
+.tracking-heading-lg {
+  letter-spacing: -0.04em;
+}
+
+.tracking-heading-md {
+  letter-spacing: -0.02em;
+}
+
+/* Hero Mesh Gradient */
+.mesh-gradient-bg {
+  background: radial-gradient(circle at 50% 0%, rgba(0, 124, 240, 0.14) 0%, rgba(121, 40, 202, 0.1) 35%, rgba(255, 0, 128, 0.05) 60%, transparent 80%);
+}
+
+.dark .mesh-gradient-bg {
+  background: radial-gradient(circle at 50% 0%, rgba(0, 124, 240, 0.22) 0%, rgba(121, 40, 202, 0.16) 35%, rgba(255, 0, 128, 0.08) 60%, transparent 80%);
+}
+
+/* Before / After Slider Styling */
+.comparison-slider-handle {
+  touch-action: none;
+  cursor: ew-resize;
+}
+
+/* Custom Scrollbar for Batch List */
+.custom-scrollbar::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background-color: var(--hairline);
+  border-radius: 9999px;
+}

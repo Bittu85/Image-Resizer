@@ -1,0 +1,138 @@
+---
+// PresetsSection.astro - Interactive catalog of popular dimension and file size templates
+---
+
+<section id="social-presets" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24 border-t border-hairline">
+  <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-12">
+    <div class="space-y-2">
+      <div class="text-xs font-mono uppercase tracking-widest text-mute">
+        PRE-CONFIGURED SIZES
+      </div>
+      <h2 class="text-3xl sm:text-4xl font-semibold tracking-heading-lg text-ink">
+        Popular Social Media & Official Document Presets
+      </h2>
+      <p class="text-sm sm:text-base text-body max-w-xl">
+        Never search for aspect ratios or portal file size limits again. Jump directly into pre-configured dimensions.
+      </p>
+    </div>
+
+    <a href="#resizer-tool" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full border border-hairline bg-canvas-elevated hover:bg-hairline-soft text-xs font-medium text-ink transition-colors w-fit">
+      <span>Upload & Apply Preset</span>
+      <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+    </a>
+  </div>
+
+  <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+    
+    <!-- Group 1: Social Media Presets -->
+    <div class="p-6 rounded-xl border border-hairline bg-canvas-elevated space-y-4">
+      <div class="flex items-center justify-between pb-3 border-b border-hairline">
+        <h3 class="text-sm font-semibold text-ink flex items-center gap-2">
+          <span class="w-2 h-2 rounded-full bg-pink-500"></span>
+          Social Media Platforms
+        </h3>
+        <span class="text-[10px] font-mono text-mute">6 Presets</span>
+      </div>
+
+      <ul class="space-y-3 text-xs font-mono">
+        <li class="flex items-center justify-between p-2 rounded-md bg-canvas">
+          <span class="text-ink font-semibold">Instagram Square</span>
+          <span class="text-mute">1080 x 1080 px (1:1)</span>
+        </li>
+        <li class="flex items-center justify-between p-2 rounded-md bg-canvas">
+          <span class="text-ink font-semibold">Instagram Story / Reel</span>
+          <span class="text-mute">1080 x 1920 px (9:16)</span>
+        </li>
+        <li class="flex items-center justify-between p-2 rounded-md bg-canvas">
+          <span class="text-ink font-semibold">YouTube Thumbnail</span>
+          <span class="text-mute">1280 x 720 px (&lt;2MB)</span>
+        </li>
+        <li class="flex items-center justify-between p-2 rounded-md bg-canvas">
+          <span class="text-ink font-semibold">Twitter / X Post</span>
+          <span class="text-mute">1200 x 675 px (16:9)</span>
+        </li>
+        <li class="flex items-center justify-between p-2 rounded-md bg-canvas">
+          <span class="text-ink font-semibold">LinkedIn Banner</span>
+          <span class="text-mute">1584 x 396 px (4:1)</span>
+        </li>
+      </ul>
+    </div>
+
+    <!-- Group 2: Official ID & Passport Presets -->
+    <div class="p-6 rounded-xl border border-hairline bg-canvas-elevated space-y-4">
+      <div class="flex items-center justify-between pb-3 border-b border-hairline">
+        <h3 class="text-sm font-semibold text-ink flex items-center gap-2">
+          <span class="w-2 h-2 rounded-full bg-blue-500"></span>
+          Passports & Government IDs
+        </h3>
+        <span class="text-[10px] font-mono text-mute">Strict KB Specs</span>
+      </div>
+
+      <ul class="space-y-3 text-xs font-mono">
+        <li class="flex items-center justify-between p-2 rounded-md bg-canvas">
+          <div>
+            <p class="text-ink font-semibold">US Passport / Visa</p>
+            <p class="text-[10px] text-mute">2x2 inch @ 300 DPI</p>
+          </div>
+          <span class="px-2 py-0.5 rounded bg-blue-500/10 text-blue-500 font-bold">&lt; 240 KB</span>
+        </li>
+        <li class="flex items-center justify-between p-2 rounded-md bg-canvas">
+          <div>
+            <p class="text-ink font-semibold">Schengen Visa</p>
+            <p class="text-[10px] text-mute">35 x 45 mm</p>
+          </div>
+          <span class="px-2 py-0.5 rounded bg-blue-500/10 text-blue-500 font-bold">&lt; 200 KB</span>
+        </li>
+        <li class="flex items-center justify-between p-2 rounded-md bg-canvas">
+          <div>
+            <p class="text-ink font-semibold">Govt Portal Exam Photo</p>
+            <p class="text-[10px] text-mute">200 x 230 px</p>
+          </div>
+          <span class="px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-500 font-bold">&lt; 50 KB</span>
+        </li>
+        <li class="flex items-center justify-between p-2 rounded-md bg-canvas">
+          <div>
+            <p class="text-ink font-semibold">Digital Signature</p>
+            <p class="text-[10px] text-mute">140 x 60 px</p>
+          </div>
+          <span class="px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-500 font-bold">&lt; 20 KB</span>
+        </li>
+      </ul>
+    </div>
+
+    <!-- Group 3: Web & E-commerce Presets -->
+    <div class="p-6 rounded-xl border border-hairline bg-canvas-elevated space-y-4">
+      <div class="flex items-center justify-between pb-3 border-b border-hairline">
+        <h3 class="text-sm font-semibold text-ink flex items-center gap-2">
+          <span class="w-2 h-2 rounded-full bg-violet-500"></span>
+          Web & E-Commerce
+        </h3>
+        <span class="text-[10px] font-mono text-mute">Speed Optimized</span>
+      </div>
+
+      <ul class="space-y-3 text-xs font-mono">
+        <li class="flex items-center justify-between p-2 rounded-md bg-canvas">
+          <span class="text-ink font-semibold">Hero Web Banner</span>
+          <span class="text-mute">1920 x 1080 px (WebP)</span>
+        </li>
+        <li class="flex items-center justify-between p-2 rounded-md bg-canvas">
+          <span class="text-ink font-semibold">Shopify Product Image</span>
+          <span class="text-mute">2048 x 2048 px (Square)</span>
+        </li>
+        <li class="flex items-center justify-between p-2 rounded-md bg-canvas">
+          <span class="text-ink font-semibold">Amazon Main Image</span>
+          <span class="text-mute">1600 x 1600 px (&gt;1000px)</span>
+        </li>
+        <li class="flex items-center justify-between p-2 rounded-md bg-canvas">
+          <span class="text-ink font-semibold">High-Res App Favicon</span>
+          <span class="text-mute">512 x 512 px (PNG)</span>
+        </li>
+        <li class="flex items-center justify-between p-2 rounded-md bg-canvas">
+          <span class="text-ink font-semibold">Standard User Avatar</span>
+          <span class="text-mute">400 x 400 px (&lt;80KB)</span>
+        </li>
+      </ul>
+    </div>
+
+  </div>
+</section>

@@ -1,0 +1,73 @@
+---
+// FaqSection.astro - Accordion FAQ with SEO Schema Markup
+const faqs = [
+  {
+    q: "How do I resize an image to an exact target file size (e.g. 50 KB, 100 KB, 200 KB)?",
+    a: "Select the 'Target Size (KB)' tab in the resizer workstation, type in your desired size (for example, 50 KB for government exams or 200 KB for passport portals), and our smart binary-search compression engine will iteratively balance quality and resolution to match your exact file size requirement without trial and error."
+  },
+  {
+    q: "Are my images uploaded to any remote server or cloud?",
+    a: "No! Unlike traditional image resizer websites, Image Resizer AI processes 100% of your images locally in your web browser using HTML5 Canvas and client-side Web Workers. Your personal photos, sensitive documents, and IDs never leave your device."
+  },
+  {
+    q: "What image formats are supported?",
+    a: "You can upload JPEG, PNG, WebP, AVIF, GIF, BMP, and SVG files. You can export resized images as optimized JPG, WebP, or PNG formats with custom compression levels."
+  },
+  {
+    q: "What is AI Bicubic Sharpening and why is it useful?",
+    a: "When you downscale large high-resolution images to smaller sizes (e.g. from 4K down to 1080p or 500px), bilinear algorithms tend to blur fine details and soften text. Our smart convolution sharpening filter restores edge crispness and contrast so the resized output looks tack sharp."
+  },
+  {
+    q: "Can I resize multiple images in bulk at the same time?",
+    a: "Yes! You can drag and drop dozens or hundreds of images at once into the dropzone. Switch between images in the batch thumbnail strip to inspect individual results, and click 'Download All (ZIP)' to export everything in a single archive."
+  },
+  {
+    q: "Is Image Resizer AI completely free to use?",
+    a: "Yes, Image Resizer AI is 100% free with no subscriptions, no file size upload limits, no watermarks, and no mandatory account creation."
+  }
+];
+---
+
+<section id="faq" class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24 border-t border-hairline">
+  <div class="text-center space-y-3 mb-12">
+    <div class="text-xs font-mono uppercase tracking-widest text-mute">
+      FREQUENTLY ASKED QUESTIONS
+    </div>
+    <h2 class="text-3xl sm:text-4xl font-semibold tracking-heading-lg text-ink">
+      Got Questions? We’ve Got Answers.
+    </h2>
+    <p class="text-sm sm:text-base text-body">
+      Everything you need to know about target resizing, privacy, and image formats.
+    </p>
+  </div>
+
+  <div class="space-y-4">
+    {faqs.map((faq, idx) => (
+      <details class="group p-5 rounded-xl border border-hairline bg-canvas-elevated hover:border-link/40 transition-colors [&_summary::-webkit-details-marker]:hidden">
+        <summary class="flex items-center justify-between cursor-pointer font-medium text-sm sm:text-base text-ink gap-4 select-none">
+          <span>{faq.q}</span>
+          <span class="w-6 h-6 rounded-full border border-hairline flex items-center justify-center shrink-0 text-mute group-open:rotate-180 transition-transform duration-200">
+            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </span>
+        </summary>
+        <div class="pt-3 text-xs sm:text-sm text-body leading-relaxed border-t border-hairline/60 mt-3">
+          {faq.a}
+        </div>
+      </details>
+    ))}
+  </div>
+
+  <!-- Schema.org FAQ JSON-LD -->
+  <script type="application/ld+json" set:html={JSON.stringify({
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": faqs.map(f => ({
+      "@type": "Question",
+      "name": f.q,
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": f.a
+      }
+    }))
+  })} />
+</section>

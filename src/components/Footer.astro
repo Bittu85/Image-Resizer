@@ -1,0 +1,69 @@
+---
+// Footer.astro - Geist-styled Footer based on DESIGN.md
+const year = new Date().getFullYear();
+---
+
+<footer class="border-t border-hairline bg-canvas transition-colors duration-200">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
+    <div class="grid grid-cols-1 md:grid-cols-4 gap-8 mb-12">
+      
+      <!-- Brand & Mission -->
+      <div class="space-y-4 md:col-span-2">
+        <a href="/" class="flex items-center gap-2.5">
+          <div class="w-7 h-7 rounded-lg bg-ink flex items-center justify-center text-canvas shadow-xs">
+            <svg class="w-3.5 h-3.5 text-canvas-elevated" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <path d="M15 3h6v6"></path>
+              <path d="M9 21H3v-6"></path>
+              <path d="M21 3l-7 7"></path>
+              <path d="M3 21l7-7"></path>
+            </svg>
+          </div>
+          <span class="font-semibold text-sm tracking-tight text-ink">Image Resizer AI</span>
+        </a>
+        <p class="text-xs text-body max-w-sm leading-relaxed">
+          The next-generation, privacy-first online image resizer. Compress and resize to exact target file sizes (KB/MB) completely inside your web browser. Zero server uploads.
+        </p>
+        <div class="flex items-center gap-2 text-xs font-mono text-mute">
+          <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+          <span>100% Client-Side Engine • imageresizerai.com</span>
+        </div>
+      </div>
+
+      <!-- Quick Tools -->
+      <div class="space-y-3">
+        <p class="text-xs font-mono uppercase tracking-wider text-ink font-semibold">Resize Features</p>
+        <ul class="space-y-2 text-xs text-body">
+          <li><a href="#target-size-feature" class="hover:text-ink transition-colors">Target Size in KB (20KB, 50KB, 200KB)</a></li>
+          <li><a href="#resizer-tool" class="hover:text-ink transition-colors">Resize by Pixels & Percentage</a></li>
+          <li><a href="#resizer-tool" class="hover:text-ink transition-colors">DPI & Print Dimensions (in, mm, cm)</a></li>
+          <li><a href="#social-presets" class="hover:text-ink transition-colors">Social Media & Passport Presets</a></li>
+          <li><a href="#resizer-tool" class="hover:text-ink transition-colors">Batch Image Converter (ZIP)</a></li>
+        </ul>
+      </div>
+
+      <!-- Privacy & Legal -->
+      <div class="space-y-3">
+        <p class="text-xs font-mono uppercase tracking-wider text-ink font-semibold">Privacy & Security</p>
+        <ul class="space-y-2 text-xs text-body">
+          <li><span class="text-emerald-500 font-medium">✓ Zero Cloud Storage</span></li>
+          <li><span class="text-emerald-500 font-medium">✓ No Account Required</span></li>
+          <li><span class="text-emerald-500 font-medium">✓ Automatic EXIF Stripping</span></li>
+          <li><span class="text-emerald-500 font-medium">✓ Client-Side In-Memory Processing</span></li>
+        </ul>
+      </div>
+
+    </div>
+
+    <!-- Bottom Bar -->
+    <div class="pt-8 border-t border-hairline flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-mono text-mute">
+      <p>© {year} Image Resizer AI. All rights reserved.</p>
+      <div class="flex items-center gap-4">
+        <span>Fast</span>
+        <span>•</span>
+        <span>Private</span>
+        <span>•</span>
+        <span>Exact KB</span>
+      </div>
+    </div>
+  </div>
+</footer>
