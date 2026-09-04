@@ -5,10 +5,10 @@ const year = new Date().getFullYear();
 
 <footer class="border-t border-hairline bg-canvas transition-colors duration-200">
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
-    <div class="grid grid-cols-1 md:grid-cols-4 gap-8 mb-12">
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 mb-12">
       
       <!-- Brand & Mission -->
-      <div class="space-y-4 md:col-span-2">
+      <div class="space-y-4 sm:col-span-2 lg:col-span-1">
         <a href="/" class="flex items-center gap-2.5">
           <div class="w-7 h-7 rounded-lg bg-ink flex items-center justify-center text-canvas shadow-xs">
             <svg class="w-3.5 h-3.5 text-canvas-elevated" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
@@ -20,12 +20,12 @@ const year = new Date().getFullYear();
           </div>
           <span class="font-semibold text-sm tracking-tight text-ink">Image Resizer AI</span>
         </a>
-        <p class="text-xs text-body max-w-sm leading-relaxed">
+        <p class="text-xs text-body leading-relaxed">
           The next-generation, privacy-first online image resizer. Compress and resize to exact target file sizes (KB/MB) completely inside your web browser. Zero server uploads.
         </p>
         <div class="flex items-center gap-2 text-xs font-mono text-mute">
           <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
-          <span>100% Client-Side Engine • imageresizerai.com</span>
+          <span>100% Client-Side Engine • imagesresizerai.com</span>
         </div>
       </div>
 
@@ -33,22 +33,34 @@ const year = new Date().getFullYear();
       <div class="space-y-3">
         <p class="text-xs font-mono uppercase tracking-wider text-ink font-semibold">Resize Features</p>
         <ul class="space-y-2 text-xs text-body">
-          <li><a href="#target-size-feature" class="hover:text-ink transition-colors">Target Size in KB (20KB, 50KB, 200KB)</a></li>
-          <li><a href="#resizer-tool" class="hover:text-ink transition-colors">Resize by Pixels & Percentage</a></li>
-          <li><a href="#resizer-tool" class="hover:text-ink transition-colors">DPI & Print Dimensions (in, mm, cm)</a></li>
-          <li><a href="#social-presets" class="hover:text-ink transition-colors">Social Media & Passport Presets</a></li>
-          <li><a href="#resizer-tool" class="hover:text-ink transition-colors">Batch Image Converter (ZIP)</a></li>
+          <li><a href="/#target-size-feature" class="hover:text-ink transition-colors">Target Size in KB (20KB, 50KB, 200KB)</a></li>
+          <li><a href="/#resizer-tool" class="hover:text-ink transition-colors">Resize by Pixels & Percentage</a></li>
+          <li><a href="/#resizer-tool" class="hover:text-ink transition-colors">DPI & Print Dimensions (in, mm, cm)</a></li>
+          <li><a href="/#social-presets" class="hover:text-ink transition-colors">Social Media & Passport Presets</a></li>
+          <li><a href="/#resizer-tool" class="hover:text-ink transition-colors">Batch Image Converter (ZIP)</a></li>
         </ul>
       </div>
 
-      <!-- Privacy & Legal -->
+      <!-- Legal & Company -->
       <div class="space-y-3">
-        <p class="text-xs font-mono uppercase tracking-wider text-ink font-semibold">Privacy & Security</p>
+        <p class="text-xs font-mono uppercase tracking-wider text-ink font-semibold">Legal & Support</p>
         <ul class="space-y-2 text-xs text-body">
-          <li><span class="text-emerald-500 font-medium">✓ Zero Cloud Storage</span></li>
-          <li><span class="text-emerald-500 font-medium">✓ No Account Required</span></li>
-          <li><span class="text-emerald-500 font-medium">✓ Automatic EXIF Stripping</span></li>
-          <li><span class="text-emerald-500 font-medium">✓ Client-Side In-Memory Processing</span></li>
+          <li><a href="/privacy" class="hover:text-ink transition-colors font-medium text-ink">Privacy Policy</a></li>
+          <li><a href="/terms" class="hover:text-ink transition-colors font-medium text-ink">Terms & Conditions</a></li>
+          <li><a href="/contact" class="hover:text-ink transition-colors font-medium text-ink">Contact Us / Support</a></li>
+          <li><a href="/#faq" class="hover:text-ink transition-colors">Frequently Asked Questions</a></li>
+          <li><a href="/#how-it-works" class="hover:text-ink transition-colors">How It Works</a></li>
+        </ul>
+      </div>
+
+      <!-- Privacy & Security -->
+      <div class="space-y-3">
+        <p class="text-xs font-mono uppercase tracking-wider text-ink font-semibold">Privacy Guarantees</p>
+        <ul class="space-y-2 text-xs text-body">
+          <li class="flex items-center gap-1.5"><span class="text-emerald-500 font-medium">✓</span> <span>Zero Cloud Storage</span></li>
+          <li class="flex items-center gap-1.5"><span class="text-emerald-500 font-medium">✓</span> <span>No Account Required</span></li>
+          <li class="flex items-center gap-1.5"><span class="text-emerald-500 font-medium">✓</span> <span>Automatic EXIF Stripping</span></li>
+          <li class="flex items-center gap-1.5"><span class="text-emerald-500 font-medium">✓</span> <span>In-Memory Sandbox</span></li>
         </ul>
       </div>
 
@@ -57,12 +69,14 @@ const year = new Date().getFullYear();
     <!-- Bottom Bar -->
     <div class="pt-8 border-t border-hairline flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-mono text-mute">
       <p>© {year} Image Resizer AI. All rights reserved.</p>
-      <div class="flex items-center gap-4">
-        <span>Fast</span>
+      <div class="flex flex-wrap items-center gap-4">
+        <a href="/privacy" class="hover:text-ink transition-colors">Privacy</a>
         <span>•</span>
-        <span>Private</span>
+        <a href="/terms" class="hover:text-ink transition-colors">Terms</a>
         <span>•</span>
-        <span>Exact KB</span>
+        <a href="/contact" class="hover:text-ink transition-colors">Contact</a>
+        <span>•</span>
+        <span class="text-emerald-600 dark:text-emerald-400">Exact KB Engine</span>
       </div>
     </div>
   </div>

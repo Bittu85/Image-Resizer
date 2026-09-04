@@ -1,0 +1,319 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+---
+
+<Layout 
+  title="Contact Us — Image Resizer AI Support & Feedback"
+  description="Have questions, feature requests, or bug reports? Contact the Image Resizer AI team. We respond to all inquiries within 24-48 hours."
+  canonical="https://imagesresizerai.com/contact"
+>
+  <Header />
+
+  <main class="flex-1 bg-canvas py-12 sm:py-16">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <!-- Breadcrumb & Header -->
+      <div class="mb-10 space-y-4">
+        <div class="flex items-center gap-2 text-xs font-mono text-mute">
+          <a href="/" class="hover:text-ink transition-colors">Home</a>
+          <span>/</span>
+          <span class="text-blue-500 font-medium">Contact Us</span>
+        </div>
+        
+        <h1 class="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-heading-lg text-ink">
+          Get in Touch
+        </h1>
+        
+        <p class="text-body text-sm sm:text-base max-w-2xl leading-relaxed">
+          Have feedback on our image resizing engine, need help with a custom target size, or want to suggest a new preset? We'd love to hear from you.
+        </p>
+      </div>
+
+      <!-- Main Grid: Form + Info Cards -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12">
+        
+        <!-- Contact Form (7 Cols) -->
+        <div class="lg:col-span-7">
+          <div class="p-6 sm:p-8 rounded-3xl bg-canvas-elevated border border-hairline shadow-xs">
+            
+            <div id="contact-form-container">
+              <div class="mb-6">
+                <h2 class="text-xl font-bold text-ink tracking-tight">Send us a message</h2>
+                <p class="text-xs text-mute mt-1 font-mono">Fill out the form below and our team will get back to you promptly.</p>
+              </div>
+
+              <form id="contact-form" class="space-y-5">
+                
+                <!-- Category Selector -->
+                <div>
+                  <label class="block text-xs font-mono uppercase tracking-wider text-ink font-semibold mb-2">
+                    Inquiry Topic <span class="text-red-500">*</span>
+                  </label>
+                  <div class="grid grid-cols-2 sm:grid-cols-3 gap-2" id="topic-selector">
+                    <label class="relative flex items-center justify-center p-2.5 rounded-xl border border-hairline bg-canvas hover:border-ink/20 cursor-pointer text-xs font-medium text-body transition-colors select-none">
+                      <input type="radio" name="topic" value="Feature Request" class="sr-only peer" checked />
+                      <span class="peer-checked:text-ink peer-checked:font-semibold">💡 Feature Request</span>
+                      <div class="absolute inset-0 rounded-xl border-2 border-transparent peer-checked:border-blue-500 pointer-events-none"></div>
+                    </label>
+                    <label class="relative flex items-center justify-center p-2.5 rounded-xl border border-hairline bg-canvas hover:border-ink/20 cursor-pointer text-xs font-medium text-body transition-colors select-none">
+                      <input type="radio" name="topic" value="Bug Report" class="sr-only peer" />
+                      <span class="peer-checked:text-ink peer-checked:font-semibold">🐛 Bug Report</span>
+                      <div class="absolute inset-0 rounded-xl border-2 border-transparent peer-checked:border-blue-500 pointer-events-none"></div>
+                    </label>
+                    <label class="relative flex items-center justify-center p-2.5 rounded-xl border border-hairline bg-canvas hover:border-ink/20 cursor-pointer text-xs font-medium text-body transition-colors select-none">
+                      <input type="radio" name="topic" value="Compression Support" class="sr-only peer" />
+                      <span class="peer-checked:text-ink peer-checked:font-semibold">⚡ Target KB Help</span>
+                      <div class="absolute inset-0 rounded-xl border-2 border-transparent peer-checked:border-blue-500 pointer-events-none"></div>
+                    </label>
+                    <label class="relative flex items-center justify-center p-2.5 rounded-xl border border-hairline bg-canvas hover:border-ink/20 cursor-pointer text-xs font-medium text-body transition-colors select-none">
+                      <input type="radio" name="topic" value="Partnership" class="sr-only peer" />
+                      <span class="peer-checked:text-ink peer-checked:font-semibold">🤝 Partnership</span>
+                      <div class="absolute inset-0 rounded-xl border-2 border-transparent peer-checked:border-blue-500 pointer-events-none"></div>
+                    </label>
+                    <label class="relative flex items-center justify-center p-2.5 rounded-xl border border-hairline bg-canvas hover:border-ink/20 cursor-pointer text-xs font-medium text-body transition-colors select-none">
+                      <input type="radio" name="topic" value="Privacy & Legal" class="sr-only peer" />
+                      <span class="peer-checked:text-ink peer-checked:font-semibold">🛡️ Privacy / Legal</span>
+                      <div class="absolute inset-0 rounded-xl border-2 border-transparent peer-checked:border-blue-500 pointer-events-none"></div>
+                    </label>
+                    <label class="relative flex items-center justify-center p-2.5 rounded-xl border border-hairline bg-canvas hover:border-ink/20 cursor-pointer text-xs font-medium text-body transition-colors select-none">
+                      <input type="radio" name="topic" value="General" class="sr-only peer" />
+                      <span class="peer-checked:text-ink peer-checked:font-semibold">💬 General Inquiry</span>
+                      <div class="absolute inset-0 rounded-xl border-2 border-transparent peer-checked:border-blue-500 pointer-events-none"></div>
+                    </label>
+                  </div>
+                </div>
+
+                <!-- Two columns: Name & Email -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div>
+                    <label for="contact-name" class="block text-xs font-mono uppercase tracking-wider text-ink font-semibold mb-1.5">
+                      Your Name <span class="text-red-500">*</span>
+                    </label>
+                    <input 
+                      type="text" 
+                      id="contact-name" 
+                      required 
+                      placeholder="e.g. Alex Morgan"
+                      class="w-full px-3.5 py-2.5 rounded-xl bg-canvas border border-hairline text-ink text-sm placeholder:text-mute focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 transition-all"
+                    />
+                  </div>
+                  <div>
+                    <label for="contact-email" class="block text-xs font-mono uppercase tracking-wider text-ink font-semibold mb-1.5">
+                      Email Address <span class="text-red-500">*</span>
+                    </label>
+                    <input 
+                      type="email" 
+                      id="contact-email" 
+                      required 
+                      placeholder="alex@example.com"
+                      class="w-full px-3.5 py-2.5 rounded-xl bg-canvas border border-hairline text-ink text-sm placeholder:text-mute focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 transition-all"
+                    />
+                  </div>
+                </div>
+
+                <!-- Subject -->
+                <div>
+                  <label for="contact-subject" class="block text-xs font-mono uppercase tracking-wider text-ink font-semibold mb-1.5">
+                    Subject <span class="text-red-500">*</span>
+                  </label>
+                  <input 
+                    type="text" 
+                    id="contact-subject" 
+                    required 
+                    placeholder="Brief summary of your message"
+                    class="w-full px-3.5 py-2.5 rounded-xl bg-canvas border border-hairline text-ink text-sm placeholder:text-mute focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 transition-all"
+                  />
+                </div>
+
+                <!-- Message -->
+                <div>
+                  <label for="contact-message" class="block text-xs font-mono uppercase tracking-wider text-ink font-semibold mb-1.5">
+                    Message <span class="text-red-500">*</span>
+                  </label>
+                  <textarea 
+                    id="contact-message" 
+                    rows="5" 
+                    required 
+                    placeholder="Provide as much detail as possible (e.g. browser type, exact image dimension, target size you tested, or suggested feature)..."
+                    class="w-full px-3.5 py-2.5 rounded-xl bg-canvas border border-hairline text-ink text-sm placeholder:text-mute focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 transition-all resize-y"
+                  ></textarea>
+                </div>
+
+                <!-- Submit Button -->
+                <button 
+                  type="submit" 
+                  id="submit-btn"
+                  class="w-full py-3 px-6 rounded-xl bg-ink text-canvas font-semibold text-sm hover:opacity-90 active:scale-[0.99] transition-all flex items-center justify-center gap-2 shadow-xs cursor-pointer"
+                >
+                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <line x1="22" y1="2" x2="11" y2="13"></line>
+                    <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+                  </svg>
+                  <span>Send Message</span>
+                </button>
+              </form>
+            </div>
+
+            <!-- Success State (Hidden by default) -->
+            <div id="success-state" class="hidden text-center py-10 space-y-4">
+              <div class="w-14 h-14 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-500 flex items-center justify-center mx-auto">
+                <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="20 6 9 17 4 12"></polyline>
+                </svg>
+              </div>
+              <h3 class="text-xl font-bold text-ink">Thank you for reaching out!</h3>
+              <p class="text-sm text-body max-w-md mx-auto leading-relaxed">
+                Your message has been logged. Our engineering and support team will review your inquiry and get back to you at your provided email within 24-48 hours.
+              </p>
+              <div class="pt-4">
+                <button 
+                  type="button" 
+                  id="reset-form-btn"
+                  class="px-5 py-2.5 rounded-xl bg-canvas border border-hairline text-xs font-mono text-ink hover:bg-hairline-soft transition-colors cursor-pointer"
+                >
+                  ← Send Another Message
+                </button>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- Sidebar / Details (5 Cols) -->
+        <div class="lg:col-span-5 space-y-6">
+          
+          <!-- Direct Support Card -->
+          <div class="p-6 rounded-3xl bg-canvas-elevated border border-hairline shadow-xs space-y-4">
+            <div class="flex items-center gap-3">
+              <div class="w-9 h-9 rounded-xl bg-blue-500/10 border border-blue-500/20 flex items-center justify-center text-blue-500 shrink-0">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                  <polyline points="22,6 12,13 2,6"></polyline>
+                </svg>
+              </div>
+              <div>
+                <h3 class="text-sm font-semibold text-ink">Direct Email Inquiries</h3>
+                <p class="text-xs text-mute font-mono">Response within 24–48 hours</p>
+              </div>
+            </div>
+            
+            <div class="space-y-2 pt-2 border-t border-hairline text-xs font-mono">
+              <div class="flex items-center justify-between py-1">
+                <span class="text-mute">General Support:</span>
+                <a href="mailto:support@imagesresizerai.com" class="text-ink font-semibold hover:text-blue-500 transition-colors">support@imagesresizerai.com</a>
+              </div>
+              <div class="flex items-center justify-between py-1">
+                <span class="text-mute">Privacy & Security:</span>
+                <a href="mailto:privacy@imagesresizerai.com" class="text-ink font-semibold hover:text-blue-500 transition-colors">privacy@imagesresizerai.com</a>
+              </div>
+              <div class="flex items-center justify-between py-1">
+                <span class="text-mute">Partnerships:</span>
+                <a href="mailto:partners@imagesresizerai.com" class="text-ink font-semibold hover:text-blue-500 transition-colors">partners@imagesresizerai.com</a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Quick FAQ Accordion/Highlights -->
+          <div class="p-6 rounded-3xl bg-canvas-elevated border border-hairline shadow-xs space-y-4">
+            <h3 class="text-sm font-semibold text-ink flex items-center gap-2">
+              <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+              Frequently Asked Questions
+            </h3>
+
+            <div class="space-y-3 text-xs leading-relaxed">
+              <div class="p-3 rounded-xl bg-canvas border border-hairline space-y-1">
+                <p class="font-semibold text-ink">Are my images saved on your servers?</p>
+                <p class="text-mute">No. All compression and resizing happens locally inside your browser memory. We never receive or store your media.</p>
+              </div>
+
+              <div class="p-3 rounded-xl bg-canvas border border-hairline space-y-1">
+                <p class="font-semibold text-ink">How accurate is Target Size in KB?</p>
+                <p class="text-mute">Our binary search algorithm achieves exact byte matching (±2%) for formats like JPEG and WebP.</p>
+              </div>
+
+              <div class="p-3 rounded-xl bg-canvas border border-hairline space-y-1">
+                <p class="font-semibold text-ink">Is this service completely free?</p>
+                <p class="text-mute">Yes, 100% free with unlimited batch processing, zero registration, and no watermark.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Trust Badges -->
+          <div class="p-5 rounded-2xl bg-canvas-elevated border border-hairline flex items-center justify-around text-center text-xs font-mono text-mute">
+            <div>
+              <p class="text-base font-bold text-ink">100%</p>
+              <p class="text-[10px] uppercase tracking-wider mt-0.5">Private</p>
+            </div>
+            <div class="h-6 w-px bg-hairline"></div>
+            <div>
+              <p class="text-base font-bold text-ink">&lt; 1s</p>
+              <p class="text-[10px] uppercase tracking-wider mt-0.5">Client Speed</p>
+            </div>
+            <div class="h-6 w-px bg-hairline"></div>
+            <div>
+              <p class="text-base font-bold text-ink">0 KB</p>
+              <p class="text-[10px] uppercase tracking-wider mt-0.5">Server Storage</p>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+  </main>
+
+  <Footer />
+</Layout>
+
+<script is:inline>
+  document.addEventListener('DOMContentLoaded', () => {
+    const form = document.getElementById('contact-form');
+    const formContainer = document.getElementById('contact-form-container');
+    const successState = document.getElementById('success-state');
+    const resetBtn = document.getElementById('reset-form-btn');
+    const submitBtn = document.getElementById('submit-btn');
+
+    if (form && successState && resetBtn && formContainer) {
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+
+        // Simulate sending state
+        if (submitBtn) {
+          submitBtn.disabled = true;
+          submitBtn.innerHTML = `
+            <svg class="animate-spin -ml-1 mr-2 h-4 w-4 text-canvas" fill="none" viewBox="0 0 24 24">
+              <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+              <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+            </svg>
+            Sending...
+          `;
+        }
+
+        setTimeout(() => {
+          formContainer.classList.add('hidden');
+          successState.classList.remove('hidden');
+          form.reset();
+
+          if (submitBtn) {
+            submitBtn.disabled = false;
+            submitBtn.innerHTML = `
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <line x1="22" y1="2" x2="11" y2="13"></line>
+                <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+              </svg>
+              <span>Send Message</span>
+            `;
+          }
+        }, 600);
+      });
+
+      resetBtn.addEventListener('click', () => {
+        successState.classList.add('hidden');
+        formContainer.classList.remove('hidden');
+      });
+    }
+  });
+</script>

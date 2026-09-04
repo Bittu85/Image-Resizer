@@ -1,0 +1,188 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+
+const lastUpdated = "September 4, 2026";
+---
+
+<Layout 
+  title="Privacy Policy — Image Resizer AI"
+  description="Learn how Image Resizer AI protects your privacy with 100% client-side in-browser image processing, zero image uploads, and automatic EXIF stripping."
+  canonical="https://imagesresizerai.com/privacy"
+>
+  <Header />
+
+  <main class="flex-1 bg-canvas py-12 sm:py-16">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <!-- Breadcrumb & Header -->
+      <div class="mb-10 space-y-4">
+        <div class="flex items-center gap-2 text-xs font-mono text-mute">
+          <a href="/" class="hover:text-ink transition-colors">Home</a>
+          <span>/</span>
+          <span class="text-ink">Legal</span>
+          <span>/</span>
+          <span class="text-emerald-500 font-medium">Privacy Policy</span>
+        </div>
+        
+        <h1 class="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-heading-lg text-ink">
+          Privacy Policy
+        </h1>
+        
+        <div class="flex flex-wrap items-center gap-4 text-xs font-mono text-mute pt-2 border-b border-hairline pb-6">
+          <span class="flex items-center gap-1.5 text-emerald-600 dark:text-emerald-400 font-semibold">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+            </svg>
+            100% In-Browser Privacy Guarantee
+          </span>
+          <span>•</span>
+          <span>Last Updated: {lastUpdated}</span>
+          <span>•</span>
+          <span>Zero Server Uploads</span>
+        </div>
+      </div>
+
+      <!-- Hero Privacy Shield Box -->
+      <div class="p-6 rounded-2xl bg-canvas-elevated border border-emerald-500/20 shadow-xs mb-12 relative overflow-hidden">
+        <div class="absolute -right-6 -bottom-6 w-32 h-32 bg-emerald-500/5 rounded-full blur-2xl pointer-events-none"></div>
+        <div class="flex items-start gap-4">
+          <div class="w-10 h-10 rounded-xl bg-emerald-500/10 border border-emerald-500/25 flex items-center justify-center text-emerald-600 dark:text-emerald-400 shrink-0">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <rect width="18" height="11" x="3" y="11" rx="2" ry="2"></rect>
+              <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+            </svg>
+          </div>
+          <div class="space-y-2">
+            <h3 class="text-base font-semibold text-ink">Your Photos Never Leave Your Device</h3>
+            <p class="text-xs sm:text-sm text-body leading-relaxed">
+              Unlike traditional online image compressors that upload your sensitive images to external cloud servers, <strong class="text-ink">Image Resizer AI</strong> processes everything locally inside your web browser using HTML5 Canvas and client-side binary processing. No photo, graphic, or document is ever sent to or stored on our servers.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Document Content -->
+      <div class="space-y-10 text-body text-sm sm:text-base leading-relaxed">
+        
+        <!-- Section 1 -->
+        <section class="space-y-3">
+          <h2 class="text-lg sm:text-xl font-bold text-ink flex items-center gap-2">
+            <span class="text-xs font-mono text-emerald-500 px-2 py-0.5 rounded bg-emerald-500/10 border border-emerald-500/20">01</span>
+            Data We Never Collect
+          </h2>
+          <p>
+            Because our architecture operates completely in-memory inside your browser:
+          </p>
+          <ul class="list-disc pl-6 space-y-1.5 marker:text-emerald-500 text-sm">
+            <li><strong class="text-ink">No Image Files or Thumbnails:</strong> We never receive, inspect, log, or save the images you upload.</li>
+            <li><strong class="text-ink">No Personal Documents or Signatures:</strong> Passport photos, national IDs, and signature crops remain securely within your local browser memory.</li>
+            <li><strong class="text-ink">No EXIF or GPS Metadata:</strong> Camera metadata and GPS location tags embedded in images are stripped automatically on export to preserve your anonymity.</li>
+          </ul>
+        </section>
+
+        <!-- Section 2 -->
+        <section class="space-y-3">
+          <h2 class="text-lg sm:text-xl font-bold text-ink flex items-center gap-2">
+            <span class="text-xs font-mono text-emerald-500 px-2 py-0.5 rounded bg-emerald-500/10 border border-emerald-500/20">02</span>
+            Information We May Collect Automatically
+          </h2>
+          <p>
+            To maintain service reliability, monitor site performance, and protect our infrastructure from abuse, we may collect minimal, non-personally identifiable technical telemetry when you visit the website:
+          </p>
+          <ul class="list-disc pl-6 space-y-1.5 marker:text-emerald-500 text-sm">
+            <li><strong class="text-ink">Browser and Device Details:</strong> Browser family, operating system version, and display resolution for responsive layout optimization.</li>
+            <li><strong class="text-ink">Aggregated Usage Statistics:</strong> Non-identifiable page visit counts, referring websites, and general geographical region (country level).</li>
+            <li><strong class="text-ink">Error Diagnostics:</strong> Anonymous client-side JavaScript error reports to detect browser compatibility issues.</li>
+          </ul>
+        </section>
+
+        <!-- Section 3 -->
+        <section class="space-y-3">
+          <h2 class="text-lg sm:text-xl font-bold text-ink flex items-center gap-2">
+            <span class="text-xs font-mono text-emerald-500 px-2 py-0.5 rounded bg-emerald-500/10 border border-emerald-500/20">03</span>
+            Local Storage & Cookies
+          </h2>
+          <p>
+            We do not use tracking cookies or advertising tracking beacons. We utilize your browser's <code class="font-mono text-xs px-1.5 py-0.5 rounded bg-canvas-elevated border border-hairline text-ink">localStorage</code> strictly for user experience preferences:
+          </p>
+          <ul class="list-disc pl-6 space-y-1.5 marker:text-emerald-500 text-sm">
+            <li><strong class="text-ink">Theme Preference:</strong> Storing whether you selected Dark or Light theme mode (<code class="font-mono text-xs text-ink">theme: 'dark' | 'light'</code>).</li>
+            <li><strong class="text-ink">Tool Presets:</strong> Storing your recent compression quality or format preferences locally so you do not have to reconfigure them.</li>
+          </ul>
+          <p>
+            This data never leaves your computer and can be cleared at any time through your browser settings.
+          </p>
+        </section>
+
+        <!-- Section 4 -->
+        <section class="space-y-3">
+          <h2 class="text-lg sm:text-xl font-bold text-ink flex items-center gap-2">
+            <span class="text-xs font-mono text-emerald-500 px-2 py-0.5 rounded bg-emerald-500/10 border border-emerald-500/20">04</span>
+            Data Security & In-Memory Isolation
+          </h2>
+          <p>
+            All file processing is isolated within your device's browser sandbox. Once you close or refresh the browser tab, all temporary image blobs, preview canvases, and compression buffers are automatically garbage-collected and discarded by your operating system.
+          </p>
+        </section>
+
+        <!-- Section 5 -->
+        <section class="space-y-3">
+          <h2 class="text-lg sm:text-xl font-bold text-ink flex items-center gap-2">
+            <span class="text-xs font-mono text-emerald-500 px-2 py-0.5 rounded bg-emerald-500/10 border border-emerald-500/20">05</span>
+            Compliance with Global Privacy Regulations (GDPR & CCPA)
+          </h2>
+          <p>
+            Because we do not collect, process, sell, or store personal identifiers or user images:
+          </p>
+          <ul class="list-disc pl-6 space-y-1.5 marker:text-emerald-500 text-sm">
+            <li><strong class="text-ink">GDPR (General Data Protection Regulation):</strong> We adhere to principles of data minimization and privacy-by-design. No personal data profiling is conducted.</li>
+            <li><strong class="text-ink">CCPA / CPRA (California Consumer Privacy Act):</strong> We do not sell or share personal information with third parties or data brokers.</li>
+          </ul>
+        </section>
+
+        <!-- Section 6 -->
+        <section class="space-y-3">
+          <h2 class="text-lg sm:text-xl font-bold text-ink flex items-center gap-2">
+            <span class="text-xs font-mono text-emerald-500 px-2 py-0.5 rounded bg-emerald-500/10 border border-emerald-500/20">06</span>
+            Third-Party Links & Services
+          </h2>
+          <p>
+            Our website may include links to external resources or font delivery networks (such as Google Fonts). These external providers have independent privacy practices, and we encourage you to review their respective policies.
+          </p>
+        </section>
+
+        <!-- Section 7 -->
+        <section class="space-y-3">
+          <h2 class="text-lg sm:text-xl font-bold text-ink flex items-center gap-2">
+            <span class="text-xs font-mono text-emerald-500 px-2 py-0.5 rounded bg-emerald-500/10 border border-emerald-500/20">07</span>
+            Contact Privacy Officer
+          </h2>
+          <p>
+            If you have questions, feedback, or concerns regarding our privacy architecture or this policy, please reach out through our <a href="/contact" class="text-link hover:underline">Contact Form</a> or email us directly at <strong class="text-ink">privacy@imagesresizerai.com</strong>.
+          </p>
+        </section>
+
+      </div>
+
+      <!-- Bottom Action Card -->
+      <div class="mt-14 pt-8 border-t border-hairline flex flex-col sm:flex-row items-center justify-between gap-4">
+        <div class="text-xs text-mute font-mono">
+          Have questions about our service rules?
+        </div>
+        <div class="flex items-center gap-3">
+          <a href="/terms" class="px-4 py-2 rounded-xl bg-canvas-elevated border border-hairline hover:border-ink/20 text-xs font-medium text-ink transition-colors">
+            Terms & Conditions →
+          </a>
+          <a href="/contact" class="px-4 py-2 rounded-xl bg-ink text-canvas hover:opacity-90 text-xs font-medium transition-opacity">
+            Contact Support
+          </a>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <Footer />
+</Layout>

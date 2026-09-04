@@ -1,0 +1,187 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+
+const lastUpdated = "September 4, 2026";
+---
+
+<Layout 
+  title="Terms & Conditions — Image Resizer AI"
+  description="Read the Terms and Conditions for Image Resizer AI. Learn about our terms of service, acceptable use, and client-side processing policies."
+  canonical="https://imagesresizerai.com/terms"
+>
+  <Header />
+
+  <main class="flex-1 bg-canvas py-12 sm:py-16">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <!-- Breadcrumb & Header -->
+      <div class="mb-10 space-y-4">
+        <div class="flex items-center gap-2 text-xs font-mono text-mute">
+          <a href="/" class="hover:text-ink transition-colors">Home</a>
+          <span>/</span>
+          <span class="text-ink">Legal</span>
+          <span>/</span>
+          <span class="text-blue-500 font-medium">Terms & Conditions</span>
+        </div>
+        
+        <h1 class="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-heading-lg text-ink">
+          Terms & Conditions
+        </h1>
+        
+        <div class="flex flex-wrap items-center gap-4 text-xs font-mono text-mute pt-2 border-b border-hairline pb-6">
+          <span class="flex items-center gap-1.5">
+            <svg class="w-4 h-4 text-emerald-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+            </svg>
+            Effective Date: {lastUpdated}
+          </span>
+          <span>•</span>
+          <span>Version 2.0</span>
+          <span>•</span>
+          <span>100% Client-Side Service</span>
+        </div>
+      </div>
+
+      <!-- Key Highlights Callout -->
+      <div class="p-5 sm:p-6 rounded-2xl bg-canvas-elevated border border-hairline shadow-xs mb-12 space-y-3">
+        <div class="flex items-center gap-2 text-ink font-semibold text-sm">
+          <span class="flex h-2 w-2 rounded-full bg-blue-500"></span>
+          Key Summary for Users
+        </div>
+        <p class="text-xs sm:text-sm text-body leading-relaxed">
+          Image Resizer AI processes all images directly on your device (in-browser) using HTML5 Canvas and WebAssembly. Your photos, graphics, and personal documents are never transmitted to our servers or stored in any remote database. You retain 100% of the rights and ownership to your content.
+        </p>
+      </div>
+
+      <!-- Document Content -->
+      <div class="space-y-10 text-body text-sm sm:text-base leading-relaxed">
+        
+        <!-- Section 1 -->
+        <section class="space-y-3">
+          <h2 class="text-lg sm:text-xl font-bold text-ink flex items-center gap-2">
+            <span class="text-xs font-mono text-blue-500 px-2 py-0.5 rounded bg-blue-500/10 border border-blue-500/20">01</span>
+            Acceptance of Terms
+          </h2>
+          <p>
+            By accessing and using <strong class="text-ink">Image Resizer AI</strong> ("the Service", "we", "us", or "our"), available at <a href="https://imagesresizerai.com" class="text-link hover:underline">imagesresizerai.com</a>, you acknowledge that you have read, understood, and agreed to be bound by these Terms & Conditions. If you do not agree with any part of these terms, you must discontinue use of the Service immediately.
+          </p>
+        </section>
+
+        <!-- Section 2 -->
+        <section class="space-y-3">
+          <h2 class="text-lg sm:text-xl font-bold text-ink flex items-center gap-2">
+            <span class="text-xs font-mono text-blue-500 px-2 py-0.5 rounded bg-blue-500/10 border border-blue-500/20">02</span>
+            Description of Service
+          </h2>
+          <p>
+            Image Resizer AI provides web-based tools that allow users to resize, compress, crop, and convert image files to exact target file sizes (KB and MB) and specific pixel dimensions.
+          </p>
+          <p>
+            The Service operates exclusively within your client browser environment. Image computations are executed locally utilizing modern web technologies. We do not require an account, subscription, or login to use our core resizing features.
+          </p>
+        </section>
+
+        <!-- Section 3 -->
+        <section class="space-y-3">
+          <h2 class="text-lg sm:text-xl font-bold text-ink flex items-center gap-2">
+            <span class="text-xs font-mono text-blue-500 px-2 py-0.5 rounded bg-blue-500/10 border border-blue-500/20">03</span>
+            Intellectual Property & Content Ownership
+          </h2>
+          <p>
+            <strong class="text-ink">Your Content:</strong> You retain complete ownership, copyright, and all other proprietary rights to any images, graphics, or files you process through the Service. Because images are processed in your local memory, we do not claim any ownership, license, or right to use, view, or reproduce your images.
+          </p>
+          <p>
+            <strong class="text-ink">Our Intellectual Property:</strong> All site designs, user interface elements, algorithms, codebases, logos, trademarks, and documentation are the exclusive property of Image Resizer AI and are protected by applicable intellectual property laws.
+          </p>
+        </section>
+
+        <!-- Section 4 -->
+        <section class="space-y-3">
+          <h2 class="text-lg sm:text-xl font-bold text-ink flex items-center gap-2">
+            <span class="text-xs font-mono text-blue-500 px-2 py-0.5 rounded bg-blue-500/10 border border-blue-500/20">04</span>
+            User Responsibilities & Acceptable Use
+          </h2>
+          <p>
+            When utilizing Image Resizer AI, you agree not to:
+          </p>
+          <ul class="list-disc pl-6 space-y-1.5 marker:text-blue-500 text-sm">
+            <li>Process any images or content that infringes upon third-party copyrights, trademarks, or privacy rights without explicit authorization.</li>
+            <li>Use automated bots, scrapers, or scripts to overload, disrupt, or impair the website infrastructure.</li>
+            <li>Attempt to bypass security measures or reverse engineer the client-side application packaging.</li>
+            <li>Use the Service for any unlawful, fraudulent, or harmful purposes under applicable local, national, or international regulations.</li>
+          </ul>
+        </section>
+
+        <!-- Section 5 -->
+        <section class="space-y-3">
+          <h2 class="text-lg sm:text-xl font-bold text-ink flex items-center gap-2">
+            <span class="text-xs font-mono text-blue-500 px-2 py-0.5 rounded bg-blue-500/10 border border-blue-500/20">05</span>
+            Disclaimer of Warranties
+          </h2>
+          <p>
+            The Service is provided on an <strong class="text-ink">"AS IS"</strong> and <strong class="text-ink">"AS AVAILABLE"</strong> basis without warranties of any kind, whether express or implied. While we strive to ensure optimal compression accuracy and high-fidelity visual rendering, we make no guarantees that:
+          </p>
+          <ul class="list-disc pl-6 space-y-1.5 marker:text-blue-500 text-sm">
+            <li>The tool will be uninterrupted, error-free, or compatible with every browser variant or image file format.</li>
+            <li>Target file size compression will achieve byte-exact parity on extremely corrupted or non-standard image formats.</li>
+            <li>The results will meet your specific quality expectations for specialized print preparation without user validation.</li>
+          </ul>
+        </section>
+
+        <!-- Section 6 -->
+        <section class="space-y-3">
+          <h2 class="text-lg sm:text-xl font-bold text-ink flex items-center gap-2">
+            <span class="text-xs font-mono text-blue-500 px-2 py-0.5 rounded bg-blue-500/10 border border-blue-500/20">06</span>
+            Limitation of Liability
+          </h2>
+          <p>
+            To the maximum extent permitted by applicable law, Image Resizer AI and its operators shall not be liable for any direct, indirect, incidental, consequential, special, or punitive damages, including but not limited to loss of data, loss of business, or corruption of local files arising from the use or inability to use the Service. Users are encouraged to always maintain backup copies of their original media.
+          </p>
+        </section>
+
+        <!-- Section 7 -->
+        <section class="space-y-3">
+          <h2 class="text-lg sm:text-xl font-bold text-ink flex items-center gap-2">
+            <span class="text-xs font-mono text-blue-500 px-2 py-0.5 rounded bg-blue-500/10 border border-blue-500/20">07</span>
+            Modifications to the Service and Terms
+          </h2>
+          <p>
+            We reserve the right to modify, suspend, or discontinue any aspect of the Service at any time without prior notice. We may also revise these Terms & Conditions periodically. Any updates will be reflected on this page with an updated effective date. Your continued use of the website following changes indicates acceptance of the updated terms.
+          </p>
+        </section>
+
+        <!-- Section 8 -->
+        <section class="space-y-3">
+          <h2 class="text-lg sm:text-xl font-bold text-ink flex items-center gap-2">
+            <span class="text-xs font-mono text-blue-500 px-2 py-0.5 rounded bg-blue-500/10 border border-blue-500/20">08</span>
+            Contact & Legal Inquiries
+          </h2>
+          <p>
+            If you have questions, feedback, or legal inquiries regarding these Terms & Conditions, please contact us via our dedicated <a href="/contact" class="text-link hover:underline">Contact Page</a> or via email at <strong class="text-ink">legal@imagesresizerai.com</strong>.
+          </p>
+        </section>
+
+      </div>
+
+      <!-- Bottom Action Card -->
+      <div class="mt-14 pt-8 border-t border-hairline flex flex-col sm:flex-row items-center justify-between gap-4">
+        <div class="text-xs text-mute font-mono">
+          Looking for our data privacy details?
+        </div>
+        <div class="flex items-center gap-3">
+          <a href="/privacy" class="px-4 py-2 rounded-xl bg-canvas-elevated border border-hairline hover:border-ink/20 text-xs font-medium text-ink transition-colors">
+            Read Privacy Policy →
+          </a>
+          <a href="/contact" class="px-4 py-2 rounded-xl bg-ink text-canvas hover:opacity-90 text-xs font-medium transition-opacity">
+            Contact Support
+          </a>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <Footer />
+</Layout>
