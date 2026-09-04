@@ -5,7 +5,8 @@ User-agent: *
 Allow: /
 
 # Disallow error pages from indexing
+Disallow: /404
 Disallow: /500
 
 # Sitemap
-Sitemap: https://imagesresizerai.com/sitemap.xml
+Sitemap: https://imagesresizerai.com/sitemap-index.xml
