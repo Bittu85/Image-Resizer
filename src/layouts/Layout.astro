@@ -19,22 +19,40 @@ const {
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- Favicons & Manifest -->
+    <link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="shortcut icon" href="/favicon.ico" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <meta name="apple-mobile-web-app-title" content="ImagesReizerAI" />
+    <link rel="manifest" href="/site.webmanifest" />
     <meta name="generator" content={Astro.generator} />
 
     <title>{title}</title>
     <meta name="description" content={description} />
+    <meta name="keywords" content="image resizer, online image resizer, free image resizer, simple image resizer, image resizer free, ai image resizer, bulk image resizer, free online image resizer, image resizer online free, free image resizer online, instagram image resizer, canva image resizer, best image resizer for social media, top online image resizer tools, reduce image size in kb, resize image to 50kb, resize image to 200kb" />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
     <link rel="canonical" href={canonical} />
 
-    <!-- Open Graph / Social Meta -->
+    <!-- Open Graph / Facebook -->
     <meta property="og:type" content="website" />
     <meta property="og:url" content={canonical} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:site_name" content="Image Resizer AI" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:image" content="https://imagesresizerai.com/web-app-manifest-512x512.png" />
+    <meta property="og:image:width" content="512" />
+    <meta property="og:image:height" content="512" />
+    <meta property="og:image:alt" content="Image Resizer AI — Free Online Image Resizer" />
+
+    <!-- Twitter / X -->
     <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:url" content={canonical} />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content="https://imagesresizerai.com/web-app-manifest-512x512.png" />
+    <meta name="twitter:image:alt" content="Image Resizer AI — Free Online Image Resizer" />
 
     <!-- Geist & Geist Mono Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -56,28 +74,42 @@ const {
       })();
     </script>
 
-    <!-- Schema.org WebApplication JSON-LD -->
+    <!-- Schema.org WebApplication & Organization JSON-LD -->
     <script type="application/ld+json" is:inline>
       {
         "@context": "https://schema.org",
-        "@type": "WebApplication",
-        "name": "Image Resizer AI",
-        "url": "https://imagesresizerai.com",
-        "applicationCategory": "MultimediaApplication",
-        "operatingSystem": "All (Web Browser)",
-        "description": "Client-side image resizing and compression tool with target file size matching in KB and MB.",
-        "offers": {
-          "@type": "Offer",
-          "price": "0",
-          "priceCurrency": "USD"
-        },
-        "featureList": [
-          "Target File Size reduction (Exact KB or MB)",
-          "Dimension Resizing (px, %, mm, cm, in)",
-          "100% In-Browser Client-Side Privacy",
-          "Interactive Before and After Split Comparison",
-          "Preset Ratios for Social Media & Passport IDs",
-          "Batch Image Resizing & ZIP Export"
+        "@graph": [
+          {
+            "@type": "WebApplication",
+            "@id": "https://imagesresizerai.com/#webapp",
+            "name": "Image Resizer AI",
+            "url": "https://imagesresizerai.com",
+            "applicationCategory": "MultimediaApplication",
+            "operatingSystem": "All (Web Browser)",
+            "description": "Free online image resizer to resize images, change dimensions, and reduce file size to exact target KB/MB with 100% privacy and zero server uploads.",
+            "browserRequirements": "Requires JavaScript. Requires HTML5 Canvas support.",
+            "offers": {
+              "@type": "Offer",
+              "price": "0",
+              "priceCurrency": "USD"
+            },
+            "featureList": [
+              "Target File Size reduction to exact KB or MB (e.g. 20KB, 50KB, 100KB, 200KB)",
+              "Dimension Resizing by pixels (px), percentage (%), inches (in), and centimeters (cm)",
+              "Bulk Image Resizer with batch download as ZIP",
+              "100% Client-Side In-Browser Privacy Protection",
+              "Social Media Presets for Instagram, YouTube, TikTok, LinkedIn, Twitter/X, and Facebook",
+              "Interactive Before and After Split Comparison Slider",
+              "Multi-format converter support for JPG, PNG, WebP, and AVIF"
+            ]
+          },
+          {
+            "@type": "Organization",
+            "@id": "https://imagesresizerai.com/#organization",
+            "name": "Image Resizer AI",
+            "url": "https://imagesresizerai.com",
+            "logo": "https://imagesresizerai.com/web-app-manifest-512x512.png"
+          }
         ]
       }
     </script>

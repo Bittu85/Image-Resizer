@@ -1,0 +1,11 @@
+# User-agent rules for Image Resizer AI
+# https://imagesresizerai.com
+
+User-agent: *
+Allow: /
+
+# Disallow error pages from indexing
+Disallow: /500
+
+# Sitemap
+Sitemap: https://imagesresizerai.com/sitemap.xml
