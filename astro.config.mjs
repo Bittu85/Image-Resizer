@@ -14,10 +14,12 @@ export default defineConfig({
     }
   },
   redirects: {
-    '/ch': '/zh'
+    '/ch': '/zh',
+    '/sitemap.xml': '/sitemap-index.xml'
   },
   integrations: [
     sitemap({
+      xslURL: '/sitemap.xsl',
       i18n: {
         defaultLocale: 'en',
         locales: {
