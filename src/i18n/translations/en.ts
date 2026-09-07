@@ -222,7 +222,7 @@ export const en = {
   },
   footer: {
     brandDesc: "The next-generation, privacy-first online image resizer. Compress and resize to exact target file sizes (KB/MB) completely inside your web browser. Zero server uploads.",
-    badgeClient: "100% Client-Side Engine • imagesresizerai.com",
+    badgeClient: "100% Client-Side Engine • imagesresizers.com",
     featuresHeading: "Resize Features",
     legalHeading: "Legal & Support",
     privacyHeading: "Privacy Guarantees",

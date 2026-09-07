@@ -17,11 +17,11 @@ const currentLangInfo = languages[currentLang] || languages[defaultLang];
 const {
   title = "Image Resizer AI — Resize Images Online to Exact KB/MB with 100% Privacy",
   description = "Fast, free, and 100% private online image resizer. Resize by dimensions (px, %, cm, in) or reduce file size to an exact target in KB or MB without uploading files to any server.",
-  canonical = `https://imagesresizerai.com${currentLang === defaultLang ? '/' : `/${currentLang}/`}`,
+  canonical = `https://imagesresizers.com${currentLang === defaultLang ? '/' : `/${currentLang}/`}`,
   keywords = "image resizer, online image resizer, free image resizer, simple image resizer, image resizer free, ai image resizer, bulk image resizer, free online image resizer, image resizer online free, free image resizer online, instagram image resizer, canva image resizer, best image resizer for social media, top online image resizer tools, reduce image size in kb, resize image to 50kb, resize image to 200kb"
 } = Astro.props;
 
-const alternates = getAlternateUrls(Astro.url, 'https://imagesresizerai.com');
+const alternates = getAlternateUrls(Astro.url, 'https://imagesresizers.com');
 ---
 
 <!doctype html>
@@ -34,7 +34,7 @@ const alternates = getAlternateUrls(Astro.url, 'https://imagesresizerai.com');
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="shortcut icon" href="/favicon.ico" />
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
-    <meta name="apple-mobile-web-app-title" content="ImagesReizerAI" />
+    <meta name="apple-mobile-web-app-title" content="ImagesResizers" />
     <link rel="manifest" href="/site.webmanifest" />
     <link rel="sitemap" href="/sitemap-index.xml" />
     <meta name="generator" content={Astro.generator} />
@@ -63,7 +63,7 @@ const alternates = getAlternateUrls(Astro.url, 'https://imagesresizerai.com');
         <meta property="og:locale:alternate" content={info.ogLocale} />
       ))
     }
-    <meta property="og:image" content="https://imagesresizerai.com/web-app-manifest-512x512.png" />
+    <meta property="og:image" content="https://imagesresizers.com/web-app-manifest-512x512.png" />
     <meta property="og:image:width" content="512" />
     <meta property="og:image:height" content="512" />
     <meta property="og:image:alt" content="Image Resizer AI — Free Online Image Resizer" />
@@ -73,7 +73,7 @@ const alternates = getAlternateUrls(Astro.url, 'https://imagesresizerai.com');
     <meta name="twitter:url" content={canonical} />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
-    <meta name="twitter:image" content="https://imagesresizerai.com/web-app-manifest-512x512.png" />
+    <meta name="twitter:image" content="https://imagesresizers.com/web-app-manifest-512x512.png" />
     <meta name="twitter:image:alt" content="Image Resizer AI — Free Online Image Resizer" />
 
     <!-- Geist & Geist Mono Google Fonts -->
@@ -102,7 +102,7 @@ const alternates = getAlternateUrls(Astro.url, 'https://imagesresizerai.com');
       "@graph": [
         {
           "@type": "WebApplication",
-          "@id": "https://imagesresizerai.com/#webapp",
+          "@id": "https://imagesresizers.com/#webapp",
           "name": "Image Resizer AI",
           "url": canonical,
           "inLanguage": currentLang,
@@ -127,10 +127,10 @@ const alternates = getAlternateUrls(Astro.url, 'https://imagesresizerai.com');
         },
         {
           "@type": "Organization",
-          "@id": "https://imagesresizerai.com/#organization",
+          "@id": "https://imagesresizers.com/#organization",
           "name": "Image Resizer AI",
-          "url": "https://imagesresizerai.com",
-          "logo": "https://imagesresizerai.com/web-app-manifest-512x512.png"
+          "url": "https://imagesresizers.com",
+          "logo": "https://imagesresizers.com/web-app-manifest-512x512.png"
         }
       ]
     })} />

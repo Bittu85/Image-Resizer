@@ -224,7 +224,7 @@ export const it: TranslationType = {
   },
   footer: {
     brandDesc: "Il ridimensionatore online moderno che mette al primo posto la tua privacy. Adatta le risoluzioni e riduci le immagini a pesi esatti in KB/MB direttamente nel tuo browser.",
-    badgeClient: "Motore 100% Lato Client • imagesresizerai.com",
+    badgeClient: "Motore 100% Lato Client • imagesresizers.com",
     featuresHeading: "Strumenti Principali",
     legalHeading: "Note Legali & Supporto",
     privacyHeading: "Garanzie di Privacy",

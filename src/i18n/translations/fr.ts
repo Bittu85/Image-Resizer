@@ -224,7 +224,7 @@ export const fr: TranslationType = {
   },
   footer: {
     brandDesc: "L'outil nouvelle génération pour redimensionner des images en ligne dans le respect de votre vie privée. Compressez au Ko près directement dans votre navigateur.",
-    badgeClient: "Moteur 100% Côté Client • imagesresizerai.com",
+    badgeClient: "Moteur 100% Côté Client • imagesresizers.com",
     featuresHeading: "Outils de Redimensionnement",
     legalHeading: "Informations & Support",
     privacyHeading: "Garanties Confidentialité",

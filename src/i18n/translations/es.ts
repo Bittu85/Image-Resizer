@@ -224,7 +224,7 @@ export const es: TranslationType = {
   },
   footer: {
     brandDesc: "El redimensionador de imágenes online de última generación que respeta tu privacidad. Ajusta y comprime fotos a pesos exactos en KB/MB directamente en tu navegador.",
-    badgeClient: "Motor 100% Local en el Navegador • imagesresizerai.com",
+    badgeClient: "Motor 100% Local en el Navegador • imagesresizers.com",
     featuresHeading: "Herramientas de Redimensión",
     legalHeading: "Legal y Soporte",
     privacyHeading: "Garantías de Privacidad",

@@ -224,7 +224,7 @@ export const pt: TranslationType = {
   },
   footer: {
     brandDesc: "O redimensionador de imagens online focado em rapidez e privacidade. Ajuste resoluções e reduza tamanhos para KB/MB exatos diretamente no seu navegador.",
-    badgeClient: "Motor 100% no Lado do Cliente • imagesresizerai.com",
+    badgeClient: "Motor 100% no Lado do Cliente • imagesresizers.com",
     featuresHeading: "Ferramentas",
     legalHeading: "Termos e Suporte",
     privacyHeading: "Garantia de Privacidade",

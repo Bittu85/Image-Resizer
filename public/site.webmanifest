@@ -1,6 +1,6 @@
 {
-  "name": "ImagesReizerAI",
-  "short_name": "ImagesResizerAi",
+  "name": "ImagesResizers",
+  "short_name": "ImagesResizers",
   "icons": [
     {
       "src": "/web-app-manifest-192x192.png",

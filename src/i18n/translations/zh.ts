@@ -224,7 +224,7 @@ export const zh: TranslationType = {
   },
   footer: {
     brandDesc: "新一代以隐私为核心的在线图片处理工具。在您的浏览器本地将图片缩放并精确压缩到指定大小（KB/MB），原图绝不上传任何服务器。",
-    badgeClient: "100% 浏览器本地运算引擎 • imagesresizerai.com",
+    badgeClient: "100% 浏览器本地运算引擎 • imagesresizers.com",
     featuresHeading: "核心功能",
     legalHeading: "关于与支持",
     privacyHeading: "隐私承诺",

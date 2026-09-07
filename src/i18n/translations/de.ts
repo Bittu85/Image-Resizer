@@ -224,7 +224,7 @@ export const de: TranslationType = {
   },
   footer: {
     brandDesc: "Der moderne, datenschutzfreundliche Online-Bildverkleinerer. Bilder auf exakte KB/MB verkleinern – 100% lokal im Webbrowser ohne Server-Uploads.",
-    badgeClient: "100% Lokale Client-Engine • imagesresizerai.com",
+    badgeClient: "100% Lokale Client-Engine • imagesresizers.com",
     featuresHeading: "Funktionen",
     legalHeading: "Rechtliches & Kontakt",
     privacyHeading: "Datenschutz-Garantie",

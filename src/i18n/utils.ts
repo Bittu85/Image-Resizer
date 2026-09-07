@@ -73,7 +73,7 @@ export function useTranslatedPath(lang: SupportedLanguage = defaultLang) {
 /**
  * Get canonical and hreflang alternate URLs for SEO
  */
-export function getAlternateUrls(currentUrl: URL, siteUrl: string = 'https://imagesresizerai.com') {
+export function getAlternateUrls(currentUrl: URL, siteUrl: string = 'https://imagesresizers.com') {
   const cleanBase = siteUrl.replace(/\/$/, '');
   const clean = cleanPathname(currentUrl.pathname);
 
