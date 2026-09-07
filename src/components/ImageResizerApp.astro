@@ -91,7 +91,7 @@
             Upload New
           </button>
           
-          <span id="active-file-name" class="text-xs font-mono text-body font-medium truncate max-w-[200px] sm:max-w-xs">
+          <span id="active-file-name" class="text-xs font-mono text-body font-medium truncate max-w-50 sm:max-w-xs">
             image.jpg
           </span>
         </div>
@@ -257,7 +257,7 @@
 
             <!-- Category Selector -->
             <div class="flex gap-1 border-b border-hairline pb-2">
-              <button type="button" data-preset-cat="social" class="preset-cat-btn active px-2.5 py-1 rounded-md bg-hairline-soft text-xs font-medium text-ink font-semibold">Social Media</button>
+              <button type="button" data-preset-cat="social" class="preset-cat-btn active px-2.5 py-1 rounded-md bg-hairline-soft text-xs text-ink font-semibold">Social Media</button>
               <button type="button" data-preset-cat="passport" class="preset-cat-btn px-2.5 py-1 rounded-md text-xs font-medium text-body hover:text-ink">Passport & Govt</button>
               <button type="button" data-preset-cat="web" class="preset-cat-btn px-2.5 py-1 rounded-md text-xs font-medium text-body hover:text-ink">Web & E-com</button>
             </div>
@@ -368,7 +368,7 @@
             </div>
 
             <!-- Interactive Before/After Split Container -->
-            <div class="relative w-full aspect-[4/3] sm:aspect-[16/10] rounded-xl border border-hairline bg-canvas-elevated overflow-hidden select-none flex items-center justify-center">
+            <div class="relative w-full aspect-4/3 sm:aspect-16/10 rounded-xl border border-hairline bg-canvas-elevated overflow-hidden select-none flex items-center justify-center">
               
               <!-- Checkered background for transparent images -->
               <div class="absolute inset-0 opacity-15" style="background-image: radial-gradient(#888 1px, transparent 1px); background-size: 16px 16px;"></div>
@@ -410,7 +410,7 @@
               </div>
 
               <!-- Live Processing Spinner Overlay -->
-              <div id="processing-spinner" class="hidden absolute inset-0 bg-canvas/70 backdrop-blur-xs flex flex-col items-center justify-center gap-2 z-30">
+              <div id="processing-spinner" class="hidden absolute inset-0 bg-canvas/70 backdrop-blur-xs flex-col items-center justify-center gap-2 z-30">
                 <svg class="animate-spin w-7 h-7 text-link" viewBox="0 0 24 24" fill="none">
                   <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
                   <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
@@ -433,7 +433,7 @@
               <button 
                 id="download-zip-btn" 
                 type="button" 
-                class="hidden inline-flex items-center gap-2 px-4 py-2.5 rounded-full border border-hairline bg-canvas-elevated hover:bg-hairline-soft text-xs font-medium text-ink transition-all cursor-pointer"
+                class="hidden items-center gap-2 px-4 py-2.5 rounded-full border border-hairline bg-canvas-elevated hover:bg-hairline-soft text-xs font-medium text-ink transition-all cursor-pointer"
               >
                 <svg class="w-4 h-4 text-mute" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>
                 <span>Download All (ZIP)</span>
@@ -640,6 +640,7 @@
   async function handleFiles(files: FileList | File[]) {
     if (!files || files.length === 0) return;
     spinner.classList.remove('hidden');
+    spinner.classList.add('flex');
 
     const newItems: ImageItem[] = [];
 
@@ -680,6 +681,7 @@
 
     if (newItems.length === 0) {
       spinner.classList.add('hidden');
+      spinner.classList.remove('flex');
       return;
     }
 
@@ -891,6 +893,7 @@
 
     isProcessing = true;
     spinner.classList.remove('hidden');
+    spinner.classList.add('flex');
 
     try {
       const img = new Image();
@@ -977,6 +980,7 @@
     } finally {
       isProcessing = false;
       spinner.classList.add('hidden');
+      spinner.classList.remove('flex');
     }
   }
 
