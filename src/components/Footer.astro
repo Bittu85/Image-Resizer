@@ -1,5 +1,15 @@
 ---
-// Footer.astro - Geist-styled Footer based on DESIGN.md
+import LanguagePicker from './LanguagePicker.astro';
+import { getLangFromUrl, useTranslations, useTranslatedPath } from '../i18n/utils';
+import type { SupportedLanguage } from '../i18n/ui';
+
+interface Props {
+  lang?: SupportedLanguage;
+}
+
+const currentLang = Astro.props.lang || getLangFromUrl(Astro.url);
+const t = useTranslations(currentLang);
+const translatePath = useTranslatedPath(currentLang);
 const year = new Date().getFullYear();
 ---
 
@@ -9,7 +19,7 @@ const year = new Date().getFullYear();
       
       <!-- Brand & Mission -->
       <div class="space-y-4 sm:col-span-2 lg:col-span-1">
-        <a href="/" class="flex items-center gap-2.5 group">
+        <a href={translatePath('/')} class="flex items-center gap-2.5 group">
           <div class="w-7 h-7 rounded-lg bg-[rgb(25,25,25)] border border-hairline flex items-center justify-center text-white shadow-xs">
             <svg class="w-4 h-4 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
               <path d="M21 9v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h7"></path>
@@ -21,62 +31,70 @@ const year = new Date().getFullYear();
           <span class="font-semibold text-sm tracking-tight text-ink">Image Resizer AI</span>
         </a>
         <p class="text-xs text-body leading-relaxed">
-          The next-generation, privacy-first online image resizer. Compress and resize to exact target file sizes (KB/MB) completely inside your web browser. Zero server uploads.
+          {t.footer.brandDesc}
         </p>
         <div class="flex items-center gap-2 text-xs font-mono text-mute">
           <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
-          <span>100% Client-Side Engine • imagesresizerai.com</span>
+          <span>{t.footer.badgeClient}</span>
         </div>
       </div>
 
       <!-- Quick Tools -->
       <div class="space-y-3">
-        <p class="text-xs font-mono uppercase tracking-wider text-ink font-semibold">Resize Features</p>
+        <p class="text-xs font-mono uppercase tracking-wider text-ink font-semibold">{t.footer.featuresHeading}</p>
         <ul class="space-y-2 text-xs text-body">
-          <li><a href="/#target-size-feature" class="hover:text-ink transition-colors">Target Size in KB (20KB, 50KB, 200KB)</a></li>
-          <li><a href="/#resizer-tool" class="hover:text-ink transition-colors">Resize by Pixels & Percentage</a></li>
-          <li><a href="/#resizer-tool" class="hover:text-ink transition-colors">DPI & Print Dimensions (in, mm, cm)</a></li>
-          <li><a href="/#social-presets" class="hover:text-ink transition-colors">Social Media & Passport Presets</a></li>
-          <li><a href="/#resizer-tool" class="hover:text-ink transition-colors">Batch Image Converter (ZIP)</a></li>
+          <li><a href={translatePath('/#target-size-feature')} class="hover:text-ink transition-colors">{t.footer.targetSizeLink}</a></li>
+          <li><a href={translatePath('/#resizer-tool')} class="hover:text-ink transition-colors">{t.footer.dimensionsLink}</a></li>
+          <li><a href={translatePath('/#resizer-tool')} class="hover:text-ink transition-colors">{t.footer.dpiLink}</a></li>
+          <li><a href={translatePath('/#social-presets')} class="hover:text-ink transition-colors">{t.footer.presetsLink}</a></li>
+          <li><a href={translatePath('/#resizer-tool')} class="hover:text-ink transition-colors">{t.footer.batchLink}</a></li>
         </ul>
       </div>
 
       <!-- Legal & Company -->
       <div class="space-y-3">
-        <p class="text-xs font-mono uppercase tracking-wider text-ink font-semibold">Legal & Support</p>
+        <p class="text-xs font-mono uppercase tracking-wider text-ink font-semibold">{t.footer.legalHeading}</p>
         <ul class="space-y-2 text-xs text-body">
-          <li><a href="/privacy" class="hover:text-ink transition-colors">Privacy Policy</a></li>
-          <li><a href="/terms" class="hover:text-ink transition-colors">Terms & Conditions</a></li>
-          <li><a href="/contact" class="hover:text-ink transition-colors">Contact Us / Support</a></li>
-          <li><a href="/#faq" class="hover:text-ink transition-colors">Frequently Asked Questions</a></li>
-          <li><a href="/#how-it-works" class="hover:text-ink transition-colors">How It Works</a></li>
+          <li><a href={translatePath('/privacy')} class="hover:text-ink transition-colors">{t.footer.privacyLink}</a></li>
+          <li><a href={translatePath('/terms')} class="hover:text-ink transition-colors">{t.footer.termsLink}</a></li>
+          <li><a href={translatePath('/contact')} class="hover:text-ink transition-colors">{t.footer.contactLink}</a></li>
+          <li><a href={translatePath('/#faq')} class="hover:text-ink transition-colors">{t.footer.faqLink}</a></li>
+          <li><a href={translatePath('/#how-it-works')} class="hover:text-ink transition-colors">{t.footer.howItWorksLink}</a></li>
         </ul>
       </div>
 
-      <!-- Privacy & Security -->
+      <!-- Privacy & Security Guarantees -->
       <div class="space-y-3">
-        <p class="text-xs font-mono uppercase tracking-wider text-ink font-semibold">Privacy Guarantees</p>
+        <p class="text-xs font-mono uppercase tracking-wider text-ink font-semibold">{t.footer.privacyHeading}</p>
         <ul class="space-y-2 text-xs text-body">
-          <li class="flex items-center gap-1.5"><span class="text-emerald-500 font-medium">✓</span> <span>Zero Cloud Storage</span></li>
-          <li class="flex items-center gap-1.5"><span class="text-emerald-500 font-medium">✓</span> <span>No Account Required</span></li>
-          <li class="flex items-center gap-1.5"><span class="text-emerald-500 font-medium">✓</span> <span>Automatic EXIF Stripping</span></li>
-          <li class="flex items-center gap-1.5"><span class="text-emerald-500 font-medium">✓</span> <span>In-Memory Sandbox</span></li>
+          <li class="flex items-center gap-1.5"><span class="text-emerald-500 font-medium">✓</span> <span>{t.footer.guarantee1}</span></li>
+          <li class="flex items-center gap-1.5"><span class="text-emerald-500 font-medium">✓</span> <span>{t.footer.guarantee2}</span></li>
+          <li class="flex items-center gap-1.5"><span class="text-emerald-500 font-medium">✓</span> <span>{t.footer.guarantee3}</span></li>
+          <li class="flex items-center gap-1.5"><span class="text-emerald-500 font-medium">✓</span> <span>{t.footer.guarantee4}</span></li>
         </ul>
       </div>
 
     </div>
 
+    <!-- Supported Languages Footer Section for Crawlers & Visitors -->
+    <div class="pt-6 pb-8 border-t border-hairline/60">
+      <p class="text-xs font-mono uppercase tracking-wider text-ink font-semibold mb-3">
+        {t.footer.languagesHeading}
+      </p>
+      <LanguagePicker currentLang={currentLang} variant="footer" />
+    </div>
+
     <!-- Bottom Bar -->
     <div class="pt-8 border-t border-hairline flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-mono text-mute">
-      <p>© {year} Image Resizer AI. All rights reserved.</p>
+      <p>© {year} Image Resizer AI. {t.footer.allRightsReserved}</p>
       <div class="flex flex-wrap items-center gap-4">
-        <a href="/privacy" class="hover:text-ink transition-colors">Privacy</a>
+        <a href={translatePath('/privacy')} class="hover:text-ink transition-colors">{t.footer.privacyLink}</a>
         <span>•</span>
-        <a href="/terms" class="hover:text-ink transition-colors">Terms</a>
+        <a href={translatePath('/terms')} class="hover:text-ink transition-colors">{t.footer.termsLink}</a>
         <span>•</span>
-        <a href="/contact" class="hover:text-ink transition-colors">Contact</a>
+        <a href={translatePath('/contact')} class="hover:text-ink transition-colors">{t.footer.contactLink}</a>
         <span>•</span>
-        <span class="text-emerald-600 dark:text-emerald-400">Exact KB Engine</span>
+        <span class="text-emerald-600 dark:text-emerald-400">{t.footer.exactKbBadge}</span>
       </div>
     </div>
   </div>

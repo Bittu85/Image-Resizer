@@ -1,17 +1,25 @@
 ---
-// FeatureGrid.astro - 4-up Hairline Card Grid based on DESIGN.md
+import { getLangFromUrl, useTranslations } from '../i18n/utils';
+import type { SupportedLanguage } from '../i18n/ui';
+
+interface Props {
+  lang?: SupportedLanguage;
+}
+
+const currentLang = Astro.props.lang || getLangFromUrl(Astro.url);
+const t = useTranslations(currentLang);
 ---
 
 <section id="features" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24 border-t border-hairline">
   <div class="text-center space-y-3 mb-12 sm:mb-16">
     <div class="text-xs font-mono uppercase tracking-widest text-mute">
-      ENGINEERED FOR SPEED & PRIVACY
+      {t.features.eyebrow}
     </div>
     <h2 class="text-3xl sm:text-4xl font-semibold tracking-heading-lg text-ink">
-      Why Image Resizer AI Outperforms Traditional Resizers
+      {t.features.title}
     </h2>
     <p class="text-sm sm:text-base text-body max-w-2xl mx-auto">
-      Competitor sites upload your sensitive files to remote cloud servers and clutter the screen with heavy ads. We rebuilt the image resizer from first principles.
+      {t.features.subtitle}
     </p>
   </div>
 
@@ -27,9 +35,9 @@
         </svg>
       </div>
       <div class="space-y-1.5">
-        <h3 class="text-base font-semibold text-ink">Exact Target Size Engine</h3>
+        <h3 class="text-base font-semibold text-ink">{t.features.card1Title}</h3>
         <p class="text-xs sm:text-sm text-body leading-relaxed">
-          Need an image under 50KB or 200KB for government forms or visas? Our iterative binary-search algorithm hits your target file size with maximum possible quality.
+          {t.features.card1Desc}
         </p>
       </div>
     </div>
@@ -42,9 +50,9 @@
         </svg>
       </div>
       <div class="space-y-1.5">
-        <h3 class="text-base font-semibold text-ink">Zero Server Uploads</h3>
+        <h3 class="text-base font-semibold text-ink">{t.features.card2Title}</h3>
         <p class="text-xs sm:text-sm text-body leading-relaxed">
-          100% of processing happens directly in your browser using HTML5 Canvas & Web Workers. Your personal photos, IDs, and documents never leave your computer.
+          {t.features.card2Desc}
         </p>
       </div>
     </div>
@@ -57,9 +65,9 @@
         </svg>
       </div>
       <div class="space-y-1.5">
-        <h3 class="text-base font-semibold text-ink">AI Bicubic Sharpening</h3>
+        <h3 class="text-base font-semibold text-ink">{t.features.card3Title}</h3>
         <p class="text-xs sm:text-sm text-body leading-relaxed">
-          Standard resizing makes small images look fuzzy and blurry. Our smart convolution sharpener enhances fine edges, typography, and detail.
+          {t.features.card3Desc}
         </p>
       </div>
     </div>
@@ -73,9 +81,9 @@
         </svg>
       </div>
       <div class="space-y-1.5">
-        <h3 class="text-base font-semibold text-ink">Batch Queue & ZIP</h3>
+        <h3 class="text-base font-semibold text-ink">{t.features.card4Title}</h3>
         <p class="text-xs sm:text-sm text-body leading-relaxed">
-          Drop hundreds of files at once. Resize all images simultaneously with uniform settings and download the whole collection as a single ZIP archive.
+          {t.features.card4Desc}
         </p>
       </div>
     </div>

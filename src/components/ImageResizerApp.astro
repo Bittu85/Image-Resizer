@@ -1,5 +1,14 @@
 ---
 // ImageResizerApp.astro - Main Client-Side Image Resizer & Target Size Engine
+import { getLangFromUrl, useTranslations } from '../i18n/utils';
+import type { SupportedLanguage } from '../i18n/ui';
+
+interface Props {
+  lang?: SupportedLanguage;
+}
+
+const currentLang = Astro.props.lang || getLangFromUrl(Astro.url);
+const t = useTranslations(currentLang);
 ---
 
 <section id="resizer-tool" class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
@@ -31,10 +40,10 @@
 
         <div class="space-y-1.5 max-w-md">
           <h3 class="text-xl sm:text-2xl font-semibold tracking-tight text-ink">
-            Drag & drop your images here
+            {t.app.dropzoneTitle}
           </h3>
           <p class="text-sm text-body">
-            Supports JPG, PNG, WEBP, AVIF, BMP & GIF. Multi-image batch support.
+            {t.app.dropzoneSubtitle}
           </p>
         </div>
 
@@ -46,7 +55,7 @@
               <circle cx="8.5" cy="8.5" r="1.5"></circle>
               <polyline points="21 15 16 10 5 21"></polyline>
             </svg>
-            Select Images
+            {t.app.selectImagesBtn}
           </button>
           
           <button 
@@ -54,7 +63,7 @@
             id="sample-image-btn" 
             class="z-20 inline-flex items-center gap-1.5 px-4 py-3 rounded-full border border-hairline bg-canvas-elevated text-xs font-medium text-body hover:text-ink hover:bg-hairline-soft transition-colors"
           >
-            <span>✨ Try with Sample Image</span>
+            <span>{t.app.sampleImageBtn}</span>
           </button>
         </div>
 
@@ -62,15 +71,15 @@
         <div class="pt-4 flex flex-wrap items-center justify-center gap-4 text-xs font-mono">
           <span class="flex items-center gap-1.5 font-medium text-emerald-800 dark:text-emerald-300">
             <svg class="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>
-            100% Private (In-Browser)
+            {t.app.badgePrivate}
           </span>
           <span class="flex items-center gap-1.5 font-medium text-blue-800 dark:text-blue-300">
             <svg class="w-3.5 h-3.5 text-blue-600 dark:text-blue-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>
-            Exact Target Size (KB / MB)
+            {t.app.badgeTarget}
           </span>
           <span class="flex items-center gap-1.5 font-medium text-violet-800 dark:text-violet-300">
             <svg class="w-3.5 h-3.5 text-violet-600 dark:text-violet-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>
-            No Upload Limits
+            {t.app.badgeLimits}
           </span>
         </div>
       </div>
@@ -88,7 +97,7 @@
             class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md border border-hairline bg-canvas-elevated text-xs font-medium text-body hover:text-ink hover:bg-hairline-soft transition-colors cursor-pointer"
           >
             <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
-            Upload New
+            {t.app.uploadNew}
           </button>
           
           <span id="active-file-name" class="text-xs font-mono text-body font-medium truncate max-w-50 sm:max-w-xs">
@@ -99,13 +108,13 @@
         <!-- Mode Selection Tabs -->
         <div class="flex items-center p-1 rounded-lg border border-hairline bg-canvas-elevated text-xs font-medium">
           <button id="tab-btn-target" type="button" class="tab-btn active px-3 py-1.5 rounded-md text-ink bg-hairline-soft font-semibold transition-all">
-            🎯 Target Size (KB)
+            🎯 {t.app.tabTargetSize}
           </button>
           <button id="tab-btn-dimensions" type="button" class="tab-btn px-3 py-1.5 rounded-md text-body hover:text-ink transition-all">
-            📐 Dimensions
+            📐 {t.app.tabDimensions}
           </button>
           <button id="tab-btn-presets" type="button" class="tab-btn px-3 py-1.5 rounded-md text-body hover:text-ink transition-all">
-            ⚡ Presets
+            ⚡ {t.app.tabPresets}
           </button>
           <button id="tab-btn-crop" type="button" class="tab-btn px-3 py-1.5 rounded-md text-body hover:text-ink transition-all">
             ✂️ Crop & Rotate
@@ -392,13 +401,13 @@
                   
                   <!-- "Original" Label -->
                   <span class="absolute top-3 left-3 px-2 py-0.5 rounded bg-ink/80 text-canvas text-[10px] font-mono uppercase tracking-wider backdrop-blur-sm">
-                    Original
+                    {t.app.original}
                   </span>
                 </div>
 
                 <!-- "Resized / Optimized" Label -->
                 <span class="absolute top-3 right-3 px-2 py-0.5 rounded bg-blue-600/85 text-white text-[10px] font-mono uppercase tracking-wider backdrop-blur-sm">
-                  Resized
+                  {t.app.optimized}
                 </span>
 
                 <!-- Draggable Divider Line & Handle -->
@@ -436,7 +445,7 @@
                 class="hidden items-center gap-2 px-4 py-2.5 rounded-full border border-hairline bg-canvas-elevated hover:bg-hairline-soft text-xs font-medium text-ink transition-all cursor-pointer"
               >
                 <svg class="w-4 h-4 text-mute" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>
-                <span>Download All (ZIP)</span>
+                <span>{t.app.downloadZip}</span>
               </button>
 
               <!-- Main Download Resized Image Button (Geist Pill CTA) -->
@@ -450,7 +459,7 @@
                   <polyline points="7 10 12 15 17 10"></polyline>
                   <line x1="12" y1="15" x2="12" y2="3"></line>
                 </svg>
-                <span>Download Resized Image</span>
+                <span>{t.app.downloadImage}</span>
               </button>
             </div>
           </div>

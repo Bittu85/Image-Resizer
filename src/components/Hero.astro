@@ -1,5 +1,13 @@
 ---
-// Hero.astro - Geist-styled Hero with mesh gradient & technical typography
+import { getLangFromUrl, useTranslations } from '../i18n/utils';
+import type { SupportedLanguage } from '../i18n/ui';
+
+interface Props {
+  lang?: SupportedLanguage;
+}
+
+const currentLang = Astro.props.lang || getLangFromUrl(Astro.url);
+const t = useTranslations(currentLang);
 ---
 
 <div class="relative overflow-hidden pt-12 pb-6 sm:pt-20 sm:pb-10 mesh-gradient-bg border-b border-hairline/60">
@@ -8,31 +16,31 @@
     <!-- Technical Eyebrow (Geist Mono) -->
     <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-emerald-500/30 bg-emerald-500/10 dark:bg-emerald-500/15 backdrop-blur-sm text-[11px] font-mono font-semibold text-emerald-800 dark:text-emerald-300 shadow-xs">
       <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse shrink-0"></span>
-      <span class="tracking-wide uppercase">100% PRIVATE • ZERO CLOUD UPLOAD • EXACT TARGET KB</span>
+      <span class="tracking-wide uppercase">{t.hero.eyebrow}</span>
     </div>
 
     <!-- Main Display Headline (Geist Sans tightly tracked) -->
     <h1 class="text-4xl sm:text-6xl lg:text-7xl font-semibold tracking-display-xl text-ink leading-[1.08] max-w-4xl mx-auto">
-      Free Online <span class="bg-linear-to-r from-blue-600 via-indigo-600 to-violet-600 bg-clip-text text-transparent">Image Resizer</span> — Exact KB & MB with 100% Privacy.
+      {t.hero.titleStart}<span class="bg-linear-to-r from-blue-600 via-indigo-600 to-violet-600 bg-clip-text text-transparent">{t.hero.titleHighlight}</span>{t.hero.titleEnd}
     </h1>
 
     <!-- Subtitle -->
     <p class="text-base sm:text-lg text-body max-w-3xl mx-auto font-normal leading-relaxed">
-      Fast, free online image resizer to resize dimensions or reduce file size to exact target KB/MB for social media, job applications, and official government forms. 100% client-side AI image resizer with zero cloud uploads.
+      {t.hero.subtitle}
     </p>
 
     <!-- Quick Stat Badges -->
     <div class="pt-2 flex flex-wrap items-center justify-center gap-6 sm:gap-10 text-xs font-mono text-mute">
       <div class="flex items-center gap-2">
-        <span class="text-ink font-semibold text-sm">0ms</span> Server Lag
+        <span class="text-ink font-semibold text-sm">{t.hero.stat1}</span> {t.hero.stat1Sub}
       </div>
       <div class="w-1 h-1 rounded-full bg-hairline"></div>
       <div class="flex items-center gap-2">
-        <span class="text-ink font-semibold text-sm">100%</span> Private & Local
+        <span class="text-ink font-semibold text-sm">{t.hero.stat2}</span> {t.hero.stat2Sub}
       </div>
       <div class="w-1 h-1 rounded-full bg-hairline"></div>
       <div class="flex items-center gap-2">
-        <span class="text-ink font-semibold text-sm">Unlimited</span> Batch Files
+        <span class="text-ink font-semibold text-sm">{t.hero.stat3}</span> {t.hero.stat3Sub}
       </div>
     </div>
 

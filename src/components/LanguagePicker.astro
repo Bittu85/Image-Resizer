@@ -1,0 +1,147 @@
+---
+import { languages, defaultLang, type SupportedLanguage } from '../i18n/ui';
+import { getLangFromUrl, useTranslatedPath, cleanPathname } from '../i18n/utils';
+
+interface Props {
+  currentLang?: SupportedLanguage;
+  variant?: 'header' | 'footer';
+}
+
+const {
+  currentLang = getLangFromUrl(Astro.url),
+  variant = 'header'
+} = Astro.props;
+
+const currentPath = Astro.url.pathname;
+const cleanPath = cleanPathname(currentPath);
+const currentLangInfo = languages[currentLang] || languages[defaultLang];
+const translatePath = useTranslatedPath(currentLang);
+---
+
+{variant === 'header' ? (
+  <div class="relative inline-block text-left" id="language-picker-header">
+    <button
+      id="language-picker-btn"
+      type="button"
+      class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-full border border-hairline bg-canvas-elevated hover:bg-hairline-soft text-xs font-mono font-medium text-ink transition-colors cursor-pointer shadow-xs focus:outline-hidden focus:ring-1 focus:ring-link/50"
+      aria-expanded="false"
+      aria-haspopup="true"
+      title="Change Language"
+    >
+      <span class="text-sm leading-none" aria-hidden="true">{currentLangInfo.flag}</span>
+      <span class="font-semibold">{currentLangInfo.code}</span>
+      <svg class="w-3 h-3 text-mute transition-transform duration-200" id="lang-picker-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="6 9 12 15 18 9"></polyline>
+      </svg>
+    </button>
+
+    <!-- Dropdown Menu -->
+    <div
+      id="language-picker-menu"
+      class="hidden absolute right-0 mt-2 w-48 rounded-xl border border-hairline bg-canvas/95 backdrop-blur-md shadow-xl py-1.5 z-50 transition-all duration-150 transform opacity-0 scale-95 origin-top-right"
+      role="menu"
+      aria-orientation="vertical"
+    >
+      <div class="px-3 py-1.5 text-[10px] font-mono uppercase tracking-wider text-mute border-b border-hairline/60">
+        Select Language
+      </div>
+      <div class="py-1">
+        {Object.entries(languages).map(([code, info]) => {
+          const l = code as SupportedLanguage;
+          const isCurrent = l === currentLang;
+          const href = translatePath(cleanPath, l);
+          return (
+            <a
+              href={href}
+              class={`flex items-center justify-between px-3 py-2 text-xs transition-colors hover:bg-hairline-soft ${
+                isCurrent ? 'text-blue-500 font-semibold bg-blue-500/10' : 'text-body hover:text-ink'
+              }`}
+              role="menuitem"
+            >
+              <div class="flex items-center gap-2.5">
+                <span class="text-sm leading-none">{info.flag}</span>
+                <span>{info.label}</span>
+              </div>
+              <span class="text-[10px] font-mono text-mute uppercase">{info.code}</span>
+            </a>
+          );
+        })}
+      </div>
+    </div>
+  </div>
+
+  <script is:inline>
+    (function () {
+      const btn = document.getElementById('language-picker-btn');
+      const menu = document.getElementById('language-picker-menu');
+      const chevron = document.getElementById('lang-picker-chevron');
+      if (!btn || !menu) return;
+
+      function openMenu() {
+        menu.classList.remove('hidden');
+        requestAnimationFrame(() => {
+          menu.classList.remove('opacity-0', 'scale-95');
+          menu.classList.add('opacity-100', 'scale-100');
+          chevron?.classList.add('rotate-180');
+          btn.setAttribute('aria-expanded', 'true');
+        });
+      }
+
+      function closeMenu() {
+        menu.classList.remove('opacity-100', 'scale-100');
+        menu.classList.add('opacity-0', 'scale-95');
+        chevron?.classList.remove('rotate-180');
+        btn.setAttribute('aria-expanded', 'false');
+        setTimeout(() => {
+          menu.classList.add('hidden');
+        }, 150);
+      }
+
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const isHidden = menu.classList.contains('hidden');
+        if (isHidden) {
+          openMenu();
+        } else {
+          closeMenu();
+        }
+      });
+
+      document.addEventListener('click', (e) => {
+        if (!menu.contains(e.target) && !btn.contains(e.target)) {
+          if (!menu.classList.contains('hidden')) {
+            closeMenu();
+          }
+        }
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && !menu.classList.contains('hidden')) {
+          closeMenu();
+        }
+      });
+    })();
+  </script>
+) : (
+  <div class="flex flex-wrap gap-2 pt-2">
+    {Object.entries(languages).map(([code, info]) => {
+      const l = code as SupportedLanguage;
+      const isCurrent = l === currentLang;
+      const href = translatePath(cleanPath, l);
+      return (
+        <a
+          href={href}
+          class={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border text-xs font-mono transition-all ${
+            isCurrent
+              ? 'border-blue-500/50 bg-blue-500/10 text-blue-500 font-semibold'
+              : 'border-hairline bg-canvas hover:border-ink/30 text-body hover:text-ink'
+          }`}
+          hreflang={l}
+        >
+          <span>{info.flag}</span>
+          <span>{info.label}</span>
+        </a>
+      );
+    })}
+  </div>
+)}

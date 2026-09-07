@@ -1,5 +1,14 @@
 ---
-// SeoContent.astro - In-Depth SEO Guide & Content Section (800 - 1200 Words)
+import { getLangFromUrl, useTranslations, useTranslatedPath } from '../i18n/utils';
+import type { SupportedLanguage } from '../i18n/ui';
+
+interface Props {
+  lang?: SupportedLanguage;
+}
+
+const currentLang = Astro.props.lang || getLangFromUrl(Astro.url);
+const t = useTranslations(currentLang);
+const translatePath = useTranslatedPath(currentLang);
 ---
 
 <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24 border-t border-hairline">
@@ -8,13 +17,13 @@
     <!-- Section Header -->
     <div class="text-center space-y-3">
       <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-blue-500/20 bg-blue-500/10 text-xs font-mono font-semibold text-blue-800 dark:text-blue-300">
-        <span>KNOWLEDGE BASE & GUIDES</span>
+        <span>{t.seoContent.tag}</span>
       </div>
       <h2 class="text-3xl sm:text-4xl lg:text-5xl font-semibold tracking-heading-lg text-ink">
-        The Ultimate Guide to Online Image Resizing & Exact KB Compression
+        {t.seoContent.mainHeading}
       </h2>
       <p class="text-base sm:text-lg text-body leading-relaxed max-w-2xl mx-auto">
-        Discover how our next-generation <strong class="text-ink font-semibold">free online image resizer</strong> provides pixel-perfect dimension scaling and target file size reduction directly inside your browser.
+        {t.seoContent.mainSubheading}
       </p>
     </div>
 
@@ -25,43 +34,43 @@
       <div class="space-y-4">
         <h3 class="text-2xl font-semibold tracking-tight text-ink flex items-center gap-2.5">
           <span class="w-1.5 h-6 bg-blue-500 rounded-full inline-block"></span>
-          Why You Need a Modern, Privacy-First Online Image Resizer
+          {t.seoContent.sec1Title}
         </h3>
         <p>
-          In today's digital landscape, visual content reigns supreme across websites, social media, and digital portals. Whether you are submitting a government exam form with strict 50KB constraints, posting high-resolution content on Instagram, or optimizing e-commerce graphics for faster web loading, having an efficient <strong class="text-ink">image resizer</strong> is essential. 
+          {t.seoContent.sec1P1}
         </p>
         <p>
-          Traditional online image editing tools often require tedious registration, force watermarks on exports, or upload your sensitive personal photos and identity documents to remote cloud servers. <strong class="text-ink">Image Resizer AI</strong> changes that paradigm completely. Built with modern client-side WebAssembly and HTML5 Canvas engines, this <strong class="text-ink">free image resizer</strong> executes all resizing, format conversion, and compression algorithms locally on your machine. Your original files never touch an external server, giving you zero upload wait times and 100% data privacy.
+          {t.seoContent.sec1P2}
         </p>
       </div>
 
       <!-- 2. Target File Size in KB/MB Feature -->
       <div class="p-6 sm:p-8 rounded-2xl border border-hairline bg-canvas-elevated space-y-4">
         <h3 class="text-xl sm:text-2xl font-semibold tracking-tight text-ink">
-          Exact Target File Size Matching (20KB, 50KB, 100KB, 200KB)
+          {t.seoContent.sec2Title}
         </h3>
         <p class="text-sm sm:text-base">
-          One of the biggest frustrations when applying for passports, visa applications, job portals, or college admission forms is the strict file weight limit. Standard editors only let you guess quality sliders between 1% and 100%, forcing endless trial and error.
+          {t.seoContent.sec2P1}
         </p>
         <p class="text-sm sm:text-base">
-          Our <strong class="text-ink font-semibold">simple image resizer</strong> solves this through intelligent binary search compression. When you specify a target size—such as <strong>20KB, 50KB, 100KB, or 200KB</strong>—our algorithm iterates dynamically to produce the crispest image that fits strictly within your desired threshold. You can choose to maintain strict original pixel dimensions or allow slight dimensional downscaling for heavy graphics.
+          {t.seoContent.sec2P2}
         </p>
         <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-2">
           <div class="p-3 rounded-xl bg-canvas border border-hairline text-center">
-            <div class="text-xs font-mono text-mute">Passport Photos</div>
-            <div class="text-sm font-semibold text-ink mt-0.5">Target: 20KB - 50KB</div>
+            <div class="text-xs font-mono text-mute">{t.seoContent.cardPassport}</div>
+            <div class="text-sm font-semibold text-ink mt-0.5">{t.seoContent.targetPassport}</div>
           </div>
           <div class="p-3 rounded-xl bg-canvas border border-hairline text-center">
-            <div class="text-xs font-mono text-mute">Signature Scans</div>
-            <div class="text-sm font-semibold text-ink mt-0.5">Target: 10KB - 20KB</div>
+            <div class="text-xs font-mono text-mute">{t.seoContent.cardSignature}</div>
+            <div class="text-sm font-semibold text-ink mt-0.5">{t.seoContent.targetSignature}</div>
           </div>
           <div class="p-3 rounded-xl bg-canvas border border-hairline text-center">
-            <div class="text-xs font-mono text-mute">Job Applications</div>
-            <div class="text-sm font-semibold text-ink mt-0.5">Target: 100KB - 200KB</div>
+            <div class="text-xs font-mono text-mute">{t.seoContent.cardJobs}</div>
+            <div class="text-sm font-semibold text-ink mt-0.5">{t.seoContent.targetJobs}</div>
           </div>
           <div class="p-3 rounded-xl bg-canvas border border-hairline text-center">
-            <div class="text-xs font-mono text-mute">Web & Blog Assets</div>
-            <div class="text-sm font-semibold text-ink mt-0.5">Target: &lt; 150KB WebP</div>
+            <div class="text-xs font-mono text-mute">{t.seoContent.cardWeb}</div>
+            <div class="text-sm font-semibold text-ink mt-0.5">{t.seoContent.targetWeb}</div>
           </div>
         </div>
       </div>
@@ -70,47 +79,47 @@
       <div class="space-y-4">
         <h3 class="text-2xl font-semibold tracking-tight text-ink flex items-center gap-2.5">
           <span class="w-1.5 h-6 bg-indigo-500 rounded-full inline-block"></span>
-          Best Image Resizer for Social Media & Instagram Image Resizer Guide
+          {t.seoContent.sec3Title}
         </h3>
         <p>
-          Every major social network enforces distinct aspect ratios and pixel dimensions. Uploading the wrong aspect ratio results in awkward automatic cropping, blurry downsampling, or black bars. Image Resizer AI stands out as the <strong class="text-ink">best image resizer for social media</strong> by offering one-click presets for every popular platform:
+          {t.seoContent.sec3P1}
         </p>
         <ul class="space-y-2.5 list-none pl-0">
           <li class="p-3.5 rounded-xl border border-hairline bg-canvas flex flex-col sm:flex-row sm:items-center justify-between gap-2">
             <div>
-              <strong class="text-ink font-semibold">Instagram Image Resizer:</strong>
-              <span class="text-sm text-body ml-1">Supports Square (1080x1080 px, 1:1), Portrait Posts (1080x1350 px, 4:5), and full-screen Stories & Reels (1080x1920 px, 9:16).</span>
+              <strong class="text-ink font-semibold">{t.seoContent.igTitle}</strong>
+              <span class="text-sm text-body ml-1">{t.seoContent.igDesc}</span>
             </div>
-            <span class="text-xs font-mono text-mute shrink-0">Instagram Presets</span>
+            <span class="text-xs font-mono text-mute shrink-0">Instagram</span>
           </li>
           <li class="p-3.5 rounded-xl border border-hairline bg-canvas flex flex-col sm:flex-row sm:items-center justify-between gap-2">
             <div>
-              <strong class="text-ink font-semibold">YouTube & Video Thumbnails:</strong>
-              <span class="text-sm text-body ml-1">Instant 1280x720 px (16:9) formatting with automated compression under YouTube's strict 2MB limit.</span>
+              <strong class="text-ink font-semibold">{t.seoContent.ytTitle}</strong>
+              <span class="text-sm text-body ml-1">{t.seoContent.ytDesc}</span>
             </div>
             <span class="text-xs font-mono text-mute shrink-0">1280x720 (16:9)</span>
           </li>
           <li class="p-3.5 rounded-xl border border-hairline bg-canvas flex flex-col sm:flex-row sm:items-center justify-between gap-2">
             <div>
-              <strong class="text-ink font-semibold">Twitter / X & LinkedIn:</strong>
-              <span class="text-sm text-body ml-1">High-impact in-feed post dimensions (1200x675 px) and crisp profile banners (1584x396 px).</span>
+              <strong class="text-ink font-semibold">{t.seoContent.twTitle}</strong>
+              <span class="text-sm text-body ml-1">{t.seoContent.twDesc}</span>
             </div>
-            <span class="text-xs font-mono text-mute shrink-0">Multi-Channel</span>
+            <span class="text-xs font-mono text-mute shrink-0">Twitter & LinkedIn</span>
           </li>
         </ul>
       </div>
 
-      <!-- 4. Comparison Section: Canva Image Resizer vs Our Tool vs Top Online Tools -->
+      <!-- 4. Comparison Section -->
       <div class="space-y-4">
         <h3 class="text-2xl font-semibold tracking-tight text-ink flex items-center gap-2.5">
           <span class="w-1.5 h-6 bg-violet-500 rounded-full inline-block"></span>
-          Canva Image Resizer vs. Image Resizer AI: Choosing Top Online Image Resizer Tools
+          {t.seoContent.sec4Title}
         </h3>
         <p>
-          When evaluating the <strong class="text-ink">top online image resizer tools</strong>, users frequently compare standalone utilities with full graphic design suites like the <strong class="text-ink">canva image resizer</strong>. While Canva is great for multi-layer template designs, its resize feature is locked behind a paid subscription or requires signing in with an account, manual project setups, and slow cloud rendering.
+          {t.seoContent.sec4P1}
         </p>
         <p>
-          If your objective is to quickly resize, crop, convert, or reduce file sizes, our <strong class="text-ink">image resizer free</strong> tool provides a vastly faster and friction-free experience:
+          {t.seoContent.sec4P2}
         </p>
 
         <!-- Feature Comparison Table -->
@@ -118,42 +127,42 @@
           <table class="w-full text-left text-xs sm:text-sm">
             <thead class="bg-canvas-elevated border-b border-hairline text-ink font-semibold">
               <tr>
-                <th class="p-3.5 sm:p-4">Feature</th>
-                <th class="p-3.5 sm:p-4 text-blue-500">Image Resizer AI</th>
-                <th class="p-3.5 sm:p-4">Canva Image Resizer</th>
-                <th class="p-3.5 sm:p-4">Standard Resizers</th>
+                <th class="p-3.5 sm:p-4">{t.seoContent.thFeature}</th>
+                <th class="p-3.5 sm:p-4 text-blue-500">{t.seoContent.thOurTool}</th>
+                <th class="p-3.5 sm:p-4">{t.seoContent.thCanva}</th>
+                <th class="p-3.5 sm:p-4">{t.seoContent.thStandard}</th>
               </tr>
             </thead>
             <tbody class="divide-y divide-hairline bg-canvas">
               <tr>
-                <td class="p-3.5 sm:p-4 font-medium text-ink">Exact KB/MB Target Compression</td>
-                <td class="p-3.5 sm:p-4 text-emerald-800 dark:text-emerald-300 font-semibold">✓ Automated Binary Search</td>
-                <td class="p-3.5 sm:p-4 text-mute">✗ Manual Quality Guessing</td>
-                <td class="p-3.5 sm:p-4 text-mute">✗ Not Available</td>
+                <td class="p-3.5 sm:p-4 font-medium text-ink">{t.seoContent.tr1Feature}</td>
+                <td class="p-3.5 sm:p-4 text-emerald-800 dark:text-emerald-300 font-semibold">{t.seoContent.tr1Our}</td>
+                <td class="p-3.5 sm:p-4 text-mute">{t.seoContent.tr1Canva}</td>
+                <td class="p-3.5 sm:p-4 text-mute">{t.seoContent.tr1Std}</td>
               </tr>
               <tr>
-                <td class="p-3.5 sm:p-4 font-medium text-ink">Pricing & Paywalls</td>
-                <td class="p-3.5 sm:p-4 text-emerald-800 dark:text-emerald-300 font-semibold">✓ 100% Free Forever</td>
-                <td class="p-3.5 sm:p-4 text-mute">Freemium (Paid Pro Tier)</td>
-                <td class="p-3.5 sm:p-4 text-mute">Ad-Heavy / Subscriptions</td>
+                <td class="p-3.5 sm:p-4 font-medium text-ink">{t.seoContent.tr2Feature}</td>
+                <td class="p-3.5 sm:p-4 text-emerald-800 dark:text-emerald-300 font-semibold">{t.seoContent.tr2Our}</td>
+                <td class="p-3.5 sm:p-4 text-mute">{t.seoContent.tr2Canva}</td>
+                <td class="p-3.5 sm:p-4 text-mute">{t.seoContent.tr2Std}</td>
               </tr>
               <tr>
-                <td class="p-3.5 sm:p-4 font-medium text-ink">Privacy & Data Security</td>
-                <td class="p-3.5 sm:p-4 text-emerald-800 dark:text-emerald-300 font-semibold">✓ 100% Local (Zero Uploads)</td>
-                <td class="p-3.5 sm:p-4 text-mute">Uploaded to Cloud Servers</td>
-                <td class="p-3.5 sm:p-4 text-mute">Uploaded to Cloud Servers</td>
+                <td class="p-3.5 sm:p-4 font-medium text-ink">{t.seoContent.tr3Feature}</td>
+                <td class="p-3.5 sm:p-4 text-emerald-800 dark:text-emerald-300 font-semibold">{t.seoContent.tr3Our}</td>
+                <td class="p-3.5 sm:p-4 text-mute">{t.seoContent.tr3Canva}</td>
+                <td class="p-3.5 sm:p-4 text-mute">{t.seoContent.tr3Std}</td>
               </tr>
               <tr>
-                <td class="p-3.5 sm:p-4 font-medium text-ink">Bulk Image Resizer (Batch)</td>
-                <td class="p-3.5 sm:p-4 text-emerald-800 dark:text-emerald-300 font-semibold">✓ Unlimited ZIP Export</td>
-                <td class="p-3.5 sm:p-4 text-mute">Limited Batch Options</td>
-                <td class="p-3.5 sm:p-4 text-mute">Capped (3-5 files)</td>
+                <td class="p-3.5 sm:p-4 font-medium text-ink">{t.seoContent.tr4Feature}</td>
+                <td class="p-3.5 sm:p-4 text-emerald-800 dark:text-emerald-300 font-semibold">{t.seoContent.tr4Our}</td>
+                <td class="p-3.5 sm:p-4 text-mute">{t.seoContent.tr4Canva}</td>
+                <td class="p-3.5 sm:p-4 text-mute">{t.seoContent.tr4Std}</td>
               </tr>
               <tr>
-                <td class="p-3.5 sm:p-4 font-medium text-ink">Account & Sign-in Requirement</td>
-                <td class="p-3.5 sm:p-4 text-emerald-800 dark:text-emerald-300 font-semibold">✓ No Account Needed</td>
-                <td class="p-3.5 sm:p-4 text-mute">Mandatory Sign-Up</td>
-                <td class="p-3.5 sm:p-4 text-mute">Often Required</td>
+                <td class="p-3.5 sm:p-4 font-medium text-ink">{t.seoContent.tr5Feature}</td>
+                <td class="p-3.5 sm:p-4 text-emerald-800 dark:text-emerald-300 font-semibold">{t.seoContent.tr5Our}</td>
+                <td class="p-3.5 sm:p-4 text-mute">{t.seoContent.tr5Canva}</td>
+                <td class="p-3.5 sm:p-4 text-mute">{t.seoContent.tr5Std}</td>
               </tr>
             </tbody>
           </table>
@@ -164,13 +173,13 @@
       <div class="space-y-4">
         <h3 class="text-2xl font-semibold tracking-tight text-ink flex items-center gap-2.5">
           <span class="w-1.5 h-6 bg-emerald-500 rounded-full inline-block"></span>
-          High-Speed Bulk Image Resizer for Large Photo Collections
+          {t.seoContent.sec5Title}
         </h3>
         <p>
-          Photographers, web developers, and social media managers frequently deal with dozens or hundreds of images at once. Resizing files individually is time-consuming. With our integrated <strong class="text-ink">bulk image resizer</strong>, you can drop an entire folder of photos into the interface. 
+          {t.seoContent.sec5P1}
         </p>
         <p>
-          The tool utilizes browser multi-threading to process each photo in parallel, applying consistent dimension scales, target weight limits, format conversions (JPG, PNG, WebP, AVIF), and DPI settings simultaneously. Once finished, download all converted assets in one organized ZIP archive or save individual files on demand. As a <strong class="text-ink">free online image resizer</strong>, there are never batch caps or watermarked downloads.
+          {t.seoContent.sec5P2}
         </p>
       </div>
 
@@ -178,48 +187,48 @@
       <div class="space-y-4">
         <h3 class="text-2xl font-semibold tracking-tight text-ink flex items-center gap-2.5">
           <span class="w-1.5 h-6 bg-amber-500 rounded-full inline-block"></span>
-          Physical Unit Conversion: Pixels, Inches, Centimeters & 300 DPI
+          {t.seoContent.sec6Title}
         </h3>
         <p>
-          When preparing digital images for physical print, brochures, ID cards, or passport requirements (such as 2x2 inches or 35x45 mm), simple pixel dimensions alone are insufficient without accurate DPI (Dots Per Inch) metadata.
+          {t.seoContent.sec6P1}
         </p>
         <p>
-          Our <strong class="text-ink">free image resizer online</strong> allows you to switch seamlessly between standard pixels (px), percentage scaling (%), inches (in), and centimeters/millimeters (cm/mm). By specifying your target print resolution (such as 300 DPI for lab-quality photo prints or 72 DPI for web rendering), our <strong class="text-ink">ai image resizer</strong> engine calculates the exact required pixel grid automatically, eliminating distortion and ensuring razor-sharp print clarity.
+          {t.seoContent.sec6P2}
         </p>
       </div>
 
       <!-- 7. Step-by-Step How to Use Guide -->
       <div class="p-6 sm:p-8 rounded-2xl border border-hairline bg-canvas-elevated space-y-4">
         <h3 class="text-xl sm:text-2xl font-semibold tracking-tight text-ink">
-          How to Use This Free Image Resizer Online in 4 Simple Steps
+          {t.seoContent.sec7Title}
         </h3>
         <ol class="space-y-3 pl-0 list-none">
           <li class="flex items-start gap-3">
             <span class="w-6 h-6 rounded-full bg-blue-500/10 text-blue-500 font-mono text-xs font-semibold flex items-center justify-center shrink-0 mt-0.5">1</span>
             <div>
-              <strong class="text-ink font-semibold">Select or Drop Your Photos:</strong>
-              <p class="text-sm text-body mt-0.5">Drag and drop single or multiple JPG, PNG, WEBP, or AVIF files into the upload canvas. Your browser handles everything instantly.</p>
+              <strong class="text-ink font-semibold">{t.seoContent.s1Title}</strong>
+              <p class="text-sm text-body mt-0.5">{t.seoContent.s1Desc}</p>
             </div>
           </li>
           <li class="flex items-start gap-3">
             <span class="w-6 h-6 rounded-full bg-blue-500/10 text-blue-500 font-mono text-xs font-semibold flex items-center justify-center shrink-0 mt-0.5">2</span>
             <div>
-              <strong class="text-ink font-semibold">Choose Your Resize Method:</strong>
-              <p class="text-sm text-body mt-0.5">Select dimension scaling (px, %, in, cm), pick a social preset (Instagram, YouTube, etc.), or toggle Target Size to set an exact KB/MB limit.</p>
+              <strong class="text-ink font-semibold">{t.seoContent.s2Title}</strong>
+              <p class="text-sm text-body mt-0.5">{t.seoContent.s2Desc}</p>
             </div>
           </li>
           <li class="flex items-start gap-3">
             <span class="w-6 h-6 rounded-full bg-blue-500/10 text-blue-500 font-mono text-xs font-semibold flex items-center justify-center shrink-0 mt-0.5">3</span>
             <div>
-              <strong class="text-ink font-semibold">Preview with Real-Time Comparison:</strong>
-              <p class="text-sm text-body mt-0.5">Use the interactive split slider to inspect the original vs. compressed result and verify visual clarity before saving.</p>
+              <strong class="text-ink font-semibold">{t.seoContent.s3Title}</strong>
+              <p class="text-sm text-body mt-0.5">{t.seoContent.s3Desc}</p>
             </div>
           </li>
           <li class="flex items-start gap-3">
             <span class="w-6 h-6 rounded-full bg-blue-500/10 text-blue-500 font-mono text-xs font-semibold flex items-center justify-center shrink-0 mt-0.5">4</span>
             <div>
-              <strong class="text-ink font-semibold">Download Instantly:</strong>
-              <p class="text-sm text-body mt-0.5">Save your resized graphic immediately or download your full batch in a single high-speed ZIP archive.</p>
+              <strong class="text-ink font-semibold">{t.seoContent.s4Title}</strong>
+              <p class="text-sm text-body mt-0.5">{t.seoContent.s4Desc}</p>
             </div>
           </li>
         </ol>
@@ -230,14 +239,14 @@
     <!-- Quick CTA Box -->
     <div class="p-8 rounded-2xl border border-hairline bg-canvas text-center space-y-4">
       <h3 class="text-2xl font-semibold tracking-tight text-ink">
-        Ready to Resize and Compress Your Images?
+        {t.seoContent.ctaBoxTitle}
       </h3>
       <p class="text-sm sm:text-base text-body max-w-xl mx-auto">
-        Join thousands of creators, students, and professionals using the fastest, 100% private <strong class="text-ink">image resizer online free</strong>.
+        {t.seoContent.ctaBoxDesc}
       </p>
       <div class="pt-2">
-        <a href="#resizer-tool" class="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-ink text-canvas hover:opacity-90 text-sm font-semibold transition-all shadow-md">
-          <span>Start Resizing Now — It's Free</span>
+        <a href={translatePath('/#resizer-tool')} class="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-ink text-canvas hover:opacity-90 text-sm font-semibold transition-all shadow-md">
+          <span>{t.seoContent.ctaBoxBtn}</span>
           <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
         </a>
       </div>

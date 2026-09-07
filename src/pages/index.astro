@@ -9,24 +9,30 @@ import HowItWorks from '../components/HowItWorks.astro';
 import SeoContent from '../components/SeoContent.astro';
 import FaqSection from '../components/FaqSection.astro';
 import Footer from '../components/Footer.astro';
+import { useTranslations } from '../i18n/utils';
+
+const lang = 'en';
+const t = useTranslations(lang);
 ---
 
 <Layout 
-  title="Free Online Image Resizer — Resize Images to Exact KB/MB with 100% Privacy"
-  description="Fast, free online image resizer to resize dimensions and reduce file size to exact target KB or MB (20KB, 50KB, 100KB, 200KB). Bulk image resizer with 100% in-browser privacy."
-  canonical="https://imagesresizerai.com"
+  title={t.meta.title}
+  description={t.meta.description}
+  keywords={t.meta.keywords}
+  canonical="https://imagesresizerai.com/"
+  lang={lang}
 >
-  <Header />
+  <Header lang={lang} />
   
   <main class="flex-1">
-    <Hero />
-    <ImageResizerApp />
-    <FeatureGrid />
-    <PresetsSection />
-    <HowItWorks />
-    <SeoContent />
-    <FaqSection />
+    <Hero lang={lang} />
+    <ImageResizerApp lang={lang} />
+    <FeatureGrid lang={lang} />
+    <PresetsSection lang={lang} />
+    <HowItWorks lang={lang} />
+    <SeoContent lang={lang} />
+    <FaqSection lang={lang} />
   </main>
 
-  <Footer />
+  <Footer lang={lang} />
 </Layout>

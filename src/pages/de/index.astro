@@ -1,0 +1,38 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Header from '../../components/Header.astro';
+import Hero from '../../components/Hero.astro';
+import ImageResizerApp from '../../components/ImageResizerApp.astro';
+import FeatureGrid from '../../components/FeatureGrid.astro';
+import PresetsSection from '../../components/PresetsSection.astro';
+import HowItWorks from '../../components/HowItWorks.astro';
+import SeoContent from '../../components/SeoContent.astro';
+import FaqSection from '../../components/FaqSection.astro';
+import Footer from '../../components/Footer.astro';
+import { useTranslations } from '../../i18n/utils';
+
+const lang = 'de';
+const t = useTranslations(lang);
+---
+
+<Layout 
+  title={t.meta.title}
+  description={t.meta.description}
+  keywords={t.meta.keywords}
+  canonical="https://imagesresizerai.com/de/"
+  lang={lang}
+>
+  <Header lang={lang} />
+  
+  <main class="flex-1">
+    <Hero lang={lang} />
+    <ImageResizerApp lang={lang} />
+    <FeatureGrid lang={lang} />
+    <PresetsSection lang={lang} />
+    <HowItWorks lang={lang} />
+    <SeoContent lang={lang} />
+    <FaqSection lang={lang} />
+  </main>
+
+  <Footer lang={lang} />
+</Layout>
