@@ -11,6 +11,7 @@
     "build": "astro build",
     "preview": "astro preview",
     "deploy": "astro build && wrangler pages deploy dist --project-name image-resizer",
+    "indexnow": "node scripts/indexnow.js",
     "astro": "astro"
   },
   "dependencies": {
