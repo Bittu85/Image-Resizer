@@ -56,6 +56,11 @@ export function cleanPathname(pathname: string): string {
   return p;
 }
 
+// Currently, only the root homepage ('/') has translations in de, fr, es, pt, it, zh.
+// Subpages (/terms/, /privacy/, /contact/) only exist in English.
+// Forcing language prefixes onto non-existent subpages causes 404 errors.
+const MULTILINGUAL_ROUTES = new Set(['/']);
+
 /**
  * Compute translated path for a given language
  */
@@ -75,6 +80,11 @@ export function useTranslatedPath(lang: SupportedLanguage = defaultLang) {
     }
 
     const hashSuffix = hasHash ? `#${hashPart}` : '';
+
+    // If route does not have translations, always link directly to canonical English route
+    if (!MULTILINGUAL_ROUTES.has(normalizedPath)) {
+      return `${normalizedPath}${hashSuffix}`;
+    }
 
     if (!showDefaultLang && targetLang === defaultLang) {
       return `${normalizedPath}${hashSuffix}`;

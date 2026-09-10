@@ -1,7 +1,13 @@
 # User-agent rules for Image Resizer AI
 # https://imagesresizers.com
 
-# AI Search & Answer Engines
+# General Crawlers & Search Engines
+User-agent: *
+Allow: /
+Disallow: /404/
+Disallow: /500/
+
+# AI Search & Answer Bots (Explicitly Allowed)
 User-agent: OAI-SearchBot
 Allow: /
 
@@ -14,13 +20,39 @@ Allow: /
 User-agent: Claude-Web
 Allow: /
 
-# General Crawlers
-User-agent: *
+User-agent: Applebot
 Allow: /
 
-# Disallow error pages from indexing
-Disallow: /404/
-Disallow: /500/
+# AI Crawlers & Training Bots (Explicitly Allowed for Consistency)
+User-agent: GPTBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: Applebot-Extended
+Allow: /
+
+User-agent: Amazonbot
+Allow: /
+
+User-agent: CCBot
+Allow: /
+
+User-agent: Meta-ExternalAgent
+Allow: /
+
+User-agent: Diffbot
+Allow: /
+
+User-agent: Bytespider
+Allow: /
+
+User-agent: cohere-ai
+Allow: /
 
 # Sitemap
 Sitemap: https://imagesresizers.com/sitemap-index.xml
