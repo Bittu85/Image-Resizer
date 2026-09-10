@@ -6,6 +6,7 @@ import tailwindcss from '@tailwindcss/vite';
 // https://astro.build/config
 export default defineConfig({
   site: 'https://imagesresizers.com',
+  trailingSlash: 'always',
   i18n: {
     defaultLocale: 'en',
     locales: ['en', 'de', 'fr', 'es', 'pt', 'it', 'zh'],
@@ -14,7 +15,7 @@ export default defineConfig({
     }
   },
   redirects: {
-    '/ch': '/zh',
+    '/ch': '/zh/',
     '/sitemap.xml': '/sitemap-index.xml'
   },
   integrations: [

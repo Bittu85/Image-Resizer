@@ -9,6 +9,7 @@ interface Props {
   canonical?: string;
   lang?: SupportedLanguage;
   keywords?: string;
+  noindex?: boolean;
 }
 
 const currentLang = Astro.props.lang || getLangFromUrl(Astro.url);
@@ -18,8 +19,22 @@ const {
   title = "Image Resizer AI — Resize Images Online to Exact KB/MB with 100% Privacy",
   description = "Fast, free, and 100% private online image resizer. Resize by dimensions (px, %, cm, in) or reduce file size to an exact target in KB or MB without uploading files to any server.",
   canonical = `https://imagesresizers.com${currentLang === defaultLang ? '/' : `/${currentLang}/`}`,
-  keywords = "image resizer, online image resizer, free image resizer, simple image resizer, image resizer free, ai image resizer, bulk image resizer, free online image resizer, image resizer online free, free image resizer online, instagram image resizer, canva image resizer, best image resizer for social media, top online image resizer tools, reduce image size in kb, resize image to 50kb, resize image to 200kb"
+  keywords = "image resizer, online image resizer, free image resizer, simple image resizer, image resizer free, ai image resizer, bulk image resizer, free online image resizer, image resizer online free, free image resizer online, instagram image resizer, canva image resizer, best image resizer for social media, top online image resizer tools, reduce image size in kb, resize image to 50kb, resize image to 200kb",
+  noindex = false
 } = Astro.props;
+
+// Defensively normalize canonical to ensure trailing slash for directory routes
+let formattedCanonical = canonical;
+try {
+  const parsedUrl = new URL(canonical);
+  const lastSegment = parsedUrl.pathname.split('/').pop() || '';
+  if (!parsedUrl.pathname.endsWith('/') && !lastSegment.includes('.')) {
+    parsedUrl.pathname = `${parsedUrl.pathname}/`;
+    formattedCanonical = parsedUrl.toString();
+  }
+} catch {
+  formattedCanonical = canonical;
+}
 
 const alternates = getAlternateUrls(Astro.url, 'https://imagesresizers.com');
 ---
@@ -51,8 +66,8 @@ const alternates = getAlternateUrls(Astro.url, 'https://imagesresizers.com');
     <title>{title}</title>
     <meta name="description" content={description} />
     <meta name="keywords" content={keywords} />
-    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
-    <link rel="canonical" href={canonical} />
+    <meta name="robots" content={noindex ? "noindex, nofollow" : "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"} />
+    <link rel="canonical" href={formattedCanonical} />
 
     <!-- Hreflang Alternates for Multi-Language SEO -->
     {alternates.map((alt) => (
@@ -61,7 +76,7 @@ const alternates = getAlternateUrls(Astro.url, 'https://imagesresizers.com');
 
     <!-- Open Graph / Facebook -->
     <meta property="og:type" content="website" />
-    <meta property="og:url" content={canonical} />
+    <meta property="og:url" content={formattedCanonical} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:site_name" content="Image Resizer AI" />
@@ -79,7 +94,7 @@ const alternates = getAlternateUrls(Astro.url, 'https://imagesresizers.com');
 
     <!-- Twitter / X -->
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:url" content={canonical} />
+    <meta name="twitter:url" content={formattedCanonical} />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content="https://imagesresizers.com/web-app-manifest-512x512.png" />
@@ -113,7 +128,7 @@ const alternates = getAlternateUrls(Astro.url, 'https://imagesresizers.com');
           "@type": "WebApplication",
           "@id": "https://imagesresizers.com/#webapp",
           "name": "Image Resizer AI",
-          "url": canonical,
+          "url": formattedCanonical,
           "inLanguage": currentLang,
           "applicationCategory": "MultimediaApplication",
           "operatingSystem": "All (Web Browser)",

@@ -7,7 +7,8 @@ import Footer from '../components/Footer.astro';
 <Layout 
   title="Page Not Found (404) — Image Resizer AI"
   description="The page you are looking for does not exist or has been moved. Return to Image Resizer AI to compress, resize, and convert images online for free."
-  canonical="https://imagesresizers.com/404"
+  canonical="https://imagesresizers.com/404/"
+  noindex={true}
 >
   <Header />
 
@@ -59,7 +60,7 @@ import Footer from '../components/Footer.astro';
         </a>
 
         <a 
-          href="/contact" 
+          href="/contact/" 
           class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-transparent hover:bg-hairline-soft text-body hover:text-ink border border-hairline font-medium text-sm transition-all"
         >
           <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">

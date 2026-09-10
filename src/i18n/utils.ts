@@ -62,11 +62,29 @@ export function cleanPathname(pathname: string): string {
 export function useTranslatedPath(lang: SupportedLanguage = defaultLang) {
   return function translatePath(path: string, targetLang: SupportedLanguage = lang): string {
     const clean = cleanPathname(path);
-    if (!showDefaultLang && targetLang === defaultLang) {
-      return clean;
+
+    // Check if path has a hash anchor or file extension
+    const hasHash = clean.includes('#');
+    const [pathPart, hashPart] = hasHash ? clean.split('#') : [clean, ''];
+    const hasExtension = pathPart.split('/').pop()?.includes('.');
+
+    // Ensure trailing slash for directory routes
+    let normalizedPath = pathPart;
+    if (!hasExtension && !normalizedPath.endsWith('/')) {
+      normalizedPath = `${normalizedPath}/`;
     }
-    const cleanNoSlash = clean === '/' ? '' : clean;
-    return `/${targetLang}${cleanNoSlash}`;
+
+    const hashSuffix = hasHash ? `#${hashPart}` : '';
+
+    if (!showDefaultLang && targetLang === defaultLang) {
+      return `${normalizedPath}${hashSuffix}`;
+    }
+
+    if (normalizedPath === '/') {
+      return `/${targetLang}/${hashSuffix}`;
+    }
+
+    return `/${targetLang}${normalizedPath}${hashSuffix}`;
   };
 }
 
@@ -78,12 +96,16 @@ export function getAlternateUrls(currentUrl: URL, siteUrl: string = 'https://ima
   const clean = cleanPathname(currentUrl.pathname);
 
   // Skip error pages
-  if (clean === '/404' || clean === '/500') {
+  if (clean === '/404' || clean === '/500' || clean === '/404/' || clean === '/500/') {
     return [];
   }
 
-  // Ensure trailing slash for directory routes
-  const cleanPath = clean === '/' ? '/' : (clean.endsWith('/') ? clean : `${clean}/`);
+  // Only the homepage ('/') has translations in de, fr, es, pt, it, zh.
+  // Subpages (/terms/, /privacy/, /contact/) only exist in English.
+  // Generating hreflang tags for non-existent routes causes 404 errors in search engines and SEO audits.
+  if (clean !== '/' && clean !== '') {
+    return [];
+  }
 
   const alternates: Array<{ lang: string; hreflang: string; url: string }> = [];
 
@@ -91,15 +113,15 @@ export function getAlternateUrls(currentUrl: URL, siteUrl: string = 'https://ima
   alternates.push({
     lang: 'x-default',
     hreflang: 'x-default',
-    url: `${cleanBase}${cleanPath}`
+    url: `${cleanBase}/`
   });
 
-  // 2. Core supported languages
+  // 2. Core supported languages (1-to-1 mapping matching sitemap)
   for (const [code] of Object.entries(languages)) {
     const l = code as SupportedLanguage;
     const path = !showDefaultLang && l === defaultLang 
-      ? cleanPath 
-      : `/${l}${cleanPath === '/' ? '/' : cleanPath}`;
+      ? '/' 
+      : `/${l}/`;
 
     alternates.push({
       lang: l,
@@ -107,24 +129,6 @@ export function getAlternateUrls(currentUrl: URL, siteUrl: string = 'https://ima
       url: `${cleanBase}${path}`
     });
   }
-
-  // 3. Additional high-value regional & alias hreflang tags
-  const zhPath = `/zh${cleanPath === '/' ? '/' : cleanPath}`;
-  alternates.push({
-    lang: 'zh-CN',
-    hreflang: 'zh-CN',
-    url: `${cleanBase}${zhPath}`
-  });
-  alternates.push({
-    lang: 'zh-Hans',
-    hreflang: 'zh-Hans',
-    url: `${cleanBase}${zhPath}`
-  });
-  alternates.push({
-    lang: 'ch',
-    hreflang: 'ch',
-    url: `${cleanBase}${zhPath}`
-  });
 
   return alternates;
 }

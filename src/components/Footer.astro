@@ -55,9 +55,9 @@ const year = new Date().getFullYear();
       <div class="space-y-3">
         <p class="text-xs font-mono uppercase tracking-wider text-ink font-semibold">{t.footer.legalHeading}</p>
         <ul class="space-y-2 text-xs text-body">
-          <li><a href={translatePath('/privacy')} class="hover:text-ink transition-colors">{t.footer.privacyLink}</a></li>
-          <li><a href={translatePath('/terms')} class="hover:text-ink transition-colors">{t.footer.termsLink}</a></li>
-          <li><a href={translatePath('/contact')} class="hover:text-ink transition-colors">{t.footer.contactLink}</a></li>
+          <li><a href={translatePath('/privacy/')} class="hover:text-ink transition-colors">{t.footer.privacyLink}</a></li>
+          <li><a href={translatePath('/terms/')} class="hover:text-ink transition-colors">{t.footer.termsLink}</a></li>
+          <li><a href={translatePath('/contact/')} class="hover:text-ink transition-colors">{t.footer.contactLink}</a></li>
           <li><a href={translatePath('/#faq')} class="hover:text-ink transition-colors">{t.footer.faqLink}</a></li>
           <li><a href={translatePath('/#how-it-works')} class="hover:text-ink transition-colors">{t.footer.howItWorksLink}</a></li>
         </ul>
@@ -88,11 +88,11 @@ const year = new Date().getFullYear();
     <div class="pt-8 border-t border-hairline flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-mono text-mute">
       <p>© {year} Image Resizer AI. {t.footer.allRightsReserved}</p>
       <div class="flex flex-wrap items-center gap-4">
-        <a href={translatePath('/privacy')} class="hover:text-ink transition-colors">{t.footer.privacyLink}</a>
+        <a href={translatePath('/privacy/')} class="hover:text-ink transition-colors">{t.footer.privacyLink}</a>
         <span>•</span>
-        <a href={translatePath('/terms')} class="hover:text-ink transition-colors">{t.footer.termsLink}</a>
+        <a href={translatePath('/terms/')} class="hover:text-ink transition-colors">{t.footer.termsLink}</a>
         <span>•</span>
-        <a href={translatePath('/contact')} class="hover:text-ink transition-colors">{t.footer.contactLink}</a>
+        <a href={translatePath('/contact/')} class="hover:text-ink transition-colors">{t.footer.contactLink}</a>
         <span>•</span>
         <span class="text-emerald-600 dark:text-emerald-400">{t.footer.exactKbBadge}</span>
       </div>

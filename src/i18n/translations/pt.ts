@@ -2,8 +2,8 @@ import type { TranslationType } from './en';
 
 export const pt: TranslationType = {
   meta: {
-    title: "Redimensionar Imagem Online Grátis — Tamanho Exato em KB/MB com 100% Privacidade",
-    description: "Ferramenta online rápida e gratuita para redimensionar fotos e diminuir tamanho para um valor exato em KB ou MB (20KB, 50KB, 100KB, 200KB). 100% privado no navegador.",
+    title: "Redimensionar Imagem Online — Tamanho Exato em KB/MB",
+    description: "Ferramenta online grátis para redimensionar fotos e diminuir tamanho para exatos KB ou MB. 100% privado no navegador sem envio para servidores.",
     keywords: "redimensionar imagem, diminuir tamanho da foto, redimensionar imagem em kb, compressor de imagem online, mudar tamanho de foto, converter imagem para 50kb, diminuir imagem para 200kb, redimensionador de fotos gratis, foto para instagram"
   },
   nav: {

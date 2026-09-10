@@ -2,8 +2,8 @@ import type { TranslationType } from './en';
 
 export const de: TranslationType = {
   meta: {
-    title: "Kostenloser Online Bildverkleinerer — Bilder auf exakte KB/MB mit 100% Datenschutz",
-    description: "Schneller, kostenloser Online-Bildverkleinerer zum Ändern von Abmessungen und Komprimieren auf exakte Ziel-KB/MB (20KB, 50KB, 100KB, 200KB). 100% Datenschutz im Browser.",
+    title: "Bildverkleinerer Online — Bilder auf exakte KB verkleinern",
+    description: "Kostenloser Online-Bildverkleinerer: Maße ändern und Bilder auf exakte Ziel-KB/MB komprimieren. 100% Datenschutz direkt im Browser ohne Uploads.",
     keywords: "bild verkleinern, bilder komprimieren kostenlos, bildgröße ändern in kb, online bildverkleinerer, bildgröße reduzieren, foto verkleinern 50kb, bild komprimieren 200kb, stapel bildverkleinerer, foto zuschneiden online, bildauflösung ändern"
   },
   nav: {

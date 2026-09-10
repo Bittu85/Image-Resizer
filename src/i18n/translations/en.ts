@@ -1,7 +1,7 @@
 export const en = {
   meta: {
-    title: "Free Online Image Resizer — Resize Images to Exact KB/MB with 100% Privacy",
-    description: "Fast, free online image resizer to resize dimensions and reduce file size to exact target KB or MB (20KB, 50KB, 100KB, 200KB). Bulk image resizer with 100% in-browser privacy.",
+    title: "Free Online Image Resizer — Resize to Exact KB/MB",
+    description: "Fast, free online image resizer. Resize dimensions and compress images to exact target KB or MB with 100% private in-browser processing. Zero uploads.",
     keywords: "image resizer, online image resizer, free image resizer, simple image resizer, image resizer free, ai image resizer, bulk image resizer, free online image resizer, image resizer online free, free image resizer online, instagram image resizer, canva image resizer, best image resizer for social media, reduce image size in kb, resize image to 50kb, resize image to 200kb"
   },
   nav: {

@@ -16,6 +16,18 @@ const currentPath = Astro.url.pathname;
 const cleanPath = cleanPathname(currentPath);
 const currentLangInfo = languages[currentLang] || languages[defaultLang];
 const translatePath = useTranslatedPath(currentLang);
+
+// Subpages (/terms/, /privacy/, /contact/) only exist in English.
+// When switching to other languages from a subpage, link to that language's homepage to avoid 404 errors.
+const getLanguageHref = (targetLang: SupportedLanguage) => {
+  if (cleanPath === '/' || cleanPath === '') {
+    return translatePath('/', targetLang);
+  }
+  if (targetLang === defaultLang) {
+    return translatePath(cleanPath, targetLang);
+  }
+  return translatePath('/', targetLang);
+};
 ---
 
 {variant === 'header' ? (
@@ -49,7 +61,7 @@ const translatePath = useTranslatedPath(currentLang);
         {Object.entries(languages).map(([code, info]) => {
           const l = code as SupportedLanguage;
           const isCurrent = l === currentLang;
-          const href = translatePath(cleanPath, l);
+          const href = getLanguageHref(l);
           return (
             <a
               href={href}
@@ -127,7 +139,7 @@ const translatePath = useTranslatedPath(currentLang);
     {Object.entries(languages).map(([code, info]) => {
       const l = code as SupportedLanguage;
       const isCurrent = l === currentLang;
-      const href = translatePath(cleanPath, l);
+      const href = getLanguageHref(l);
       return (
         <a
           href={href}

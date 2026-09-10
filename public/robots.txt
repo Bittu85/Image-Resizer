@@ -1,12 +1,26 @@
 # User-agent rules for Image Resizer AI
 # https://imagesresizers.com
 
+# AI Search & Answer Engines
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Claude-Web
+Allow: /
+
+# General Crawlers
 User-agent: *
 Allow: /
 
 # Disallow error pages from indexing
-Disallow: /404
-Disallow: /500
+Disallow: /404/
+Disallow: /500/
 
 # Sitemap
 Sitemap: https://imagesresizers.com/sitemap-index.xml

@@ -2,8 +2,8 @@ import type { TranslationType } from './en';
 
 export const fr: TranslationType = {
   meta: {
-    title: "Redimensionner une Image Gratuitement — Taille Exacte en Ko/Mo & 100% Privé",
-    description: "Outil en ligne rapide et gratuit pour redimensionner des images et réduire leur poids à une taille exacte en Ko ou Mo (20Ko, 50Ko, 100Ko, 200Ko). 100% privé dans votre navigateur.",
+    title: "Redimensionner une Image — Taille Exacte en Ko/Mo",
+    description: "Redimensionnez et compressez vos images gratuitement à une taille exacte en Ko ou Mo. 100% privé et sécurisé directement dans votre navigateur.",
     keywords: "redimensionner une image, compresseur d'image, réduire la taille d'une image en ko, redimensionner photo en ligne, changer taille image en pixel, compresser image 50 ko, compresser image 200 ko, redimensionner photo instagram, reduire poids image gratuit"
   },
   nav: {

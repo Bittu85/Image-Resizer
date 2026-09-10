@@ -14,7 +14,8 @@ const errorMessage = error instanceof Error ? error.message : typeof error === '
 <Layout 
   title="Internal Server Error (500) — Image Resizer AI"
   description="An unexpected error occurred. Don't worry, all image processing occurs 100% locally on your device and no files were lost or uploaded."
-  canonical="https://imagesresizers.com/500"
+  canonical="https://imagesresizers.com/500/"
+  noindex={true}
 >
   <Header />
 
@@ -68,7 +69,7 @@ const errorMessage = error instanceof Error ? error.message : typeof error === '
         </a>
 
         <a 
-          href="/contact" 
+          href="/contact/" 
           class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-transparent hover:bg-hairline-soft text-body hover:text-ink border border-hairline font-medium text-sm transition-all"
         >
           <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
