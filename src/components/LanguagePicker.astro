@@ -19,12 +19,13 @@ const translatePath = useTranslatedPath(currentLang);
 
 // Subpages (/terms/, /privacy/, /contact/) only exist in English.
 // When switching to other languages from a subpage, link to that language's homepage to avoid 404 errors.
+// On error pages (404/500), always link to homepages to prevent creating links to /404/ or /500/.
+const VALID_SUBPAGES = new Set(['/contact/', '/privacy/', '/terms/']);
+
 const getLanguageHref = (targetLang: SupportedLanguage) => {
-  if (cleanPath === '/' || cleanPath === '') {
-    return translatePath('/', targetLang);
-  }
-  if (targetLang === defaultLang) {
-    return translatePath(cleanPath, targetLang);
+  const normalizedClean = cleanPath.endsWith('/') ? cleanPath : `${cleanPath}/`;
+  if (targetLang === defaultLang && VALID_SUBPAGES.has(normalizedClean)) {
+    return translatePath(cleanPath, defaultLang);
   }
   return translatePath('/', targetLang);
 };
