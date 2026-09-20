@@ -1,5 +1,5 @@
 // Submit all site URLs to the IndexNow protocol (Bing, Yandex, Seznam, Naver)
-const key = '2fa816c148cf492b9560f4b3a6ea23be';
+const key = '6fc69b9ce43848b3be53668898aab7df';
 const host = 'imagesresizers.com';
 
 const urlList = [
