@@ -1,0 +1,64 @@
+# Cloudflare Pages 301 Permanent Redirects for Image Resizer AI
+# Resolves Google Search Console 404 indexing errors for legacy localized subpages
+
+# Localized /terms redirects
+/de/terms /terms/ 301
+/de/terms/ /terms/ 301
+/es/terms /terms/ 301
+/es/terms/ /terms/ 301
+/fr/terms /terms/ 301
+/fr/terms/ /terms/ 301
+/it/terms /terms/ 301
+/it/terms/ /terms/ 301
+/pt/terms /terms/ 301
+/pt/terms/ /terms/ 301
+/zh/terms /terms/ 301
+/zh/terms/ /terms/ 301
+/en/terms /terms/ 301
+/en/terms/ /terms/ 301
+
+# Localized /privacy redirects
+/de/privacy /privacy/ 301
+/de/privacy/ /privacy/ 301
+/es/privacy /privacy/ 301
+/es/privacy/ /privacy/ 301
+/fr/privacy /privacy/ 301
+/fr/privacy/ /privacy/ 301
+/it/privacy /privacy/ 301
+/it/privacy/ /privacy/ 301
+/pt/privacy /privacy/ 301
+/pt/privacy/ /privacy/ 301
+/zh/privacy /privacy/ 301
+/zh/privacy/ /privacy/ 301
+/en/privacy /privacy/ 301
+/en/privacy/ /privacy/ 301
+
+# Localized /contact redirects
+/de/contact /contact/ 301
+/de/contact/ /contact/ 301
+/es/contact /contact/ 301
+/es/contact/ /contact/ 301
+/fr/contact /contact/ 301
+/fr/contact/ /contact/ 301
+/it/contact /contact/ 301
+/it/contact/ /contact/ 301
+/pt/contact /contact/ 301
+/pt/contact/ /contact/ 301
+/zh/contact /contact/ 301
+/zh/contact/ /contact/ 301
+/en/contact /contact/ 301
+/en/contact/ /contact/ 301
+
+# Parameterized fallback for any other language code prefix
+/:lang/terms /terms/ 301
+/:lang/terms/ /terms/ 301
+/:lang/privacy /privacy/ 301
+/:lang/privacy/ /privacy/ 301
+/:lang/contact /contact/ 301
+/:lang/contact/ /contact/ 301
+
+# General redirects
+/ch /zh/ 301
+/ch/ /zh/ 301
+/ch/* /zh/:splat 301
+/sitemap.xml /sitemap-index.xml 301

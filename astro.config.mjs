@@ -16,7 +16,31 @@ export default defineConfig({
   },
   redirects: {
     '/ch': '/zh/',
-    '/sitemap.xml': '/sitemap-index.xml'
+    '/sitemap.xml': '/sitemap-index.xml',
+    // Terms redirects
+    '/de/terms': '/terms/',
+    '/es/terms': '/terms/',
+    '/fr/terms': '/terms/',
+    '/it/terms': '/terms/',
+    '/pt/terms': '/terms/',
+    '/zh/terms': '/terms/',
+    '/en/terms': '/terms/',
+    // Privacy redirects
+    '/de/privacy': '/privacy/',
+    '/es/privacy': '/privacy/',
+    '/fr/privacy': '/privacy/',
+    '/it/privacy': '/privacy/',
+    '/pt/privacy': '/privacy/',
+    '/zh/privacy': '/privacy/',
+    '/en/privacy': '/privacy/',
+    // Contact redirects
+    '/de/contact': '/contact/',
+    '/es/contact': '/contact/',
+    '/fr/contact': '/contact/',
+    '/it/contact': '/contact/',
+    '/pt/contact': '/contact/',
+    '/zh/contact': '/contact/',
+    '/en/contact': '/contact/'
   },
   integrations: [
     sitemap({
