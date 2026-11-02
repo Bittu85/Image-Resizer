@@ -1,8 +1,8 @@
 export const en = {
   meta: {
-    title: "Free Online Image Resizer — Resize to Exact KB/MB",
-    description: "Fast, free online image resizer. Resize dimensions and compress images to exact target KB or MB with 100% private in-browser processing. Zero uploads.",
-    keywords: "image resizer, online image resizer, free image resizer, simple image resizer, image resizer free, ai image resizer, bulk image resizer, free online image resizer, image resizer online free, free image resizer online, instagram image resizer, canva image resizer, best image resizer for social media, reduce image size in kb, resize image to 50kb, resize image to 200kb"
+    title: "Free Online Image Resizer — Resize to Exact KB/MB | Free KB to MB Converter",
+    description: "Fast, free online image resizer and free resize KB to MB converter. Extract picture MBs, resize dimensions, and compress images to exact target KB or MB with 100% private in-browser processing. Zero uploads.",
+    keywords: "image resizer, online image resizer, free image resizer, simple image resizer, image resizer free, ai image resizer, bulk image resizer, free online image resizer, image resizer online free, free image resizer online, instagram image resizer, canva image resizer, best image resizer for social media, reduce image size in kb, resize image to 50kb, resize image to 200kb, free resize kb to mb converter, resize kb to mb converter, picture mb extractor, image mb extractor, photo mb extractor, extract mb from picture, kb to mb converter, mb to kb converter, resize image resolution, 400 x 400 image 50 kb, image resolution french ko"
   },
   nav: {
     dimensions: "Dimensions",
@@ -18,7 +18,7 @@ export const en = {
     titleStart: "Free Online ",
     titleHighlight: "Image Resizer",
     titleEnd: " — Exact KB & MB with 100% Privacy.",
-    subtitle: "Fast, free online image resizer to resize dimensions or reduce file size to exact target KB/MB for social media, job applications, and official government forms. 100% client-side AI image resizer with zero cloud uploads.",
+    subtitle: "Fast, free online image resizer and picture MB extractor to resize dimensions or convert file sizes to exact target KB/MB for social media, job applications, and official government forms. 100% client-side AI image resizer with zero cloud uploads.",
     stat1: "0ms",
     stat1Sub: "Server Lag",
     stat2: "100%",
@@ -93,7 +93,7 @@ export const en = {
     shopifySquare: "Shopify Product Image",
     amazonMain: "Amazon Main Image",
     favicon: "High-Res App Favicon",
-    avatar: "Standard User Avatar"
+    avatar: "Standard User Avatar (400x400 px)"
   },
   howItWorks: {
     eyebrow: "SIMPLE 3-STEP WORKFLOW",
@@ -116,9 +116,9 @@ export const en = {
     sec1Title: "Why You Need a Modern, Privacy-First Online Image Resizer",
     sec1P1: "In today's digital landscape, visual content reigns supreme across websites, social media, and digital portals. Whether you are submitting a government exam form with strict 50KB constraints, posting high-resolution content on Instagram, or optimizing e-commerce graphics for faster web loading, having an efficient image resizer is essential.",
     sec1P2: "Traditional online image editing tools often require tedious registration, force watermarks on exports, or upload your sensitive personal photos and identity documents to remote cloud servers. Image Resizer AI changes that paradigm completely. Built with modern client-side WebAssembly and HTML5 Canvas engines, this free image resizer executes all resizing, format conversion, and compression algorithms locally on your machine. Your original files never touch an external server, giving you zero upload wait times and 100% data privacy.",
-    sec2Title: "Exact Target File Size Matching (20KB, 50KB, 100KB, 200KB)",
-    sec2P1: "One of the biggest frustrations when applying for passports, visa applications, job portals, or college admission forms is the strict file weight limit. Standard editors only let you guess quality sliders between 1% and 100%, forcing endless trial and error.",
-    sec2P2: "Our simple image resizer solves this through intelligent binary search compression. When you specify a target size—such as 20KB, 50KB, 100KB, or 200KB—our algorithm iterates dynamically to produce the crispest image that fits strictly within your desired threshold. You can choose to maintain strict original pixel dimensions or allow slight dimensional downscaling for heavy graphics.",
+    sec2Title: "Exact Target File Size Matching & Free Resize KB to MB Converter (20KB, 50KB, 100KB, 200KB)",
+    sec2P1: "One of the biggest frustrations when applying for passports, visa applications, job portals, or college admission forms is the strict file weight limit. Whether you need a free resize KB to MB converter for high-res photos or a picture MB extractor to shed megabytes down to an exact kilobyte threshold, standard editors only let you guess quality sliders between 1% and 100%, forcing endless trial and error.",
+    sec2P2: "Our simple image resizer and picture MB extractor solves this through intelligent binary search compression. When you specify a target size—such as 20KB, 50KB, 100KB, or 200KB—our algorithm iterates dynamically to produce the crispest image that fits strictly within your desired threshold. You can easily convert between KB and MB, maintain strict original pixel dimensions, or allow slight dimensional downscaling for heavy graphics.",
     cardPassport: "Passport Photos",
     targetPassport: "Target: 20KB - 50KB",
     cardSignature: "Signature Scans",
@@ -217,6 +217,10 @@ export const en = {
       {
         q: "Is Image Resizer AI completely free to use?",
         a: "Yes, Image Resizer AI is 100% free with no subscriptions, no file size upload limits, no watermarks, and no mandatory account creation."
+      },
+      {
+        q: "Can I use this as a free resize KB to MB converter or picture MB extractor?",
+        a: "Yes! Image Resizer AI functions as a 100% free resize KB to MB converter and picture MB extractor. If you have high-resolution photos that are 5MB, 10MB, or larger, our intelligent client-side engine extracts the unnecessary megabytes and compresses the image to your exact desired target in KB or MB (such as 20KB, 50KB, 100KB, or 200KB) with zero server uploads and no loss in visible clarity."
       }
     ]
   },

@@ -219,6 +219,10 @@ export const de: TranslationType = {
       {
         q: "Ist dieser Bildverkleinerer wirklich dauerhaft kostenlos?",
         a: "Ja, Image Resizer AI ist komplett kostenlos – ohne Abos, ohne Wasserzeichen und ohne versteckte Limits."
+      },
+      {
+        q: "Kann ich dieses Tool als kostenlosen KB-zu-MB-Konverter oder Bild-MB-Reduzierer nutzen?",
+        a: "Ja! Image Resizer AI fungiert als kostenloser KB-zu-MB-Konverter und extrahiert überflüssige Megabytes aus großen Fotos. Egal ob Sie ein 10 MB schweres Bild auf exakt 50 KB oder 200 KB für Bewerbungen verkleinern möchten: Unser clientseitiger Algorithmus trifft die Zielgröße punktgenau ohne Server-Uploads."
       }
     ]
   },

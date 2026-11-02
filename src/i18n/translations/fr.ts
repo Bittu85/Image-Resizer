@@ -2,9 +2,9 @@ import type { TranslationType } from './en';
 
 export const fr: TranslationType = {
   meta: {
-    title: "Redimensionner une Image — Taille Exacte en Ko/Mo",
-    description: "Redimensionnez et compressez vos images gratuitement à une taille exacte en Ko ou Mo. 100% privé et sécurisé directement dans votre navigateur.",
-    keywords: "redimensionner une image, compresseur d'image, réduire la taille d'une image en ko, redimensionner photo en ligne, changer taille image en pixel, compresser image 50 ko, compresser image 200 ko, redimensionner photo instagram, reduire poids image gratuit"
+    title: "Redimensionner une Image — Résolution & Poids en Ko/Mo Gratuit",
+    description: "Redimensionnez et ajustez la résolution d'image en Ko ou Mo exacte gratuitement. Compressez à 20Ko, 50Ko ou 200Ko avec 100% de confidentialité dans votre navigateur. Zéro téléversement.",
+    keywords: "redimensionner une image, compresseur d'image, réduire la taille d'une image en ko, redimensionner photo en ligne, changer taille image en pixel, compresser image 50 ko, compresser image 200 ko, redimensionner photo instagram, reduire poids image gratuit, image resolution french ko, resolution image ko, changer resolution image ko, modifier la resolution d une image en ko, resolution photo ko gratuit, convertir taille ko en mo, extracteur de mo photo, redimensionner resolution image ko gratuit, image en ko gratuit, convertisseur ko en mo"
   },
   nav: {
     dimensions: "Dimensions",
@@ -20,7 +20,7 @@ export const fr: TranslationType = {
     titleStart: "Outil Gratuit pour ",
     titleHighlight: "Redimensionner une Image",
     titleEnd: " — Poids Exact en Ko & Mo 100% Privé.",
-    subtitle: "Redimensionnez facilement la résolution et réduisez le poids de vos images à une taille cible exacte en Ko ou Mo pour les formulaires officiels, réseaux sociaux et concours. Traitement IA 100% local sans serveur distant.",
+    subtitle: "Redimensionnez facilement la résolution d'image et réduisez le poids de vos fichiers à une taille cible exacte en Ko ou Mo pour les formulaires officiels, réseaux sociaux et concours. Traitement IA 100% local sans serveur distant.",
     stat1: "0ms",
     stat1Sub: "Latence Serveur",
     stat2: "100%",
@@ -95,7 +95,7 @@ export const fr: TranslationType = {
     shopifySquare: "Fiche Produit Shopify",
     amazonMain: "Photo Principale Amazon",
     favicon: "Favicon Haute Résolution",
-    avatar: "Photo de Profil Standard"
+    avatar: "Avatar / Photo de Profil (400x400 - 50Ko)"
   },
   howItWorks: {
     eyebrow: "PROCÉDURE SIMPLE EN 3 ÉTAPES",
@@ -113,13 +113,13 @@ export const fr: TranslationType = {
   },
   seoContent: {
     tag: "GUIDES & BASE DE CONNAISSANCES",
-    mainHeading: "Le Guide Complet pour Redimensionner une Image et Réduire son Poids en Ko",
+    mainHeading: "Le Guide Complet pour Redimensionner une Image, Régler la Résolution et Réduire son Poids en Ko",
     mainSubheading: "Découvrez comment notre outil en ligne moderne et gratuit ajuste au pixel près vos photos et compresse leur taille exacte dans votre navigateur.",
     sec1Title: "Pourquoi choisir un outil de redimensionnement moderne et respectueux de la vie privée",
     sec1P1: "À l'ère numérique, le contenu visuel est prépondérant. Que ce soit pour téléverser un dossier administratif exigeant un poids strict de 50Ko, publier une photo sans perte sur Instagram ou booster la vitesse de votre boutique en ligne, disposer d'un compresseur d'image performant est crucial.",
     sec1P2: "La plupart des solutions traditionnelles imposent des filigranes, exigent la création d'un compte ou transfèrent vos documents personnels sur des serveurs distants. Image Resizer AI révolutionne cette approche : toutes les opérations sont calculées localement sur votre ordinateur avec une confidentialité totale.",
-    sec2Title: "Respecter une taille de fichier exacte en Ko (20Ko, 50Ko, 100Ko, 200Ko)",
-    sec2P1: "Les limites de poids imposées par les sites administratifs et les concours constituent souvent un casse-tête. Les éditeurs standards proposent uniquement des barres de qualité sans garantie sur le poids final.",
+    sec2Title: "Respecter une taille exacte en Ko et ajuster la résolution d'image (20Ko, 50Ko, 100Ko, 200Ko)",
+    sec2P1: "Les limites de poids imposées par les sites administratifs et les concours constituent souvent un casse-tête. Que vous ayez besoin d'ajuster la résolution d'une image en Ko ou de convertir des Mo volumineux en un fichier léger, les éditeurs standards proposent uniquement des barres de qualité sans garantie sur le poids final.",
     sec2P2: "Notre outil utilise une recherche binaire dynamique pour atteindre exactement la taille voulue (ex. 20Ko, 50Ko, 100Ko ou 200Ko) tout en préservant la netteté maximale de l'image.",
     cardPassport: "Photos d'Identité",
     targetPassport: "Cible : 20Ko - 50Ko",
@@ -167,9 +167,9 @@ export const fr: TranslationType = {
     sec5Title: "Traitement par lot ultrarapide pour collections de photos",
     sec5P1: "Photographes, développeurs web et community managers manipulent régulièrement des volumes importants d'images. Réduire chaque fichier un par un est fastidieux. Notre outil prend en charge des dossiers complets.",
     sec5P2: "Grâce au multi-threading du navigateur, tous les fichiers sont convertis en parallèle. Vous pouvez ensuite les récupérer d'un clic dans une archive ZIP propre.",
-    sec6Title: "Unités physiques : Pixels, Centimètres, Pouces et Résolution 300 DPI",
+    sec6Title: "Unités physiques : Résolution d'image en Ko, Pixels, Centimètres et Résolution 300 DPI",
     sec6P1: "Pour l'impression de cartes, flyers ou photos d'identité (comme le format 35x45 mm), la simple définition en pixels ne suffit pas sans calibrer les DPI (points par pouce).",
-    sec6P2: "Passez facilement des pixels (px) aux pourcentages (%), pouces (in) et centimètres/millimètres (cm/mm). À 300 DPI, notre moteur calcule précisément la grille de pixels pour une impression impeccable sans flou.",
+    sec6P2: "Passez facilement des pixels (px) aux pourcentages (%), pouces (in) et centimètres/millimètres (cm/mm). À 300 DPI pour l'impression ou 72 DPI pour le web, notre moteur optimise la résolution d'image en Ko automatiquement pour un rendu impeccable sans flou.",
     sec7Title: "Comment redimensionner une image en 4 étapes faciles",
     s1Title: "Sélectionnez ou glissez vos photos :",
     s1Desc: "Ajoutez vos images JPG, PNG, WebP ou AVIF. Le navigateur prend en charge le fichier instantanément.",
@@ -219,6 +219,10 @@ export const fr: TranslationType = {
       {
         q: "Ce service est-il réellement gratuit sans frais cachés ?",
         a: "Oui, Image Resizer AI est entièrement gratuit, sans abonnement, sans filigrane et sans inscription obligatoire."
+      },
+      {
+        q: "Comment ajuster la résolution d'une image pour atteindre un poids précis en Ko (image resolution en Ko) ?",
+        a: "Pour modifier la résolution d'une image et atteindre un poids précis en Ko (ex. 20 Ko, 50 Ko ou 200 Ko), chargez votre image puis sélectionnez l'onglet 'Taille Cible (Ko)'. Entrez la valeur souhaitée : notre moteur calcule instantanément la meilleure résolution et le niveau de compression optimal sans dégrader la qualité visible, 100% gratuitement et sans envoyer votre fichier sur un serveur."
       }
     ]
   },

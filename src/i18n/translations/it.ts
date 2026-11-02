@@ -219,6 +219,10 @@ export const it: TranslationType = {
       {
         q: "Questo strumento è veramente gratuito senza costi nascosti?",
         a: "Sì, Image Resizer AI è completamente gratuito, senza abbonamenti, senza filigrane e senza limiti di caricamento."
+      },
+      {
+        q: "Posso utilizzare questo strumento come convertitore gratuito da KB a MB o estrattore di MB?",
+        a: "Sì! Image Resizer AI funziona come convertitore gratuito da KB a MB ed estrattore di megabyte per foto pesanti. Se possiedi immagini da 5MB o 10MB, il nostro motore locale riduce ed estrae il peso in eccesso portando il file alla dimensione esatta desiderata in KB o MB (come 50KB o 200KB) con la massima privacy."
       }
     ]
   },

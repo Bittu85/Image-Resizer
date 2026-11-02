@@ -2,9 +2,9 @@ import type { TranslationType } from './en';
 
 export const pt: TranslationType = {
   meta: {
-    title: "Redimensionar Imagem Online — Tamanho Exato em KB/MB",
-    description: "Ferramenta online grátis para redimensionar fotos e diminuir tamanho para exatos KB ou MB. 100% privado no navegador sem envio para servidores.",
-    keywords: "redimensionar imagem, diminuir tamanho da foto, redimensionar imagem em kb, compressor de imagem online, mudar tamanho de foto, converter imagem para 50kb, diminuir imagem para 200kb, redimensionador de fotos gratis, foto para instagram"
+    title: "Redimensionar Imagem Online — Tamanho Exato em KB/MB | 400x400 50KB Grátis",
+    description: "Ferramenta online grátis para redimensionar fotos para 400 x 400 pixels e diminuir tamanho para 50 KB ou qualquer peso em KB/MB. 100% privado no navegador sem envio para servidores.",
+    keywords: "redimensionar imagem, diminuir tamanho da foto, redimensionar imagem em kb, compressor de imagem online, mudar tamanho de foto, converter imagem para 50kb, diminuir imagem para 200kb, redimensionador de fotos gratis, foto para instagram, 400 x 400 imagem 50 kb grátis, 400x400 imagem 50 kb gratis, imagem 400x400 50kb, redimensionar imagem 400x400 para 50kb, foto 400 x 400 50 kb gratis, redimensionar foto para concurso 50kb, conversor kb para mb gratis, extrator de mb foto, redimensionar foto 400x400 gratis"
   },
   nav: {
     dimensions: "Dimensões",
@@ -20,7 +20,7 @@ export const pt: TranslationType = {
     titleStart: "Ferramenta Grátis para ",
     titleHighlight: "Redimensionar Imagem",
     titleEnd: " — Peso Exato em KB & MB com 100% Privacidade.",
-    subtitle: "Ajuste dimensões e reduza o peso dos seus arquivos para um valor exato em KB/MB para concursos públicos, passaportes, documentos e redes sociais. Processamento IA 100% local no seu navegador.",
+    subtitle: "Ajuste dimensões e reduza o peso dos seus arquivos para um valor exato em KB/MB (ex: 400x400 imagem 50 KB grátis) para concursos públicos, passaportes, documentos e redes sociais. Processamento IA 100% local no seu navegador.",
     stat1: "0ms",
     stat1Sub: "Latência de Servidor",
     stat2: "100%",
@@ -95,7 +95,7 @@ export const pt: TranslationType = {
     shopifySquare: "Foto de Produto Shopify",
     amazonMain: "Foto de Destaque Amazon",
     favicon: "Favicon Alta Resolução",
-    avatar: "Foto de Perfil Padrão"
+    avatar: "Avatar / Foto de Perfil (400x400 - 50KB)"
   },
   howItWorks: {
     eyebrow: "FLUXO SIMPLES EM 3 ETAPAS",
@@ -118,9 +118,9 @@ export const pt: TranslationType = {
     sec1Title: "Por que você precisa de um redimensionador de fotos moderno e seguro",
     sec1P1: "No ecossistema digital contemporâneo, arquivos visuais são cruciais. Seja para se inscrever em concursos públicos que exigem fotos de até 50KB, publicar no Instagram sem perda de nitidez ou acelerar sua loja virtual, um compressor de imagens confiável é indispensável.",
     sec1P2: "Muitos serviços cobram planos, impõem marcas d'água ou transferem documentos confidenciais para a nuvem. O Image Resizer AI inova ao realizar todas as operações no lado do cliente com máxima segurança e velocidade.",
-    sec2Title: "Atingir pesos exatos em KB/MB (20KB, 50KB, 100KB, 200KB)",
-    sec2P1: "A exigência de arquivos leves em sites de órgãos públicos e formulários de emprego é uma fonte comum de estresse. Editores habituais forçam você a chutar percentuais de qualidade sem precisão.",
-    sec2P2: "Nosso sistema calcula a taxa de compressão perfeita via busca binária, entregando fotos que respeitam a margem de 20KB, 50KB, 100KB ou 200KB sem esforço manual.",
+    sec2Title: "Atingir pesos exatos em KB/MB e padrão 400x400 imagem 50 KB grátis (20KB, 50KB, 100KB, 200KB)",
+    sec2P1: "A exigência de arquivos leves em sites de órgãos públicos, concursos e formulários de emprego é uma fonte comum de estresse. Uma necessidade muito frequente é converter fotos para exatamente 400 x 400 imagem 50 kb grátis, além de 20KB para assinaturas ou 200KB para passaportes. Editores habituais forçam você a chutar percentuais de qualidade sem precisão.",
+    sec2P2: "Nosso sistema calcula a taxa de compressão perfeita via busca binária, funcionando como um conversor e extrator de peso leve para fotos. Você atinge o tamanho exato de 400x400 pixels e 50KB (ou 20KB, 100KB e 200KB) com máxima definição e sem esforço manual.",
     cardPassport: "Fotos 3x4 e Passaporte",
     targetPassport: "Meta: 20KB - 50KB",
     cardSignature: "Assinaturas Digitais",
@@ -219,6 +219,10 @@ export const pt: TranslationType = {
       {
         q: "O Image Resizer AI é gratuito de verdade?",
         a: "Sim, é 100% gratuito, sem planos escondidos, sem limites artificiais e sem marcas d'água nas suas imagens."
+      },
+      {
+        q: "Como criar uma foto 400 x 400 imagem 50 kb grátis para concursos ou cadastros?",
+        a: "Para obter uma imagem de 400 x 400 pixels com até 50 KB grátis, faça o upload da sua foto. Na aba 'Dimensões', defina largura e altura como 400 x 400 px (ou clique no modelo de Avatar na aba 'Modelos'). Em seguida, na aba 'Tamanho Alvo (KB)', selecione 50 KB. A ferramenta ajusta o arquivo com busca binária inteligente, gerando sua imagem com nitidez profissional, 100% grátis e diretamente no seu navegador."
       }
     ]
   },
