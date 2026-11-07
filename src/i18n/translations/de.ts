@@ -2,9 +2,9 @@ import type { TranslationType } from './en';
 
 export const de: TranslationType = {
   meta: {
-    title: "Bildverkleinerer Online — Bilder auf exakte KB verkleinern",
-    description: "Kostenloser Online-Bildverkleinerer: Maße ändern und Bilder auf exakte Ziel-KB/MB komprimieren. 100% Datenschutz direkt im Browser ohne Uploads.",
-    keywords: "bild verkleinern, bilder komprimieren kostenlos, bildgröße ändern in kb, online bildverkleinerer, bildgröße reduzieren, foto verkleinern 50kb, bild komprimieren 200kb, stapel bildverkleinerer, foto zuschneiden online, bildauflösung ändern"
+    title: "Bildverkleinerer Online — Bilder & Fotos verkleinern in KB & Pixel",
+    description: "Kostenloser Online-Bildverkleinerer: Bildgröße in KB & Pixel ändern, Fotos komprimieren (50KB, 200KB) & Stapelverarbeitung. 100% lokal ohne Uploads.",
+    keywords: "bildverkleinerer, verkleinerer, bildverkleinerung, bildskalierer, bildgröße ändern online, foto verkleinern, bilder verkleinern online, fotos in großen mengen verkleinern, bilder online verkleinern, bilder verkleinern kostenlos, pixel verkleinern, bilder komprimieren, bild anpassen, bildkomprimierung, bilddateigröße ändern, bild verkleinern, bild kb verkleinern, bildgröße reduzieren, bild verkleinern ohne qualitätsverlust, bild pixel verkleinern online, fotos verkleinern kostenlos, fotos verkleinern online, bildverkleinerer kostenlos, bild verkleinern 50kb, bild verkleinern 200kb"
   },
   nav: {
     dimensions: "Abmessungen",
@@ -223,6 +223,18 @@ export const de: TranslationType = {
       {
         q: "Kann ich dieses Tool als kostenlosen KB-zu-MB-Konverter oder Bild-MB-Reduzierer nutzen?",
         a: "Ja! Image Resizer AI fungiert als kostenloser KB-zu-MB-Konverter und extrahiert überflüssige Megabytes aus großen Fotos. Egal ob Sie ein 10 MB schweres Bild auf exakt 50 KB oder 200 KB für Bewerbungen verkleinern möchten: Unser clientseitiger Algorithmus trifft die Zielgröße punktgenau ohne Server-Uploads."
+      },
+      {
+        q: "Wie verkleinere ich ein Bild auf 50 KB oder 200 KB für Bewerbungen und Behörden?",
+        a: "Laden Sie Ihr Foto hoch, wechseln Sie zum Reiter 'Zielgröße (KB)', geben Sie Ihren Wunschwert (z.B. 50 oder 200) ein und klicken Sie auf 'Herunterladen'. Unser intelligenter binärer Kompressions-Algorithmus justiert die Dateigröße mathematisch exakt, sodass Ihr Bild jede behördliche Grenze einhält."
+      },
+      {
+        q: "Wie kann ich ein Bild ohne Qualitätsverlust verkleinern?",
+        a: "Aktivieren Sie die 'KI Bikubische Nachschärfung', um Konturen und feine Textdetails beim Verkleinern gestochen scharf zu halten. Nutzen Sie moderne Bildformate wie WebP oder optimiertes JPG, um maximale Bildschärfe bei minimalem Speicherplatz zu erzielen."
+      },
+      {
+        q: "Wie kann ich Fotos in großen Mengen (Stapelverarbeitung) online verkleinern?",
+        a: "Ziehen Sie einfach einen ganzen Schwung oder Ordner von Fotos per Drag & Drop in den Upload-Bereich. Sie können einheitliche Pixelmaße oder Ziel-KB für alle Bilder festlegen und die gesamte Sammlung mit einem Klick als kompaktes ZIP-Archiv herunterladen."
       }
     ]
   },

@@ -2,9 +2,9 @@ import type { TranslationType } from './en';
 
 export const pt: TranslationType = {
   meta: {
-    title: "Redimensionar Imagem Online — Tamanho Exato em KB/MB | 400x400 50KB Grátis",
-    description: "Ferramenta online grátis para redimensionar fotos para 400 x 400 pixels e diminuir tamanho para 50 KB ou qualquer peso em KB/MB. 100% privado no navegador sem envio para servidores.",
-    keywords: "redimensionar imagem, diminuir tamanho da foto, redimensionar imagem em kb, compressor de imagem online, mudar tamanho de foto, converter imagem para 50kb, diminuir imagem para 200kb, redimensionador de fotos gratis, foto para instagram, 400 x 400 imagem 50 kb grátis, 400x400 imagem 50 kb gratis, imagem 400x400 50kb, redimensionar imagem 400x400 para 50kb, foto 400 x 400 50 kb gratis, redimensionar foto para concurso 50kb, conversor kb para mb gratis, extrator de mb foto, redimensionar foto 400x400 gratis"
+    title: "Redimensionar Imagem Online — Resize Imagens em KB e Pixels Grátis",
+    description: "Ferramenta online grátis para redimensionar fotos e imagens (resize imagem) para 400x400 pixels e diminuir tamanho para 50 KB ou 200 KB. 100% privado no navegador.",
+    keywords: "resize imagem, resize imagens, redimensionar foto, redimensionar imagem, diminuir tamanho da foto, redimensionar imagem em kb, compressor de imagem online, mudar tamanho de foto, converter imagem para 50kb, diminuir imagem para 200kb, redimensionador de fotos gratis, foto para instagram, 400 x 400 imagem 50 kb grátis, 400x400 imagem 50 kb gratis, imagem 400x400 50kb, redimensionar imagem 400x400 para 50kb, foto 400 x 400 50 kb gratis, redimensionar foto para concurso 50kb, conversor kb para mb gratis, extrator de mb foto, redimensionar foto 400x400 gratis"
   },
   nav: {
     dimensions: "Dimensões",
