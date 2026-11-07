@@ -68,4 +68,37 @@ const t = useTranslations(currentLang);
     </div>
 
   </div>
+
+  <!-- Schema.org HowTo JSON-LD for Bing & Search Rich Snippets -->
+  <script type="application/ld+json" is:inline set:html={JSON.stringify({
+    "@context": "https://schema.org",
+    "@type": "HowTo",
+    "name": t.howItWorks.title,
+    "description": t.howItWorks.subtitle,
+    "inLanguage": currentLang,
+    "totalTime": "PT1M",
+    "step": [
+      {
+        "@type": "HowToStep",
+        "position": 1,
+        "name": t.howItWorks.step1Title,
+        "text": t.howItWorks.step1Desc,
+        "url": `${Astro.url.origin}/#resizer-tool`
+      },
+      {
+        "@type": "HowToStep",
+        "position": 2,
+        "name": t.howItWorks.step2Title,
+        "text": t.howItWorks.step2Desc,
+        "url": `${Astro.url.origin}/#resizer-tool`
+      },
+      {
+        "@type": "HowToStep",
+        "position": 3,
+        "name": t.howItWorks.step3Title,
+        "text": t.howItWorks.step3Desc,
+        "url": `${Astro.url.origin}/#resizer-tool`
+      }
+    ]
+  })} />
 </section>

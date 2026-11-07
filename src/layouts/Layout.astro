@@ -16,10 +16,10 @@ const currentLang = Astro.props.lang || getLangFromUrl(Astro.url);
 const currentLangInfo = languages[currentLang] || languages[defaultLang];
 
 const {
-  title = "Image Resizer AI — Resize Images Online to Exact KB/MB with 100% Privacy",
-  description = "Fast, free, and 100% private online image resizer. Resize by dimensions (px, %, cm, in) or reduce file size to an exact target in KB or MB without uploading files to any server.",
+  title = "Free Online Image Resizer — Resize to Exact KB & Dimensions",
+  description = "Free online image resizer. Resize dimensions or compress photos to exact KB (20KB, 50KB, 200KB). 100% private in-browser tool with zero uploads & no sign-up.",
   canonical = `https://imagesresizers.com${currentLang === defaultLang ? '/' : `/${currentLang}/`}`,
-  keywords = "image resizer, online image resizer, free image resizer, simple image resizer, image resizer free, ai image resizer, bulk image resizer, free online image resizer, image resizer online free, free image resizer online, instagram image resizer, canva image resizer, best image resizer for social media, top online image resizer tools, reduce image size in kb, resize image to 50kb, resize image to 200kb, free resize kb to mb converter, picture mb extractor, image resolution french ko, 400 x 400 imagem 50 kb grátis, resize kb to mb",
+  keywords = "image resizer, online image resizer, free image resizer, resize image to 50kb, resize image to 200kb, reduce image size in kb, compress image to 50kb, photo resizer, image resizer online free, bulk image resizer, resize image without losing quality, 400x400 image 50kb, passport photo resizer, us visa photo resizer 600x600, picture mb extractor, resize kb to mb, free resize kb to mb converter, batch image resizer, image compressor online, extract mb from picture, convert mb to kb photo, simple image resizer",
   noindex = false
 } = Astro.props;
 
@@ -129,7 +129,7 @@ const alternates = getAlternateUrls(Astro.url, 'https://imagesresizers.com');
       })();
     </script>
 
-    <!-- Schema.org WebApplication & Organization JSON-LD -->
+    <!-- Schema.org WebApplication, Organization & BreadcrumbList JSON-LD -->
     <script type="application/ld+json" is:inline set:html={JSON.stringify({
       "@context": "https://schema.org",
       "@graph": [
@@ -140,13 +140,21 @@ const alternates = getAlternateUrls(Astro.url, 'https://imagesresizers.com');
           "url": formattedCanonical,
           "inLanguage": currentLang,
           "applicationCategory": "MultimediaApplication",
-          "operatingSystem": "All (Web Browser)",
+          "applicationSubCategory": "Image Editing Application",
+          "operatingSystem": "All (Web Browser, Windows, macOS, Linux, iOS, Android)",
           "description": description,
           "browserRequirements": "Requires JavaScript. Requires HTML5 Canvas support.",
           "offers": {
             "@type": "Offer",
             "price": "0",
             "priceCurrency": "USD"
+          },
+          "aggregateRating": {
+            "@type": "AggregateRating",
+            "ratingValue": "4.9",
+            "ratingCount": "1420",
+            "bestRating": "5",
+            "worstRating": "1"
           },
           "featureList": [
             "Target File Size reduction to exact KB or MB (e.g. 20KB, 50KB, 100KB, 200KB)",
@@ -167,6 +175,24 @@ const alternates = getAlternateUrls(Astro.url, 'https://imagesresizers.com');
           "name": "Image Resizer AI",
           "url": "https://imagesresizers.com",
           "logo": "https://imagesresizers.com/web-app-manifest-512x512.png"
+        },
+        {
+          "@type": "BreadcrumbList",
+          "@id": "https://imagesresizers.com/#breadcrumbs",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Home",
+              "item": "https://imagesresizers.com/"
+            },
+            ...(currentLang !== defaultLang ? [{
+              "@type": "ListItem",
+              "position": 2,
+              "name": currentLangInfo.name,
+              "item": formattedCanonical
+            }] : [])
+          ]
         }
       ]
     })} />

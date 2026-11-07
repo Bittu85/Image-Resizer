@@ -1,8 +1,8 @@
 export const en = {
   meta: {
-    title: "Free Online Image Resizer — Resize to Exact KB/MB | Free KB to MB Converter",
-    description: "Fast, free online image resizer and free resize KB to MB converter. Extract picture MBs, resize dimensions, and compress images to exact target KB or MB with 100% private in-browser processing. Zero uploads.",
-    keywords: "image resizer, online image resizer, free image resizer, simple image resizer, image resizer free, ai image resizer, bulk image resizer, free online image resizer, image resizer online free, free image resizer online, instagram image resizer, canva image resizer, best image resizer for social media, reduce image size in kb, resize image to 50kb, resize image to 200kb, free resize kb to mb converter, resize kb to mb converter, picture mb extractor, image mb extractor, photo mb extractor, extract mb from picture, kb to mb converter, mb to kb converter, resize image resolution, 400 x 400 image 50 kb, image resolution french ko"
+    title: "Free Online Image Resizer — Resize to Exact KB & Dimensions",
+    description: "Free online image resizer. Resize dimensions or compress photos to exact KB (20KB, 50KB, 200KB). 100% private in-browser tool with zero uploads & no sign-up.",
+    keywords: "image resizer, online image resizer, free image resizer, resize image to 50kb, resize image to 200kb, reduce image size in kb, compress image to 50kb, photo resizer, image resizer online free, bulk image resizer, resize image without losing quality, 400x400 image 50kb, passport photo resizer, us visa photo resizer 600x600, picture mb extractor, resize kb to mb, free resize kb to mb converter, batch image resizer, image compressor online, extract mb from picture, convert mb to kb photo, simple image resizer"
   },
   nav: {
     dimensions: "Dimensions",
@@ -221,6 +221,18 @@ export const en = {
       {
         q: "Can I use this as a free resize KB to MB converter or picture MB extractor?",
         a: "Yes! Image Resizer AI functions as a 100% free resize KB to MB converter and picture MB extractor. If you have high-resolution photos that are 5MB, 10MB, or larger, our intelligent client-side engine extracts the unnecessary megabytes and compresses the image to your exact desired target in KB or MB (such as 20KB, 50KB, 100KB, or 200KB) with zero server uploads and no loss in visible clarity."
+      },
+      {
+        q: "How do I resize an image to 50KB or 200KB for government and visa portals?",
+        a: "To resize an image to 50KB, 100KB, or 200KB: 1. Drag and drop your image into the workstation. 2. Switch to the 'Target Size (KB)' tab. 3. Enter your required limit (e.g. 50 for UPSC/exam portals or 200 for passport/visa submissions). 4. Click 'Download Resized Image'. Our binary-search compression algorithm adjusts quality dynamically to guarantee your file meets the exact limit without guesswork."
+      },
+      {
+        q: "How do I resize an image without losing quality?",
+        a: "To prevent blurriness and keep sharp details when downscaling: 1. Keep 'AI Bicubic Sharpening' turned ON to restore edge contrast on facial features and text. 2. Select modern WebP or high-quality JPG as your output format. 3. If reducing file size without altering physical width/height, use the Target Size tab to let the browser compute optimal mathematical compression rather than arbitrarily shrinking pixels."
+      },
+      {
+        q: "Can I resize images on mobile (iPhone, iPad, or Android) without installing an app?",
+        a: "Yes! Image Resizer AI runs directly in your mobile browser (Safari, Chrome, Edge, Firefox) without downloading any app or software. It processes all image conversions locally on your phone using modern HTML5 Web Workers for maximum speed and complete privacy."
       }
     ]
   },

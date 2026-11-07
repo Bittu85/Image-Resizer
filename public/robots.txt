@@ -7,6 +7,12 @@ Allow: /
 Disallow: /404
 Disallow: /500
 
+# Bingbot & Microsoft Search
+User-agent: bingbot
+Allow: /
+Disallow: /404
+Disallow: /500
+
 # AI Search & Answer Bots (Explicitly Allowed)
 User-agent: OAI-SearchBot
 Allow: /

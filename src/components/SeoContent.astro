@@ -73,6 +73,64 @@ const translatePath = useTranslatedPath(currentLang);
             <div class="text-sm font-semibold text-ink mt-0.5">{t.seoContent.targetWeb}</div>
           </div>
         </div>
+
+        <!-- Portal File Size & Dimension Quick Reference Matrix -->
+        <div class="mt-6 pt-5 border-t border-hairline space-y-3">
+          <div class="flex items-center justify-between flex-wrap gap-2">
+            <span class="text-xs font-mono font-semibold uppercase tracking-wider text-mute">Standard Form & Portal File Size Specifications</span>
+            <span class="text-[11px] font-mono text-blue-600 dark:text-blue-400">100% In-Browser Compression</span>
+          </div>
+          <div class="overflow-x-auto rounded-xl border border-hairline">
+            <table class="w-full text-left text-xs sm:text-sm">
+              <thead class="bg-canvas border-b border-hairline text-ink font-semibold">
+                <tr>
+                  <th class="p-3 sm:p-3.5">Application / Portal</th>
+                  <th class="p-3 sm:p-3.5">Standard Dimensions</th>
+                  <th class="p-3 sm:p-3.5">Target File Size</th>
+                  <th class="p-3 sm:p-3.5">Recommended Format</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-hairline bg-canvas/60">
+                <tr>
+                  <td class="p-3 sm:p-3.5 font-medium text-ink">Govt Exams & Job Portals (UPSC, SSC, State PSC)</td>
+                  <td class="p-3 sm:p-3.5 font-mono text-body">200 × 230 px (3.5 × 4.5 cm)</td>
+                  <td class="p-3 sm:p-3.5 font-semibold text-blue-600 dark:text-blue-400">20 KB – 50 KB</td>
+                  <td class="p-3 sm:p-3.5 text-mute font-mono">JPG / JPEG</td>
+                </tr>
+                <tr>
+                  <td class="p-3 sm:p-3.5 font-medium text-ink">Official Digital Signature Scans</td>
+                  <td class="p-3 sm:p-3.5 font-mono text-body">140 × 60 px</td>
+                  <td class="p-3 sm:p-3.5 font-semibold text-blue-600 dark:text-blue-400">10 KB – 20 KB</td>
+                  <td class="p-3 sm:p-3.5 text-mute font-mono">JPG / JPEG</td>
+                </tr>
+                <tr>
+                  <td class="p-3 sm:p-3.5 font-medium text-ink">US Visa & Passport Photo (DS-160 / DV Lottery)</td>
+                  <td class="p-3 sm:p-3.5 font-mono text-body">600 × 600 px (2 × 2 in @ 300 DPI)</td>
+                  <td class="p-3 sm:p-3.5 font-semibold text-blue-600 dark:text-blue-400">&le; 240 KB</td>
+                  <td class="p-3 sm:p-3.5 text-mute font-mono">JPG</td>
+                </tr>
+                <tr>
+                  <td class="p-3 sm:p-3.5 font-medium text-ink">Schengen Visa Photo Specification</td>
+                  <td class="p-3 sm:p-3.5 font-mono text-body">35 × 45 mm (413 × 531 px @ 300 DPI)</td>
+                  <td class="p-3 sm:p-3.5 font-semibold text-blue-600 dark:text-blue-400">&le; 200 KB</td>
+                  <td class="p-3 sm:p-3.5 text-mute font-mono">JPG</td>
+                </tr>
+                <tr>
+                  <td class="p-3 sm:p-3.5 font-medium text-ink">Standard Square Profile Avatar / Forum Icon</td>
+                  <td class="p-3 sm:p-3.5 font-mono text-body">400 × 400 px (1:1 Ratio)</td>
+                  <td class="p-3 sm:p-3.5 font-semibold text-blue-600 dark:text-blue-400">&le; 50 KB</td>
+                  <td class="p-3 sm:p-3.5 text-mute font-mono">JPG / PNG / WebP</td>
+                </tr>
+                <tr>
+                  <td class="p-3 sm:p-3.5 font-medium text-ink">Fast-Loading Web, Blog & E-Commerce Images</td>
+                  <td class="p-3 sm:p-3.5 font-mono text-body">1200 × 800 px / 1080 × 1080 px</td>
+                  <td class="p-3 sm:p-3.5 font-semibold text-blue-600 dark:text-blue-400">&lt; 100 KB</td>
+                  <td class="p-3 sm:p-3.5 text-mute font-mono">WebP (Optimized)</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
       </div>
 
       <!-- 3. Social Media & Instagram Resizer -->
