@@ -1258,39 +1258,74 @@ const t = useTranslations(currentLang);
     window.addEventListener('mouseup', () => (isDraggingSlider = false));
     window.addEventListener('touchend', () => (isDraggingSlider = false));
 
+    // Monetag Direct Link (once per session on download)
+    const MONETAG_DIRECT_LINK = 'https://uplcm.com/4/12188291';
+    const MONETAG_SESSION_KEY = 'monetag_direct_shown';
+    let monetagDirectShownMemory = false;
+
+    function triggerMonetagDirectLink() {
+      if (monetagDirectShownMemory) return;
+      try {
+        if (sessionStorage.getItem(MONETAG_SESSION_KEY) === '1') {
+          monetagDirectShownMemory = true;
+          return;
+        }
+        sessionStorage.setItem(MONETAG_SESSION_KEY, '1');
+      } catch (_) {
+        // Fall back to in-memory flag if sessionStorage is restricted
+      }
+      monetagDirectShownMemory = true;
+      window.open(MONETAG_DIRECT_LINK, '_blank', 'noopener,noreferrer');
+    }
+
+    function getDownloadExtension(): string {
+      return targetFormat === 'image/webp' ? '.webp' : targetFormat === 'image/png' ? '.png' : '.jpg';
+    }
+
     // Single Download Button
     downloadSingleBtn.addEventListener('click', () => {
       const item = imageQueue[activeIndex];
       if (!item || !item.resultBlob) return;
-      const ext = targetFormat === 'image/webp' ? '.webp' : targetFormat === 'image/png' ? '.png' : '.jpg';
+      const ext = getDownloadExtension();
       const baseName = item.name.substring(0, item.name.lastIndexOf('.')) || item.name;
       const link = document.createElement('a');
       link.href = item.resultDataUrl!;
       link.download = `${baseName}-resized${ext}`;
       link.click();
+      triggerMonetagDirectLink();
     });
 
     // Batch ZIP Download Button
     downloadZipBtn.addEventListener('click', async () => {
-      if (imageQueue.length === 0) return;
+      const readyItems = imageQueue.filter((itm) => Boolean(itm.resultBlob));
+      if (readyItems.length === 0) return;
+
+      // Open synchronously inside the click gesture before async ZIP generation
+      triggerMonetagDirectLink();
       spinner.classList.remove('hidden');
-      const zip = new JSZip();
 
-      for (let i = 0; i < imageQueue.length; i++) {
-        const itm = imageQueue[i];
-        if (itm.resultBlob) {
-          const ext = targetFormat === 'image/webp' ? '.webp' : targetFormat === 'image/png' ? '.png' : '.jpg';
-          const baseName = itm.name.substring(0, itm.name.lastIndexOf('.')) || itm.name;
-          zip.file(`${baseName}-resized-${i + 1}${ext}`, itm.resultBlob);
+      try {
+        const zip = new JSZip();
+        const ext = getDownloadExtension();
+
+        for (let i = 0; i < imageQueue.length; i++) {
+          const itm = imageQueue[i];
+          if (itm.resultBlob) {
+            const baseName = itm.name.substring(0, itm.name.lastIndexOf('.')) || itm.name;
+            zip.file(`${baseName}-resized-${i + 1}${ext}`, itm.resultBlob);
+          }
         }
-      }
 
-      const zipBlob = await zip.generateAsync({ type: 'blob' });
-      const link = document.createElement('a');
-      link.href = URL.createObjectURL(zipBlob);
-      link.download = 'images-resized-ai-batch.zip';
-      link.click();
-      spinner.classList.add('hidden');
+        const zipBlob = await zip.generateAsync({ type: 'blob' });
+        const zipUrl = URL.createObjectURL(zipBlob);
+        const link = document.createElement('a');
+        link.href = zipUrl;
+        link.download = 'images-resized-ai-batch.zip';
+        link.click();
+        setTimeout(() => URL.revokeObjectURL(zipUrl), 1000);
+      } finally {
+        spinner.classList.add('hidden');
+      }
     });
   }
 
